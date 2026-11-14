@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зоряне небо над Синевиром</title>
+  <meta name="description" content="Інтерактивна карта зоряного неба над озером Синевир: розташування яскравих зір і сузір'їв на будь-яку дату й годину ночі.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#visible-title">Перейти до списку видимих зір</a>
+
+  <header class="site-header container">
+    <p class="eyebrow">48,62° пн. ш. · 23,68° сх. д. · 989 м над рівнем моря</p>
+    <h1>Зоряне небо над Синевиром</h1>
+    <p class="lead">Карта показує все небо від горизонту до зеніту на вибрану дату й годину. Тримайте її над головою північчю до півночі, і схід опиниться ліворуч, як на справжньому небі.</p>
+  </header>
+
+  <main class="container layout">
+    <section class="map-card" aria-labelledby="map-title">
+      <h2 id="map-title" class="sr-only">Карта неба</h2>
+      <div class="map-wrap">
+        <svg id="sky" viewBox="0 0 680 680" role="img" aria-labelledby="sky-desc"></svg>
+        <p id="sky-desc" class="sr-only">Кругова карта неба. Перелік видимих яскравих зір наведено у списку поруч.</p>
+      </div>
+      <ul class="legend" aria-label="Позначення">
+        <li><span class="dot dot-lg" aria-hidden="true"></span>яскрава зоря</li>
+        <li><span class="dot dot-sm" aria-hidden="true"></span>слабша зоря</li>
+        <li><span class="ring" aria-hidden="true"></span>висота 30° і 60°</li>
+        <li><span class="cross" aria-hidden="true">+</span>зеніт</li>
+      </ul>
+    </section>
+
+    <aside class="panel" aria-label="Керування та огляд">
+      <section class="card" aria-labelledby="controls-title">
+        <h2 id="controls-title">Коли дивимось</h2>
+        <p class="moment" id="moment" aria-live="polite">15 квітня 2027, 22:00</p>
+
+        <form id="controls" class="controls">
+          <div class="field">
+            <label for="date">Дата</label>
+            <input type="date" id="date" value="2027-04-15" min="1950-01-01" max="2100-12-31">
+          </div>
+
+          <div class="field">
+            <label for="time">Година ночі <span class="hint">від 18:00 до 06:00</span></label>
+            <input type="range" id="time" min="0" max="720" step="5" value="240" aria-describedby="moment">
+            <div class="ticks" aria-hidden="true"><span>18</span><span>21</span><span>00</span><span>03</span><span>06</span></div>
+          </div>
+
+          <div class="row">
+            <button type="button" id="play" class="btn btn-primary" aria-pressed="false">Запустити обертання</button>
+            <button type="button" id="reset" class="btn">Середина квітня, 22:00</button>
+          </div>
+
+          <fieldset class="toggles">
+            <legend class="sr-only">Що показувати</legend>
+            <label class="toggle"><input type="checkbox" id="show-lines" checked> Лінії сузір'їв</label>
+            <label class="toggle"><input type="checkbox" id="show-cons" checked> Назви сузір'їв</label>
+            <label class="toggle"><input type="checkbox" id="show-stars" checked> Назви зір</label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="visible-title">
+        <h2 id="visible-title" tabindex="-1">Найяскравіші зорі зараз</h2>
+        <ol id="visible" class="visible"></ol>
+        <p class="note" id="lst"></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Час київський, з урахуванням літнього. Положення зір обчислено для близько 110 найяскравіших із точністю до градуса. Планет і Місяця на карті немає. Гори навколо озера закривають 10–15° над горизонтом.</p>
+  </footer>
+
+  <script src="js/stars.js" defer></script>
+  <script src="js/sky.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
