@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Осенний лес</title>
+  <meta name="description" content="Детская игра по рисунку: лови осенние листья, собирай грибы и зажигай звёзды. Без текста, управление большими кнопками или стрелками.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="image" href="assets/bg.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <h1 class="sr-only">Осенний лес — игра по детскому рисунку</h1>
+
+    <div id="stage" class="stage" data-mode="loading">
+      <canvas id="scene" class="scene" role="img"
+              aria-label="Ночной осенний лес. Персонаж ловит падающие листья, собирает грибы и зажигает звёзды."></canvas>
+
+      <!-- Top bar: settings -->
+      <div class="bar bar--top" role="group" aria-label="Настройки">
+        <button id="btn-pause" class="btn btn--small" type="button" aria-label="Пауза" data-icon="pause"></button>
+        <button id="btn-sound" class="btn btn--small" type="button" aria-label="Звук" aria-pressed="true" data-icon="soundOn"></button>
+      </div>
+
+      <!-- Bottom bar: game actions -->
+      <div class="bar bar--bottom" role="group" aria-label="Управление">
+        <button id="btn-left" class="btn btn--move" type="button" aria-label="Идти влево" data-icon="left"></button>
+        <button id="btn-pick" class="btn btn--pick" type="button" aria-label="Сорвать гриб" data-icon="pick"></button>
+        <button id="btn-right" class="btn btn--move" type="button" aria-label="Идти вправо" data-icon="right"></button>
+      </div>
+
+      <!-- One big button: start / continue / play again -->
+      <button id="btn-primary" class="btn btn--primary" type="button" aria-label="Играть" data-icon="play"></button>
+
+      <!-- Tutorial hand that shows where to tap -->
+      <div id="hand" class="hand" aria-hidden="true">
+        <svg viewBox="0 0 100 112" focusable="false">
+          <path class="hand__shape" d="M38 4C43 4 46 8 46 13V44C48 42 51 41 54 41C59 41 62 44 63 48C65 46 67 45 70 45C75 45 78 48 78 53C80 52 81 52 82 52C87 52 90 56 90 61V84C90 97 81 106 68 106H52C43 106 37 102 32 94L12 64C9 59 10 53 15 51C20 49 25 51 28 55L30 58V13C30 8 33 4 38 4Z"/>
+          <path class="hand__line" d="M46 44V60M63 48V62M78 53V64"/>
+        </svg>
+      </div>
+
+      <div id="loader" class="loader" role="status" aria-label="Загрузка"><span class="loader__leaf"></span></div>
+    </div>
+
+    <!-- Small phones held sideways: ask to turn the phone upright -->
+    <div class="rotate" aria-hidden="true">
+      <svg class="rotate__phone" viewBox="0 0 100 100" focusable="false">
+        <rect x="31" y="12" width="38" height="76" rx="7"/>
+        <path d="M44 80h12"/>
+      </svg>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

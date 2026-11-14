@@ -1,0 +1,317 @@
+/* Осенний лес — styles.
+   One visual world taken from the drawing: marker black, paper white, silver,
+   the blue of the sky band and the beige of the mushroom. Single theme by choice.
+   Layout idea: a portrait "sheet of paper" (the stage) centred on a night backdrop;
+   everything inside is sized in --u, one drawing pixel in CSS pixels. */
+:root {
+  --ink: #141414;
+  --paper: #efeff0;
+  --silver: #bdbdbd;
+  --blue: #2caaf2;
+  --beige: #b9a48d;
+  --night: #0b0b0c;
+  --u: 1px; /* set from JS on resize */
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--night);
+  color: var(--paper);
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Stage ---------- */
+.app {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: radial-gradient(120% 90% at 50% 40%, #19191b 0%, var(--night) 70%);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;   /* exact size comes from JS */
+  height: 100%;
+  background: var(--night);
+  box-shadow: 0 0 0 calc(var(--u) * 6) #000, 0 calc(var(--u) * 30) calc(var(--u) * 90) rgb(0 0 0 / 0.6);
+  /* set from JS: bottom buttons grow and move up when the screen is tall */
+  --btn: 170;   /* size of a walk button, world units */
+  --line: 125;  /* distance from the bottom edge to the centre line of the bottom buttons */
+  --hand: 104;  /* width of the tutorial hand */
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Buttons (hand-drawn SVG is built in js/ui.js) ---------- */
+.bar {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.bar--top {
+  top: calc(var(--u) * 14);
+  justify-content: flex-end;
+  gap: calc(var(--u) * 10);
+  padding-inline: calc(var(--u) * 14);
+}
+
+.bar--bottom {
+  bottom: calc(var(--u) * (var(--line) - var(--btn) / 2));
+  justify-content: space-between;
+  padding-inline: calc(var(--u) * 26);
+}
+
+.btn {
+  --size: 170;
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * var(--size));
+  height: calc(var(--u) * var(--size));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, filter 0.2s ease;
+}
+
+.btn.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.08s ease;
+}
+
+.btn__shadow { fill: var(--ink); }
+.btn__face { fill: var(--paper); }
+.btn__edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.btn__hatch {
+  fill: none;
+  stroke: var(--silver);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.btn__icon {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.btn__icon .line {
+  fill: none;
+  stroke-width: 8;
+}
+
+.btn.is-down svg { transform: translate(2.5%, 3.5%) scale(0.95); }
+.btn.is-down .btn__face { fill: #d9d9da; }
+.btn.is-down .btn__shadow { opacity: 0; }
+
+.btn:focus { outline: none; }
+.btn:focus-visible .btn__edge {
+  stroke: var(--blue);
+  stroke-width: 7;
+}
+
+.btn--small { --size: 88; }
+.btn--move { --size: var(--btn); }
+
+.btn--pick { --size: calc(var(--btn) * 0.9); }
+.btn--pick .btn__hatch { stroke: var(--beige); }
+.btn--pick .btn__img {
+  position: absolute;
+  top: 46%;
+  left: 49%;
+  height: 72%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  pointer-events: none;
+}
+.btn--pick.is-on:not(.is-ready) { filter: grayscale(1) opacity(0.55); }
+.btn--pick.is-ready { animation: bounce 0.5s ease-in-out infinite alternate; }
+.btn--pick.is-nope { animation: nope 0.36s ease; }
+
+.btn--primary {
+  --size: var(--btn);
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * (var(--line) - var(--btn) / 2));
+  margin-left: calc(var(--u) * var(--btn) / -2);
+}
+.btn--primary .btn__hatch { stroke: var(--blue); }
+.btn--primary.is-on { animation: pulse 0.9s ease-in-out infinite alternate; }
+
+/* Blue ring around the button the child should press */
+.btn.is-hinted::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  border: calc(var(--u) * 8) solid var(--blue);
+  border-radius: 50%;
+  animation: ring 1.1s ease-out infinite;
+}
+
+/* ---------- Tutorial hand ---------- */
+.hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: calc(var(--u) * var(--hand));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+.hand.is-on { opacity: 1; }
+.hand svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 38% 4%; /* the fingertip */
+  filter: drop-shadow(calc(var(--u) * 4) calc(var(--u) * 5) 0 var(--ink));
+  animation: tap 1.1s ease-in-out infinite;
+}
+.hand__shape {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 5.5;
+  stroke-linejoin: round;
+}
+.hand__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* ---------- Loader ---------- */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  transition: opacity 0.4s ease;
+}
+.loader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader__leaf {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px 60% 4px 60%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 5px var(--ink);
+  animation: spin 1.3s ease-in-out infinite;
+}
+
+/* ---------- "Turn the phone" overlay ---------- */
+.rotate { display: none; }
+.rotate__phone {
+  width: 96px;
+  height: 96px;
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: turn 1.8s ease-in-out infinite;
+}
+@media (orientation: landscape) and (max-height: 440px) and (pointer: coarse) {
+  .rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: var(--night);
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+@keyframes bounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-7%) scale(1.06); }
+}
+@keyframes nope {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7%); }
+  75% { transform: translateX(7%); }
+}
+@keyframes ring {
+  0% { transform: scale(0.86); opacity: 0.95; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes tap {
+  0%, 100% { transform: translate(6%, 7%); }
+  45%, 62% { transform: translate(0, 0) scale(0.92); }
+}
+@keyframes spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(0.8); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes turn {
+  0%, 20% { transform: rotate(-90deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary.is-on,
+  .btn--pick.is-ready { animation: none; }
+  .hand svg,
+  .btn.is-hinted::before { animation-duration: 2.4s; }
+}

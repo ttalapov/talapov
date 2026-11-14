@@ -1,0 +1,16 @@
+{
+  "name": "Осенний лес",
+  "short_name": "Осенний лес",
+  "description": "Детская игра по рисунку: лови листья, собирай грибы, зажигай звёзды.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
