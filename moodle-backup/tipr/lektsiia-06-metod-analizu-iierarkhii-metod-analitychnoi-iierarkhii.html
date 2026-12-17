@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #06. Метод аналізу ієрархій (метод аналітичної ієрархії) — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #06. Метод аналізу ієрархій (метод аналітичної ієрархії) Мета і завдання лекці…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s07" class="hover:text-accent">Тема #06. Метод аналізу ієрархій (метод аналітичної ієрархії)</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #06. Метод аналізу ієрархій (метод аналітичної ієрархії)</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/139/TIPR-06-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-06.-метод-аналізу-ієрархій-метод-аналітичної-ієрархії">Тема #06. Метод аналізу ієрархій (метод аналітичної ієрархії)</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із методом аналізу ієрархій як способом багатокритеріального вибору на основі попарних порівнянь, з обчисленням векторів пріоритетів, перевіркою узгодженості суджень і синтезом глобальних пріоритетів; навчити будувати ієрархію задачі, заповнювати матриці попарних порівнянь за шкалою Сааті, обчислювати пріоритети чотирма способами, перевіряти узгодженість і впорядковувати альтернативи.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: структуру ієрархії «мета — критерії — альтернативи», шкалу Сааті й властивість оберненої симетричності, чотири способи грубої оцінки вектора пріоритетів, формули індексу й відношення узгодженості, принцип синтезу глобальних пріоритетів; <strong>вміти</strong>: заповнювати матриці попарних порівнянь, обчислювати вектори пріоритетів і перевіряти узгодженість суджень, обчислювати глобальні пріоритети альтернатив, аналізувати чутливість результату й пояснювати розбіжності між способами.</p>
+<hr/>
+<h2 id="вступ-порівнювати-попарно-легше-ніж-одразу">1. Вступ: порівнювати попарно легше, ніж одразу</h2>
+<p>У Темі #05 особа, яка приймає рішення, мала одразу назвати числові вагові коефіцієнти критеріїв: скажімо, «ціна — 0,3, пам’ять — 0,2». Людям це дається важко: сказати, що ціна «важить 0,3», значно складніше, ніж сказати, що ціна «значно важливіша» за вагу ноутбука. Метод аналізу ієрархій (МАІ, англ. Analytic Hierarchy Process, AHP), розроблений американським математиком <strong>Т. Сааті</strong> у 1970-х роках, спирається саме на таке <strong>попарне порівняння</strong>: особа, яка приймає рішення, щоразу порівнює лише два об’єкти, а числові ваги обчислюються з цих порівнянь.</p>
+<p>Друга ідея методу — <strong>ієрархія</strong>: складна задача розкладається на рівні (мета, критерії, альтернативи), на кожному рівні порівняння робляться окремо, а потім результати поєднуються в підсумкові пріоритети. Третя — <strong>перевірка узгодженості</strong>: метод сам показує, чи не суперечать одне одному судження особи, яка приймає рішення.</p>
+<p>Метод широко застосовують в ІТ:</p>
+<ul>
+<li><strong>вибір постачальника</strong> програмного забезпечення чи хмарних послуг за кількома критеріями (вартість, продуктивність, надійність, підтримка) — саме такий наскрізний приклад цієї лекції;</li>
+<li><strong>пріоритизація вимог</strong> до програмного продукту: вимоги попарно порівнюють за цінністю для користувача й вартістю реалізації;</li>
+<li><strong>вибір архітектурних рішень і технологій</strong>, оцінювання ризиків проєкту;</li>
+<li><strong>групові рішення</strong>: кожен експерт заповнює матриці порівнянь, а потім їх агрегують.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Ієрархія задачі</strong> — багаторівнева структура: на верхньому рівні — <strong>мета</strong>, на наступному — <strong>критерії</strong>, на нижньому — <strong>альтернативи</strong>. Можливі й проміжні рівні (підкритерії).</p>
+<p><strong>Попарне порівняння</strong> — судження особи, яка приймає рішення, про те, наскільки один об’єкт важливіший (кращий) за інший щодо певного елемента вищого рівня.</p>
+<p><strong>Шкала Сааті</strong> — шкала чисел від 1 до 9 (і обернених до них), якими виражають попарні порівняння.</p>
+<p><strong>Матриця попарних порівнянь</strong> <img alt="A = (a_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fc9a1aa371a.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> — квадратна таблиця, у клітинці <img alt="(i, j)" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f29f8dae5c2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> якої стоїть оцінка переваги об’єкта рядка <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> над об’єктом стовпця <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>.</p>
+<p><strong>Обернена симетричність</strong> — властивість матриці попарних порівнянь: <img alt="a_{ji} = 1/a_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f1379d9a13a.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>, а на головній діагоналі — одиниці.</p>
+<p><strong>Вектор пріоритетів</strong> (локальних) — нормований набір ваг об’єктів одного рівня щодо одного елемента вищого рівня; сума компонент дорівнює одиниці. Математично — нормований головний власний вектор матриці порівнянь.</p>
+<p><strong>Глобальний пріоритет</strong> альтернативи — підсумкова оцінка, отримана <strong>синтезом</strong>: зваженою сумою її локальних пріоритетів за критеріями з вагами критеріїв.</p>
+<p><strong>Головне власне значення</strong> <img alt="\lambda_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f1174614e8b.svg" style="height:1.927ex;vertical-align:-0.357ex;"/> — найбільше власне значення матриці порівнянь; для повністю узгодженої матриці порядку <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> дорівнює <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>.</p>
+<p><strong>Індекс узгодженості</strong> (ІУ) — міра відхилення <img alt="\lambda_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f1174614e8b.svg" style="height:1.927ex;vertical-align:-0.357ex;"/> від <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>. <strong>Випадковий індекс</strong> (ВІ) — середній індекс узгодженості випадково заповнених матриць того самого порядку. <strong>Відношення узгодженості</strong> (ВУ) — відношення ІУ до ВІ; судження вважають прийнятно узгодженими, якщо ВУ не перевищує 0,1.</p>
+<h2 id="постановка-задачі">3. Постановка задачі</h2>
+<h3 id="етапи-методу">3.1. Етапи методу</h3>
+<ol type="1">
+<li><strong>Структуризація</strong>: побудувати ієрархію «мета — критерії — альтернативи».</li>
+<li><strong>Порівняння</strong>: для кожного елемента кожного рівня заповнити матрицю попарних порівнянь елементів нижчого рівня, обчислити вектор пріоритетів і перевірити узгодженість.</li>
+<li><strong>Синтез</strong>: обчислити глобальні пріоритети альтернатив і впорядкувати їх.</li>
+</ol>
+<h3 id="шкала-сааті">3.2. Шкала Сааті</h3>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Оцінка <img alt="a_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4a2cb8f403.svg" style="height:1.663ex;vertical-align:-0.666ex;"/></th>
+<th>Зміст порівняння об’єкта <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> з об’єктом <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>однаково важливі</td>
+</tr>
+<tr class="even">
+<td>2–3</td>
+<td><img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> незначно важливіший за <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/></td>
+</tr>
+<tr class="odd">
+<td>4–5</td>
+<td><img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> значно важливіший за <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/></td>
+</tr>
+<tr class="even">
+<td>6–7</td>
+<td><img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> явно важливіший за <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/></td>
+</tr>
+<tr class="odd">
+<td>8–9</td>
+<td><img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> за значущістю абсолютно переважає <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/></td>
+</tr>
+<tr class="even">
+<td>1/2 … 1/9</td>
+<td>обернені оцінки: <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/> важливіший за <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="матриця-попарних-порівнянь">3.3. Матриця попарних порівнянь</h3>
+<p>Матрицю заповнюють так: об’єкт <strong>рядка</strong> порівнюють з об’єктом <strong>стовпця</strong>. На діагоналі — одиниці (об’єкт рівнозначний сам собі). Для кожної пари заповнюють лише одну клітинку над діагоналлю, а симетричну під нею — оберненою величиною: якщо <img alt="a_{12} = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4bdb82ce9e.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>, то <img alt="a_{21} = 1/5" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4535025e46.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Отже, для <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> об’єктів потрібно <img alt="n(n-1)/2" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f39d7d0d6e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> суджень: для 4 критеріїв — 6, для 8 — 28.</p>
+<p><strong>Приклад</strong> (з методичних вказівок) — матриця порівнянь чотирьох об’єктів, у якій об’єкт A «значно важливіший» за B (оцінка 5):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>1</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>1/5</td>
+<td>1</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>1/6</td>
+<td>1/4</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>1/7</td>
+<td>1/6</td>
+<td>1/4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="наскрізний-приклад">3.4. Наскрізний приклад</h3>
+<p>Невелика ІТ-компанія обирає хмарного провайдера серед трьох (П1, П2, П3) за чотирма критеріями: вартість, продуктивність, надійність, підтримка. Ієрархію задачі показано на рисунку 1 (ваги й пріоритети на ньому — результат розрахунку, розділ 5.3).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Ієрархія задачі вибору хмарного провайдера з вагами критеріїв і глобальними пріоритетами альтернатив" decoding="async" loading="lazy" src="files/138/fig1.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Ієрархія задачі вибору хмарного провайдера з вагами критеріїв і глобальними пріоритетами альтернатив</em></p>
+<p>Матриця порівняння критеріїв щодо мети (надійність для компанії найважливіша, вартість — на другому місці):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>Вартість</th>
+<th>Продуктивність</th>
+<th>Надійність</th>
+<th>Підтримка</th>
+<th>Вага w</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Вартість</strong></td>
+<td>1</td>
+<td>3</td>
+<td>1/2</td>
+<td>5</td>
+<td><strong>0,308</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Продуктивність</strong></td>
+<td>1/3</td>
+<td>1</td>
+<td>1/4</td>
+<td>2</td>
+<td><strong>0,119</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Надійність</strong></td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>7</td>
+<td><strong>0,509</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Підтримка</strong></td>
+<td>1/5</td>
+<td>1/2</td>
+<td>1/7</td>
+<td>1</td>
+<td><strong>0,064</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Матриці порівняння альтернатив за кожним критерієм (рядки матриць 3×3; П1 — найдешевший, П2 — найпродуктивніший, П3 — найнадійніший і з найкращою підтримкою):</p>
+<p><strong>Вартість:</strong> П1: (1, 3, 5); П2: (1/3, 1, 2); П3: (1/5, 1/2, 1)</p>
+<p><strong>Продуктивність:</strong> П1: (1, 1/4, 1/2); П2: (4, 1, 3); П3: (2, 1/3, 1)</p>
+<p><strong>Надійність:</strong> П1: (1, 1/2, 1/5); П2: (2, 1, 1/3); П3: (5, 3, 1)</p>
+<p><strong>Підтримка:</strong> П1: (1, 2, 1/2); П2: (1/2, 1, 1/3); П3: (2, 3, 1)</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Узгоджена матриця.</strong> Якби справжні ваги об’єктів <img alt="w_1, \dots, w_n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fb82c83b176.svg" style="height:1.441ex;vertical-align:-0.439ex;"/> були відомі, ідеальна матриця порівнянь мала б вигляд <img alt="a_{ij} = w_i / w_j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdfa3ee5ab6.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>. Така матриця <strong>повністю узгоджена</strong>: <img alt="a_{ik} = a_{ij} \cdot a_{jk}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f3cee70a272.svg" style="height:1.985ex;vertical-align:-0.666ex;"/> для будь-яких <img alt="i, j, k" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f52d9a110d0.svg" style="height:2.032ex;vertical-align:-0.462ex;"/> (якщо A вдвічі важливіший за B, а B утричі важливіший за C, то A у шість разів важливіший за C). Для неї <img alt="A w = n w" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f72007cb884.svg" style="height:1.805ex;vertical-align:-0.186ex;"/>: вектор ваг — власний вектор, а <img alt="\lambda_{\max} = n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f473354d61c.svg" style="height:1.927ex;vertical-align:-0.357ex;"/>. Тому ваги й шукають як головний власний вектор матриці.</p>
+<p><strong>2. Неузгодженість.</strong> Реальні судження не ідеальні, і тоді <img alt="\lambda_{\max} &gt; n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f3e3c565933.svg" style="height:1.927ex;vertical-align:-0.357ex;"/>: що більша неузгодженість, то більше <img alt="\lambda_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f1174614e8b.svg" style="height:1.927ex;vertical-align:-0.357ex;"/> перевищує <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>. Звідси</p>
+<p><strong>індекс узгодженості</strong> ІУ <img alt="= \dfrac{\lambda_{\max} - n}{n - 1}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f588025c95b.svg" style="height:4.837ex;vertical-align:-1.738ex;"/>, <strong>відношення узгодженості</strong> ВУ = ІУ / ВІ</p>
+<p>(розрахунок — у розділі 5.2). Значення ВІ для матриць порядку <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> за Сааті: 0 для <img alt="n \le 2" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f57e85fd87f.svg" style="height:1.819ex;vertical-align:-0.312ex;"/>; 0,58 для <img alt="n = 3" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fccb8448364.svg" style="height:1.69ex;vertical-align:-0.186ex;"/>; 0,90 для 4; 1,12 для 5; 1,24 для 6; 1,32 для 7; 1,41 для 8; 1,45 для 9; 1,49 для 10.</p>
+<p><strong>3. Правило 10%.</strong> Судження вважають прийнятними, якщо ВУ ≤ 0,1, тобто неузгодженість не перевищує 10% від тієї, що мала б випадково заповнена матриця. Інакше судження переглядають.</p>
+<p><strong>4. Матриці 2×2 завжди узгоджені</strong>, бо в них лише одне незалежне судження. Неузгодженість можлива, починаючи з трьох об’єктів. Найгрубший її вид — <strong>циклічні судження</strong>: A кращий за B, B кращий за C, а C кращий за A (усі оцінки 3). Для такої матриці ВУ ≈ 1,149, що в понад десять разів перевищує допустиме значення.</p>
+<p><strong>5. Синтез — це зважена сума.</strong> Глобальний пріоритет альтернативи <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> обчислюють як</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="G_i = \sum_{k} w_k \, p_{ik}," class="lecture-formula" decoding="async" loading="lazy" src="files/138/fd0943c4f3e.svg" style="height:4.899ex;vertical-align:-2.75ex;"/></span></p>
+<p>де <img alt="w_k" class="lecture-formula" decoding="async" loading="lazy" src="files/138/ff382355987.svg" style="height:1.359ex;vertical-align:-0.357ex;"/> — вага критерію <img alt="k" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f0d0f5e2c9c.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>, а <img alt="p_{ik}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f0d240e0377.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> — локальний пріоритет альтернативи <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> за критерієм <img alt="k" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f0d0f5e2c9c.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>. Отже, на етапі синтезу МАІ діє як метод зваженої суми (Тема #05) з тим самим постулатом компенсованості, але ваги й оцінки альтернатив отримано з попарних порівнянь, а не задано безпосередньо.</p>
+<h2 id="метод-аналізу-ієрархій">5. Метод аналізу ієрархій</h2>
+<h3 id="обчислення-вектора-пріоритетів">5.1. Обчислення вектора пріоритетів</h3>
+<p>Точний вектор пріоритетів — нормований головний власний вектор матриці. Для ручних розрахунків використовують чотири способи <strong>грубої оцінки</strong>:</p>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li><strong>Спосіб 1 «Суми за рядками»</strong>: підсумувати елементи кожного рядка й поділити кожну суму на суму всіх елементів матриці.</li>
+<li><strong>Спосіб 2 «Суми за стовпцями»</strong>: підсумувати елементи кожного стовпця, узяти обернені величини сум і нормувати їх, щоб їхня сума дорівнювала одиниці.</li>
+<li><strong>Спосіб 3 «Зворотні величини»</strong> (усереднення за нормованими стовпцями): поділити кожен елемент на суму свого стовпця, потім обчислити середнє кожного рядка.</li>
+<li><strong>Спосіб 4 «Середньогеометричні значення за рядком»</strong>: перемножити елементи кожного рядка, узяти корінь <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>-го степеня з добутку й нормувати отримані значення.</li>
+</ol>
+<p>Точність зростає від способу 1 до способу 4, але ускладнюються обчислення. Спосіб 4 для обернено-симетричних матриць дає результат, дуже близький до точного, і саме він обов’язковий у лабораторній роботі #06.</p>
+<p><strong>Приклад.</strong> Для матриці розділу 3.3:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Об’єкт</th>
+<th>Спосіб 1</th>
+<th>Спосіб 2</th>
+<th>Спосіб 3</th>
+<th>Спосіб 4</th>
+<th>Точний власний вектор</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>0,511</td>
+<td>0,688</td>
+<td>0,591</td>
+<td>0,614</td>
+<td>0,619</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>0,301</td>
+<td>0,162</td>
+<td>0,244</td>
+<td>0,239</td>
+<td>0,235</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>0,146</td>
+<td>0,092</td>
+<td>0,115</td>
+<td>0,103</td>
+<td>0,101</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>0,042</td>
+<td>0,058</td>
+<td>0,050</td>
+<td>0,045</td>
+<td>0,045</td>
+</tr>
+</tbody>
+</table></div>
+<p>Способи 3 і 4 майже збігаються з точним власним вектором; спосіб 2 помітно завищує пріоритет A, спосіб 1 — занижує.</p>
+<h3 id="перевірка-узгодженості">5.2. Перевірка узгодженості</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Помножити матрицю <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> справа на вектор пріоритетів <img alt="w" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f2b85144810.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>: отримати вектор <img alt="A w" class="lecture-formula" decoding="async" loading="lazy" src="files/138/ff2d198259d.svg" style="height:1.645ex;vertical-align:-0.025ex;"/>.</li>
+<li>Поділити кожну компоненту <img alt="A w" class="lecture-formula" decoding="async" loading="lazy" src="files/138/ff2d198259d.svg" style="height:1.645ex;vertical-align:-0.025ex;"/> на відповідну компоненту <img alt="w" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f2b85144810.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>.</li>
+<li>Середнє арифметичне отриманих відношень — оцінка <img alt="\lambda_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f1174614e8b.svg" style="height:1.927ex;vertical-align:-0.357ex;"/>.</li>
+<li>Обчислити ІУ <img alt="= (\lambda_{\max} - n)/(n - 1)" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f562ccf28d9.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, знайти ВІ для порядку <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, обчислити ВУ <img alt="=" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f22683778ae.svg" style="height:1.505ex;vertical-align:-0.186ex;"/> ІУ/ВІ.</li>
+<li>Якщо ВУ ≤ 0,1 — судження прийнятно узгоджені; інакше — переглянути їх.</li>
+</ol>
+<p><strong>Приклад.</strong> Для матриці розділу 3.3 за способом 4:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Об’єкт</th>
+<th>Добуток рядка</th>
+<th>Корінь 4-го степеня</th>
+<th>Пріоритет w</th>
+<th>(A·w)ᵢ</th>
+<th>(A·w)ᵢ / wᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>210,0000</td>
+<td>3,807</td>
+<td>0,614</td>
+<td>2,738</td>
+<td>4,462</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>4,8000</td>
+<td>1,480</td>
+<td>0,239</td>
+<td>1,042</td>
+<td>4,367</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>0,1667</td>
+<td>0,639</td>
+<td>0,103</td>
+<td>0,444</td>
+<td>4,311</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>0,0060</td>
+<td>0,278</td>
+<td>0,045</td>
+<td>0,198</td>
+<td>4,421</td>
+</tr>
+</tbody>
+</table></div>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\lambda_{\max} = \frac{4{,}462 + 4{,}367 + 4{,}311 + 4{,}421}{4} \approx 4{,}390" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f5a5f33765b.svg" style="height:4.613ex;vertical-align:-1.552ex;"/></span></p>
+<p>ІУ <img alt="= \dfrac{4{,}390 - 4}{3} \approx 0{,}1301" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f66214cf93f.svg" style="height:4.663ex;vertical-align:-1.602ex;"/>; для <img alt="n = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f570dfa09e8.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> ВІ <img alt="= 0{,}90" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f039c7f1c56.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>; ВУ <img alt="= \dfrac{0{,}1301}{0{,}90} \approx 0{,}1445" class="lecture-formula" decoding="async" loading="lazy" src="files/138/faa8c8e14d7.svg" style="height:5.027ex;vertical-align:-1.991ex;"/>.</p>
+<p>ВУ ≈ 0,145 &gt; 0,1: судження в цій матриці <strong>неприйнятно неузгоджені</strong>, і особі, яка приймає рішення, варто їх переглянути. Наприклад, A «значно важливіший» за B (5) і B «явно важливіший» за D (6), але A лише «явно важливіший» за D (7), тоді як за узгодженості мало б бути близько 5 · 6 = 30, що перевищує шкалу. Така «тіснота» шкали — типове джерело неузгодженості.</p>
+<h3 id="синтез-наскрізний-приклад">5.3. Синтез: наскрізний приклад</h3>
+<p><strong>Приклад.</strong> Вектор пріоритетів критеріїв (спосіб 4) — останній стовпець матриці розділу 3.4: надійність 0,509, вартість 0,308, продуктивність 0,119, підтримка 0,064. Його ВУ ≈ 0,0079 — судження добре узгоджені.</p>
+<p>Локальні пріоритети альтернатив за кожним критерієм (спосіб 4):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Критерій (вага)</th>
+<th>П1</th>
+<th>П2</th>
+<th>П3</th>
+<th>ВУ матриці</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вартість (0,308)</td>
+<td>0,648</td>
+<td>0,230</td>
+<td>0,122</td>
+<td>0,0032</td>
+</tr>
+<tr class="even">
+<td>Продуктивність (0,119)</td>
+<td>0,136</td>
+<td>0,625</td>
+<td>0,238</td>
+<td>0,0158</td>
+</tr>
+<tr class="odd">
+<td>Надійність (0,509)</td>
+<td>0,122</td>
+<td>0,230</td>
+<td>0,648</td>
+<td>0,0032</td>
+</tr>
+<tr class="even">
+<td>Підтримка (0,064)</td>
+<td>0,297</td>
+<td>0,163</td>
+<td>0,540</td>
+<td>0,0079</td>
+</tr>
+</tbody>
+</table></div>
+<p>Усі матриці альтернатив узгоджені (ВУ &lt; 0,1). Глобальний пріоритет, наприклад, для П3:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="G_{3} = 0{,}308 \cdot 0{,}122 + 0{,}119 \cdot 0{,}238 + 0{,}509 \cdot 0{,}648 + 0{,}064 \cdot 0{,}540 \approx 0{,}431" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4669e4fdfb.svg" style="height:2.034ex;vertical-align:-0.439ex;"/></span></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Провайдер</th>
+<th>Глобальний пріоритет</th>
+<th>Місце</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>П1</td>
+<td><strong>0,297</strong></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>П2</td>
+<td><strong>0,272</strong></td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>П3</td>
+<td><strong>0,431</strong></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Найкращий — <strong>П3</strong>: він найнадійніший, а надійність має найбільшу вагу. Найдешевший П1 — на другому місці, найпродуктивніший П2 — на третьому, бо продуктивність важить лише 0,119.</p>
+<h3 id="порівняння-способів">5.4. Порівняння способів</h3>
+<p>Той самий розрахунок, виконаний усіма способами:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Спосіб</th>
+<th>П1</th>
+<th>П2</th>
+<th>П3</th>
+<th>Порядок</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Спосіб 1</td>
+<td>0,306</td>
+<td>0,279</td>
+<td>0,415</td>
+<td>П3 &gt; П1 &gt; П2</td>
+</tr>
+<tr class="even">
+<td>Спосіб 2</td>
+<td>0,288</td>
+<td>0,267</td>
+<td>0,445</td>
+<td>П3 &gt; П1 &gt; П2</td>
+</tr>
+<tr class="odd">
+<td>Спосіб 3</td>
+<td>0,297</td>
+<td>0,273</td>
+<td>0,430</td>
+<td>П3 &gt; П1 &gt; П2</td>
+</tr>
+<tr class="even">
+<td>Спосіб 4</td>
+<td>0,297</td>
+<td>0,272</td>
+<td>0,431</td>
+<td>П3 &gt; П1 &gt; П2</td>
+</tr>
+<tr class="odd">
+<td>Точний власний вектор</td>
+<td>0,297</td>
+<td>0,272</td>
+<td>0,431</td>
+<td>П3 &gt; П1 &gt; П2</td>
+</tr>
+</tbody>
+</table></div>
+<p>У цьому прикладі всі способи дають однаковий порядок, а способи 3, 4 і точний метод збігаються до тисячних. Так буває не завжди: за неузгоджених суджень чи близьких пріоритетів грубі способи можуть поміняти альтернативи місцями (розділ 6.3).</p>
+<h3 id="аналіз-чутливості">5.5. Аналіз чутливості</h3>
+<p>Як і в методі зваженої суми, результат перевіряють на стійкість до ваг критеріїв. Змінимо вагу вартості, пропорційно перерахувавши інші ваги:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Вага «Вартість»</th>
+<th>0,1</th>
+<th>0,2</th>
+<th>0,3</th>
+<th>0,4</th>
+<th>0,5</th>
+<th>0,6</th>
+<th>0,7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Найкращий</td>
+<td>П3</td>
+<td>П3</td>
+<td>П3</td>
+<td>П3</td>
+<td>П1</td>
+<td>П1</td>
+<td>П1</td>
+</tr>
+</tbody>
+</table></div>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Глобальні пріоритети провайдерів залежно від ваги критерію «Вартість»" decoding="async" loading="lazy" src="files/138/fig2.svg" style="width:80.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Глобальні пріоритети провайдерів залежно від ваги критерію «Вартість»</em></p>
+<p>Лінії П3 і П1 перетинаються за вагою вартості приблизно 0,45: якщо вартість для компанії стане важливішою, найкращим буде найдешевший П1. Базова вага 0,31 віддалена від точки перетину на ≈ 0,14: вибір П3 помірно стійкий.</p>
+<h3 id="перевірка-результату">5.6. Перевірка результату</h3>
+<ol type="1">
+<li><strong>Кожна матриця обернено-симетрична</strong>, на діагоналі — одиниці.</li>
+<li><strong>Сума кожного вектора пріоритетів дорівнює одиниці</strong> (з точністю до округлення).</li>
+<li><strong>ВУ обчислено для кожної матриці</strong> — критеріїв і всіх матриць альтернатив; неузгоджені названо у висновку.</li>
+<li><strong>Сума глобальних пріоритетів дорівнює одиниці</strong> — корисна перевірка синтезу.</li>
+<li><strong>Результати двох способів порівняно</strong>, розбіжності пояснено.</li>
+</ol>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Неузгоджена матриця критеріїв.</strong> Якщо ВУ &gt; 0,1, судження переглядають: шукають найбільш «підозрілі» порівняння (ті, для яких <img alt="a_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4a2cb8f403.svg" style="height:1.663ex;vertical-align:-0.666ex;"/> найсильніше відрізняється від <img alt="w_i/w_j" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f5fee16aec8.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>) і уточнюють їх. У лабораторній роботі #06 матриці критеріїв у варіантах 5, 6, 7, 8, 9, 10, 11 (дані методичних вказівок) мають ВУ від 0,25 до 0,41 — це слід зазначити у висновку. Прийнятну узгодженість (ВУ ≤ 0,1) мають 21 варіант, помірну неузгодженість (0,1 &lt; ВУ &lt; 0,2) — 22 варіанти.</p>
+<p><strong>6.2. Неузгоджені матриці альтернатив.</strong> Неузгодженими бувають не лише матриці критеріїв. У варіантах лабораторної роботи #06 у кожному варіанті є неузгоджені матриці альтернатив 3×3: у варіантах 1–3 і 5–11 (дані методичних вказівок) — від 3 до 5 з восьми, у решті варіантів — одна або дві, свідомо. Тому завдання вимагає перевірити <strong>всі</strong> дев’ять матриць, назвати неузгоджені й у висновку вказати, які судження варто переглянути. Для матриці 3×3 це кілька простих обчислень із ВІ = 0,58.</p>
+<p><strong>6.3. Різні способи — різний порядок.</strong> Для неузгоджених матриць грубі способи дають помітно різні вектори. У 21 варіанті лабораторної роботи способи 1–3 дають інший порядок альтернатив, ніж спосіб 4. Це не помилка розрахунку: у висновку треба назвати, який спосіб точніший (спосіб 4) і чому.</p>
+<p><strong>6.4. Майже рівні глобальні пріоритети.</strong> Якщо дві найкращі альтернативи різняться менше ніж на 0,01, результат чутливий до округлень і до найменших змін суджень. У лабораторній роботі #06 це варіанти 3, 13, 18; обчислення ведуть з точністю щонайменше до чотирьох знаків.</p>
+<p><strong>6.5. Рівноцінні об’єкти.</strong> Якщо всі порівняння в матриці — одиниці, усі пріоритети однакові (<img alt="1/n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f5431bacbce.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>), і матриця повністю узгоджена. Такий критерій не розрізняє альтернатив.</p>
+<p><strong>6.6. Багато об’єктів.</strong> Для <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/138/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> об’єктів потрібно <img alt="n(n-1)/2" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f39d7d0d6e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> суджень, і що їх більше, то важче зберегти узгодженість. Тому на одному рівні ієрархії намагаються мати не більше 7–9 елементів, а складні критерії розбивають на підкритерії.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Порушення оберненої симетричності.</strong> Під діагоналлю має стояти обернена величина: якщо <img alt="a_{12} = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4bdb82ce9e.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>, то <img alt="a_{21} = 1/5" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f4535025e46.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, а не 5.</li>
+<li><strong>Читання «стовпець відносно рядка».</strong> Оцінка в клітинці <img alt="(i, j)" class="lecture-formula" decoding="async" loading="lazy" src="files/138/f29f8dae5c2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — це перевага об’єкта <strong>рядка</strong> над об’єктом <strong>стовпця</strong>.</li>
+<li><strong>Ненормований вектор.</strong> Середні геометричні або суми рядків треба поділити на їхню суму.</li>
+<li><strong>Неправильна формула ІУ.</strong> ІУ <img alt="= (\lambda_{\max} - n)/(n-1)" class="lecture-formula" decoding="async" loading="lazy" src="files/138/ffb0f552d64.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: і різницю, і знаменник легко переплутати.</li>
+<li><strong>ВІ не для того порядку.</strong> Для матриці критеріїв 8×8 ВІ = 1,41, для матриць альтернатив 3×3 — 0,58.</li>
+<li><strong>Синтез «не тими» векторами.</strong> Глобальний пріоритет альтернативи — сума добутків <strong>ваг критеріїв</strong> на <strong>її локальні пріоритети</strong> за цими критеріями.</li>
+<li><strong>Грубе округлення.</strong> Пріоритети з двома знаками можуть поміняти місцями близькі альтернативи.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Метод аналізу ієрархій замінює важке для людини пряме призначення ваг низкою простих попарних порівнянь, з яких ваги обчислюються як головні власні вектори матриць, а синтез поєднує їх у глобальні пріоритети альтернатив. Його важлива перевага — вбудована перевірка узгодженості: відношення узгодженості показує, чи не суперечать судження одне одному, і матриця з методичних вказівок з ВУ ≈ 0,145 демонструє, що таке трапляється навіть у навчальних прикладах. У наскрізному прикладі за узгоджених суджень найкращим виявився найнадійніший провайдер П3 з глобальним пріоритетом 0,431, і цей вибір зберігається, доки вага вартості не перевищить приблизно 0,45. На етапі синтезу метод діє як зважена сума, тож успадковує її постулат компенсованості й потребує аналізу чутливості.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>З яких рівнів складається ієрархія задачі в методі аналізу ієрархій і що порівнюють на кожному рівні?</li>
+<li>Як заповнюють матрицю попарних порівнянь і що означає її обернена симетричність?</li>
+<li>Порівняйте чотири способи грубої оцінки вектора пріоритетів. Чому спосіб середніх геометричних вважають найточнішим із них?</li>
+<li>Як обчислюють індекс і відношення узгодженості і чому для узгодженої матриці головне власне значення дорівнює її порядку?</li>
+<li>Як обчислюють глобальні пріоритети альтернатив і чим синтез у методі аналізу ієрархій схожий на метод зваженої суми?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Ієрархія задачі</strong> — багаторівнева структура «мета — критерії — альтернативи».</li>
+<li><strong>Матриця попарних порівнянь</strong> — квадратна обернено-симетрична таблиця оцінок переваги об’єкта рядка над об’єктом стовпця.</li>
+<li><strong>Шкала Сааті</strong> — шкала чисел від 1 до 9 і обернених до них для вираження попарних порівнянь.</li>
+<li><strong>Вектор пріоритетів</strong> — нормований головний власний вектор матриці попарних порівнянь.</li>
+<li><strong>Глобальний пріоритет</strong> — зважена сума локальних пріоритетів альтернативи з вагами критеріїв.</li>
+<li><strong>Відношення узгодженості</strong> — відношення індексу узгодженості до випадкового індексу; прийнятне значення не перевищує 0,1.</li>
+<li><strong>Синтез</strong> — поєднання локальних пріоритетів усіх рівнів ієрархії в глобальні пріоритети альтернатив.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Мічківський С. М., Подольський Р. Ю., Талапов Т. К. <a class="autolink" href="files/166/MichkivskyiSM_PodolskyiRYu_TalapovTK-Systemy_ta_metody_pryiniattia_rishen.pdf">Системи та методи прийняття рішень : методичні вказівки</a>. Старобільськ : ЛНАУ, 2020. 80 с. Розд. 4, с. 49–65.</li>
+<li>Катренко А. В. Системний аналіз : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 396 с. ISBN 978-966-418-102-7. Розд. 4.</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. Розд. 8.</li>
+<li>Методи та моделі прийняття рішень у складних системах : навч. посіб. / В. М. Теслюк, В. М. Сеньківський, І. В. Піх, А. В. Кудряшова. Львів : Вид-во Львів. політехніки, 2025. 200 с.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-05.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #05</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-06-metod-analizu-iierarkhii.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #06. Метод аналізу ієрархій</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/139/TIPR-06-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #06. Метод аналізу ієрархій (метод аналітичної ієрархії) (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>166 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/140/TIPR-06-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #06. Метод аналізу ієрархій (метод аналітичної ієрархії)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>930 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-06-metod-analizu-iierarkhii.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #06. Метод аналізу ієрархій</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-06.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #06</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

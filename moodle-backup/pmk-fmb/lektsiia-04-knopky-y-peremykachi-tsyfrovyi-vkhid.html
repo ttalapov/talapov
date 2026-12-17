@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #04. Кнопки й перемикачі: цифровий вхід — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #04. Кнопки й перемикачі: цифровий вхід Мета і завдання лекції Ознайомити студ…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s04" class="hover:text-accent">Тема #04. Кнопки й перемикачі: цифровий вхід</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #04. Кнопки й перемикачі: цифровий вхід</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/120/PMK-04-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-04.-кнопки-й-перемикачі-цифровий-вхід">Тема #04. Кнопки й перемикачі: цифровий вхід</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із цифровими входами Arduino, кнопкою, перемикачем і датчиком нахилу, умовним оператором <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if</code>/<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">else</code>, логічними операторами й монітором порту; навчити зчитувати стан кнопки, рахувати натискання з захистом від брязкоту контактів і поєднувати кілька входів у логіці пристрою.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: чому вхід без резистора «висить у повітрі» і як його підтягує режим <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code>; чому натиснута кнопка з підтягуванням читається як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>; чим натискання (фронт) відрізняється від стану кнопки; що таке брязкіт контактів; як працюють <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if</code>/<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">else</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&amp;&amp;</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">||</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">!</code> і монітор порту; <strong>вміти</strong>: підключити кнопку й перемикач, керувати виходами за станом входу, лічити натискання з прапорцем попереднього стану й затримкою від брязкоту, виводити повідомлення в монітор порту.</p>
+<hr/>
+<h2 id="вступ-від-виходів-до-входів">1. Вступ: від виходів до входів</h2>
+<p>У Темах #01–#03 плата лише керувала: світлом, кольором, звуком. Тепер вона «слухатиме» людину. Кнопка дзвінка, вимикач світла, перемикач режиму пральної машини, кінцевий вимикач дверцят мікрохвильовки, датчик удару в автомобільній сигналізації — усе це <strong>цифрові входи</strong>: контакт замкнено або розімкнено, два стани, як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> на виході.</p>
+<p>Разом із входами з’являється <strong>логіка</strong>: «якщо кнопку натиснуто — увімкнути», «якщо дзвінок і не тихий режим — подзвонити». Умовний оператор <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if</code>/<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">else</code> і логічні оператори в C++ такі самі, як у JavaScript: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">else</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&amp;&amp;</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">||</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">!</code>. А щоб бачити, що відбувається всередині програми, знадобиться <strong>монітор порту</strong> — аналог <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">console.log()</code>.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Цифровий вхід</strong> — це вивід у режимі введення, з якого програма читає рівень <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> функцією <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalRead()</code>.</p>
+<p><strong>Кнопка</strong> (тактова) — це контакт, замкнений лише поки його натискають.</p>
+<p><strong>Перемикач</strong> — це контакт, що лишається в обраному положенні (замкнено або розімкнено) після перемикання.</p>
+<p><strong>Підтягувальний резистор</strong> — це резистор між входом і 5 В (або GND), що задає входу визначений стан, коли контакт розімкнено.</p>
+<p><strong>INPUT_PULLUP</strong> — це режим виводу, у якому вмикається вбудований підтягувальний резистор 20–50 кОм до 5 В.</p>
+<p><strong>Монітор порту</strong> — це вікно середовища, у якому видно текст, що програма надсилає через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial</code>.</p>
+<p><strong>Брязкіт контактів</strong> — це багаторазове замикання й розмикання контактів протягом кількох мілісекунд у момент натискання чи відпускання.</p>
+<p><strong>Прапорець</strong> — це змінна, що запам’ятовує стан (наприклад, попередній стан кнопки або режим) між проходами <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</p>
+<h2 id="кнопка-й-цифровий-вхід">3. Кнопка й цифровий вхід</h2>
+<h3 id="підключення-з-input_pullup">3.1. Підключення з INPUT_PULLUP</h3>
+<p>Найпростіша схема: один вивід кнопки — до цифрового виводу Arduino, другий — до GND, режим <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code>. Поки кнопку не натиснуто, вбудований резистор тримає вхід на 5 В — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Натиснута кнопка з’єднує вхід із GND — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> (рис. 1). Логіка <strong>обернена</strong>: «натиснуто» = <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>.</p>
+<p>Без підтягування вхід із розімкненою кнопкою ні до чого не під’єднаний і «ловить» наводки: на справжній платі він читається то <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, то <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> випадково. Зовнішній резистор 10 кОм теж розв’язує проблему, але <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code> не потребує жодної деталі.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Кнопка з підтягуванням: розімкнено — HIGH, натиснуто — LOW" decoding="async" loading="lazy" src="files/119/fig1.svg" style="width:82.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Кнопка з підтягуванням: розімкнено — HIGH, натиснуто — LOW</em></p>
+<h3 id="digitalread-і-ifelse">3.2. digitalRead() і if/else</h3>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalRead(вивід)</code> повертає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>. Умовний оператор <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if (умова) { … } else { … }</code> виконує перший блок, коли умова істинна, і другий — коли хибна. Порівняння — подвійним знаком <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">==</code>, як у JavaScript (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">===</code> у C++ немає).</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Кнопка керує світлодіодом: натиснута — світить, відпущена — ні</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span>      <span style="color:#5B6B7C;font-style:italic">// кнопка: один вивід — D2, другий — GND</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// вбудований світлодіод L</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// вхід із підтягуванням до 5 В</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// LOW — кнопку натиснуто</span></span>
+<span>    digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Симуляція: кнопку натиснуто на 300-й мс і відпущено на 800-й; світлодіод вмикається через 20 мкс після натискання й вимикається одразу після відпускання. До натискання й після відпускання він не світить.</p>
+<h2 id="монітор-порту">4. Монітор порту</h2>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.begin(9600)</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> відкриває зв’язок із комп’ютером на швидкості 9600 біт/с, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.print()</code> друкує текст, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.println()</code> — текст і перехід на новий рядок. Швидкість у програмі й у вікні монітора має збігатися, інакше замість тексту з’являться «кракозябри». У Tinkercad монітор відкривається кнопкою <strong>Serial Monitor</strong> під кодом, у Wokwi — сам під схемою, в Arduino IDE — <strong>Tools → Serial Monitor</strong>.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Arduino (C++)</th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.println("Start");</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print("Start")</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">console.log("Start");</code></td>
+</tr>
+<tr class="even">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.print(x);</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print(x, end="")</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">state == LOW ? "pressed" : "released"</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">"pressed" if state == LOW else "released"</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">state === LOW ? "pressed" : "released"</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Монітор порту: стан кнопки двічі на секунду</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span>                 <span style="color:#5B6B7C;font-style:italic">// швидкість обміну — 9600 біт/с</span></span>
+<span>  Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Start"</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Button: "</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>state <span>==</span> LOW <span>?</span> <span style="color:#2E7D32">"pressed"</span> <span>:</span> <span style="color:#2E7D32">"released"</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Повідомлення пишемо латиницею: монітор Arduino IDE і Wokwi показують українські літери, але не всі середовища (а на дисплеї LCD, Тема #10, кирилиці немає зовсім). У симуляції кнопку тримали з 600-ї до 1400-ї мс, і монітор показав:</p>
+<pre><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Start
+Button: released
+Button: released
+Button: pressed
+Button: released
+Button: released</code></pre>
+<h2 id="натискання-а-не-стан-прапорець-і-фронт">5. Натискання, а не стан: прапорець і фронт</h2>
+<p>Лічильнику гостей потрібне не «кнопку тримають», а «кнопку <strong>щойно</strong> натиснули» — момент переходу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH → LOW</code>, <strong>фронт</strong>. Для цього програма пам’ятає попередній стан у змінній-прапорці <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lastState</code> і порівнює з поточним. Змінні <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">count</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lastState</code> оголошено <strong>поза</strong> функціями (глобальні) — вони зберігають значення між проходами <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Лічильник натискань: фронт HIGH → LOW, без захисту від брязкоту</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> count <span>=</span> <span style="color:#B35C00">0</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// скільки разів натиснули</span></span>
+<span><span style="color:#1C7293">int</span> lastState <span>=</span> HIGH<span>;</span>          <span style="color:#5B6B7C;font-style:italic">// стан кнопки на попередньому проході</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>==</span> LOW <span>&amp;&amp;</span> lastState <span>==</span> HIGH<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// щойно натиснули</span></span>
+<span>    count<span>++;</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Presses: "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>count<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  lastState <span>=</span> state<span>;</span>           <span style="color:#5B6B7C;font-style:italic">// запам’ятати для наступного проходу</span></span>
+<span><span>}</span></span></code></pre>
+<p>Логічний оператор <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&amp;&amp;</code> («і») вимагає обох умов: зараз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> <strong>і</strong> перед тим був <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Інші логічні оператори: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">||</code> («або») і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">!</code> («не»).</p>
+<p>Прапорець потрібен і звуку. Якщо викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> на кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>, поки кнопку тримають, таймер перезапускається тисячі разів за секунду й тон спотворюється (розділ 9 лекції). Правильно — почати звук у момент натискання й зупинити в момент відпускання, а «чи грає вже звук» пам’ятати в змінній типу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">bool</code> (лише <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">true</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">false</code>):</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Кнопка вмикає звук: tone() — лише в момент зміни стану</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> playing <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span>          <span style="color:#5B6B7C;font-style:italic">// прапорець: звук уже грає?</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>BUZZER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">bool</span> pressed <span>=</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>pressed <span>&amp;&amp;</span> <span>!</span>playing<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// щойно натиснули — почати звук</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">1000</span><span>);</span></span>
+<span>    playing <span>=</span> <span style="color:#0B2545;font-weight:bold">true</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>pressed <span>&amp;&amp;</span> playing<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// щойно відпустили — зупинити</span></span>
+<span>    noTone<span>(</span>BUZZER_PIN<span>);</span></span>
+<span>    playing <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції, поки кнопку тримають, на виводі 8 рівно 1000 Гц.</p>
+<h2 id="брязкіт-контактів">6. Брязкіт контактів</h2>
+<p>Механічні контакти в момент натискання не замикаються одразу: вони кілька разів відскакують, і за 1–5 мс вхід кілька разів змінює стан (рис. 2). Для людини це одне натискання, для програми, що виконує <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> десятки тисяч разів за секунду, — кілька.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Брязкіт контактів: перші 3 мс після натискання (сценарій симуляції)" decoding="async" loading="lazy" src="files/119/fig2.svg" style="width:80.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Брязкіт контактів: перші 3 мс після натискання (сценарій симуляції)</em></p>
+<p>У симуляції три натискання, кожне з брязкотом, попередній скетч порахував як 15. Найпростіший захист: помітивши зміну стану, зачекати, поки контакти заспокояться (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DEBOUNCE_MS</code> = 30 мс), і прочитати вхід ще раз:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Лічильник натискань із захистом від брязкоту контактів</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DEBOUNCE_MS <span>=</span> <span style="color:#B35C00">30</span><span>;</span>    <span style="color:#5B6B7C;font-style:italic">// час, поки контакти «брязкотять», мс</span></span>
+<span><span style="color:#1C7293">int</span> count <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> lastState <span>=</span> HIGH<span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>!=</span> lastState<span>)</span> <span>{</span>    <span style="color:#5B6B7C;font-style:italic">// стан змінився — чекаємо, поки вщухне</span></span>
+<span>    delay<span>(</span>DEBOUNCE_MS<span>);</span></span>
+<span>    state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// і читаємо ще раз</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>==</span> LOW <span>&amp;&amp;</span> lastState <span>==</span> HIGH<span>)</span> <span>{</span></span>
+<span>    count<span>++;</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Presses: "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>count<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  lastState <span>=</span> state<span>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>На тих самих трьох натисканнях монітор показав рівно три рядки — від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Presses: 1</code> до <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Presses: 3</code>. Затримка 20–50 мс людині непомітна.</p>
+<h2 id="перемикач-датчик-нахилу-й-логіка-пристрою">7. Перемикач, датчик нахилу й логіка пристрою</h2>
+<p><strong>Перемикач</strong> підключають так само, як кнопку, — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code> і GND, але його стан лишається після перемикання: це режим, а не подія. <strong>Датчик нахилу</strong> (Tilt Sensor у Tinkercad) — кулька в трубці: нахил замикає контакт, як кнопка. Він теж брязкотить, тож захист потрібен і йому.</p>
+<p>Наскрізний приклад теми — <strong>дверний дзвінок</strong> із Теми #03, який тепер реагує на кнопку, рахує гостей у моніторі порту, а перемикач «тихий режим» замінює звук трьома спалахами світлодіода. Кожен п’ятий гість отримує ще й довгий сигнал: оператор <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">%</code> (остача від ділення) дає 0, коли <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">guests</code> ділиться на 5.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Дзвінок із лічильником гостей і тихим режимом</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span>      <span style="color:#5B6B7C;font-style:italic">// кнопка дзвінка</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SILENT_PIN <span>=</span> <span style="color:#B35C00">4</span><span>;</span>      <span style="color:#5B6B7C;font-style:italic">// перемикач «тихий режим»: замкнено — тихо</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DEBOUNCE_MS <span>=</span> <span style="color:#B35C00">30</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> guests <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> lastState <span>=</span> HIGH<span>;</span></span>
+<span><span style="color:#1C7293">bool</span> silent <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span>           <span style="color:#5B6B7C;font-style:italic">// прапорець: тихий режим увімкнено?</span></span>
+<span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// Сигнал гостю: звук або (у тихому режимі) три спалахи</span></span>
+<span><span style="color:#1C7293">void</span> ring<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>silent<span>)</span> <span>{</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">659</span><span>,</span> <span style="color:#B35C00">300</span><span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">350</span><span>);</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">523</span><span>,</span> <span style="color:#B35C00">500</span><span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">550</span><span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">3</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>      digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span></span>
+<span>      delay<span>(</span><span style="color:#B35C00">150</span><span>);</span></span>
+<span>      digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span></span>
+<span>      delay<span>(</span><span style="color:#B35C00">150</span><span>);</span></span>
+<span>    <span>}</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>SILENT_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>BUZZER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  silent <span>=</span> <span>(</span>digitalRead<span>(</span>SILENT_PIN<span>)</span> <span>==</span> LOW<span>);</span></span>
+<span>  <span style="color:#1C7293">int</span> state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>!=</span> lastState<span>)</span> <span>{</span></span>
+<span>    delay<span>(</span>DEBOUNCE_MS<span>);</span></span>
+<span>    state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>==</span> LOW <span>&amp;&amp;</span> lastState <span>==</span> HIGH<span>)</span> <span>{</span></span>
+<span>    guests<span>++;</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Guests: "</span><span>);</span></span>
+<span>    Serial<span>.</span>print<span>(</span>guests<span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>silent <span>?</span> <span style="color:#2E7D32">" (silent)"</span> <span>:</span> <span style="color:#2E7D32">""</span><span>);</span></span>
+<span>    ring<span>();</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>guests <span>%</span> <span style="color:#B35C00">5</span> <span>==</span> <span style="color:#B35C00">0</span> <span>&amp;&amp;</span> <span>!</span>silent<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// кожен п’ятий — довгий сигнал</span></span>
+<span>      tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">880</span><span>,</span> <span style="color:#B35C00">1000</span><span>);</span></span>
+<span>      delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>    <span>}</span></span>
+<span>  <span>}</span></span>
+<span>  lastState <span>=</span> state<span>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>Прапорець <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">silent</code> теж має тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">bool</code>. Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">!silent</code> читається «не тихо»; <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">guests % 5 == 0 &amp;&amp; !silent</code> — «п’ятий гість <strong>і</strong> не тихий режим».</p>
+<p>Симуляція: п’ять натискань у звичайному режимі й одне в тихому. Монітор: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Guests: 1</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Guests: 2</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Guests: 3</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Guests: 4</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Guests: 5</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Guests: 6 (silent)</code>. Звук: 5 разів «дінь-дон» (661 і 523 Гц), після п’ятого гостя — довгий сигнал 880 Гц протягом 999 мс; шостий гість у тихому режимі — 3 спалахи без звуку.</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>Зовнішній резистор замість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code>.</strong> Якщо кнопка з’єднує вхід із 5 В, а резистор 10 кОм тягне його до GND (стягування), логіка пряма: натиснуто = <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Читати схему перед програмою.</li>
+<li><strong>Виводи D0 і D1.</strong> Вони зайняті монітором порту; кнопки на них не підключають.</li>
+<li><strong>Вивід D13 як вхід.</strong> Вбудований світлодіод L на D13 заважає підтягуванню на справжній платі — кнопку краще підключати до інших виводів.</li>
+<li><strong>Довге утримання.</strong> Лічильник із фронтом рахує натискання один раз, хоч скільки кнопку тримати; повтор при утриманні (як у клавіатури) — окрема логіка з <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> (Тема #08).</li>
+<li><strong>Кожне K-те натискання.</strong> Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">count % K == 0</code> істинний на K-му, 2K-му, … натисканнях.</li>
+<li><strong>Перемикач із трьома виводами.</strong> Середній — спільний: його з’єднують із GND, а крайній — із входом; другий крайній лишають вільним.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">=</code> замість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">==</code>.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if (state = LOW)</code> не порівнює, а присвоює 0 — умова завжди хибна. Компілятор лише попереджає: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e1_assign.ino:11:13: warning: suggest parentheses around assignment used as truth value [-Wparentheses]</code>; у симуляції світлодіод так і не засвітився.</li>
+<li><strong>Лічити стан, а не фронт.</strong> Без прапорця <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lastState</code> лічильник зростає на кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>: у симуляції за 0,3 с утримання кнопки він дійшов до 91.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> на кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</strong> Звук спотворюється: у симуляції замість 1000 Гц — 875,1 Гц. Викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> лише в момент зміни стану, з прапорцем (розділ 5 лекції).</li>
+<li><strong>Немає захисту від брязкоту.</strong> Три натискання — 15 у лічильнику (розділ 6 лекції).</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT</code> без резистора.</strong> Вхід «висить у повітрі»: на справжній платі значення випадкові, а схема «то працює, то ні».</li>
+<li><strong>Забули <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.begin()</code> або інша швидкість у моніторі.</strong> Монітор порожній або показує незрозумілі символи.</li>
+<li><strong>Крапка з комою після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if</code>.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if (state == LOW);</code> — порожня інструкція: блок у дужках виконується завжди.</li>
+</ul>
+<h2 id="для-допитливих-переривання">10. Для допитливих: переривання</h2>
+<p>Скетч перевіряє кнопку, лише коли до неї доходить черга в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>. Якщо програма «зайнята» (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(1000)</code>), коротке натискання можна пропустити. <strong>Переривання</strong> вирішує це апаратно: на виводах 2 і 3 Arduino Uno мікроконтролер сам помічає фронт і негайно викликає функцію-обробник, хоч би що робив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: лічильник на перериванні attachInterrupt()</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span>      <span style="color:#5B6B7C;font-style:italic">// переривання є лише на виводах 2 і 3</span></span>
+<span><span style="color:#1C7293">volatile</span> <span style="color:#1C7293">int</span> count <span>=</span> <span style="color:#B35C00">0</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// volatile: змінюється в перериванні</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> onPress<span>()</span> <span>{</span>               <span style="color:#5B6B7C;font-style:italic">// обробник: викликається на кожен фронт</span></span>
+<span>  count<span>++;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  attachInterrupt<span>(</span>digitalPinToInterrupt<span>(</span>BUTTON_PIN<span>),</span> onPress<span>,</span> FALLING<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Count: "</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>count<span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span>           <span style="color:#5B6B7C;font-style:italic">// програма «зайнята», а натискання не губляться</span></span>
+<span><span>}</span></span></code></pre>
+<p>Змінну, яку змінює обробник, позначають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">volatile</code> — компілятор не кешуватиме її значення. Обробник має бути коротким: без <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial</code>. У симуляції монітор показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Count: 0, Count: 2, Count: 3, Count: 8</code>: два натискання, що трапилися під час однієї <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(1000)</code>, не загубилися, але останнє натискання з брязкотом додало до лічильника 5 — переривання теж потребує захисту від брязкоту. Докладніше про переривання — у Темі #11.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Цифровий вхід із <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code> читається як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, поки кнопку не натиснуто, і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, коли натиснуто. Подія «натиснули» — це фронт <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH → LOW</code>, який ловлять прапорцем попереднього стану, а брязкіт контактів відсікають затримкою: у симуляції три натискання без захисту дали 15, із захистом — рівно 3. Умови <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if</code>/<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">else</code> і логічні оператори <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&amp;&amp;</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">||</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">!</code> поєднують кілька входів у логіку пристрою, а монітор порту показує, що відбувається в програмі.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чому кнопка, підключена до GND у режимі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code>, натиснута читається як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>?</li>
+<li>Чим відрізняється лічильник, що перевіряє стан кнопки, від лічильника, що ловить фронт?</li>
+<li>Що таке брязкіт контактів і чому без захисту одне натискання рахується кілька разів?</li>
+<li>Порівняйте кнопку й перемикач: чому кнопку обробляють як подію, а перемикач — як режим?</li>
+<li>Чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if (state = LOW)</code> компілюється, але працює неправильно?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Цифровий вхід</strong> — вивід у режимі введення, з якого програма читає HIGH або LOW.</li>
+<li><strong>Кнопка</strong> — контакт, замкнений лише поки його натискають.</li>
+<li><strong>Перемикач</strong> — контакт, що лишається в обраному положенні після перемикання.</li>
+<li><strong>Підтягувальний резистор</strong> — резистор, що задає входу визначений стан, коли контакт розімкнено.</li>
+<li><strong>INPUT_PULLUP</strong> — режим виводу з вбудованим підтягувальним резистором до 5 В.</li>
+<li><strong>Монітор порту</strong> — вікно середовища з текстом, який програма надсилає через Serial.</li>
+<li><strong>Брязкіт контактів</strong> — багаторазове замикання й розмикання контактів за кілька мілісекунд під час натискання.</li>
+<li><strong>Прапорець</strong> — змінна, що запам’ятовує стан між проходами loop().</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 58–61, 91–95.</li>
+</ol>
+<!-- -->
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 83–84, 110–112.</li>
+</ol>
+<!-- -->
+<ol start="3" style="counter-reset:list-item 2" type="1">
+<li>Проєктування пристроїв ІоТ з використанням мікроконтролерів AVR та ESP : навч. посіб. / В. М. Теслюк, Ю. В. Опотяк, І. Г. Цмоць та ін. Львів : Вид-во Львів. політехніки, 2024. 216 с. С. 156–167.</li>
+</ol>
+<!-- -->
+<ol start="4" style="counter-reset:list-item 3" type="1">
+<li>Прокопенко О. В., Попов М. О., Чумак Г. Л. Мова програмування С/С++. Практикум : навч. посіб. Київ : Київський національний університет імені Тараса Шевченка, 2024. 375 с. URL: https://iht.knu.ua/wp-content/uploads/2024/06/C_C-%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC_2024.pdf. С. 57–62.</li>
+</ol>
+<!-- -->
+<ol start="6" style="counter-reset:list-item 5" type="1">
+<li>Бучма І. М. Проєктування та програмування мікропроцесорних пристроїв автоматики : навч. посіб. Львів : Видавець Марченко Т. В., 2026. 161 с. ISBN 978-617-8682-05-7. С. 101–109.</li>
+</ol>
+<!-- -->
+<ol start="7" style="counter-reset:list-item 6" type="1">
+<li>Васильєв О. Програмування на С++ в прикладах і задачах : навч. посіб. Київ : Ліра-К, 2026. 382 с. ISBN 978-617-7507-41-2. С. 26–28, 50–51.</li>
+</ol>
+<!-- -->
+<ol start="9" style="counter-reset:list-item 8" type="1">
+<li>Крамар С. С. Arduino для вчителя інформатики: віртуальне моделювання та програмування в TinkerCad : практ. посіб. Київ : ІЦО НАПН України, 2025. 71 с. ISBN 978-617-8330-51-4. URL: https://lib.iitta.gov.ua/id/eprint/745320/. С. 25–29, 45–48, 59–60.</li>
+</ol>
+<!-- -->
+<ol start="10" style="counter-reset:list-item 9" type="1">
+<li>Проектування мікропроцесорних систем керування : навч. посіб. / І. Р. Козбур, П. О. Марущак, В. Р. Медвідь та ін. Тернопіль : Вид-во ТНТУ ім. І. Пулюя, 2022. 324 с. ISBN 978-966-305-120-8. URL: http://elartu.tntu.edu.ua/handle/lib/39189. С. 171–224.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; Circuits // Tinkercad. URL: https://www.tinkercad.com/circuits; Wokwi Docs. URL: https://docs.wokwi.com/.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-03.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #03</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-04-knopky-y-peremykachi-tsyfrovyi-vkhid.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #04. Кнопки й перемикачі: цифровий вхід</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/120/PMK-04-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #04. Кнопки й перемикачі: цифровий вхід (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>113 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/121/PMK-04-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #04. Кнопки й перемикачі: цифровий вхід</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>184 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-04-knopky-y-peremykachi-tsyfrovyi-vkhid.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #04. Кнопки й перемикачі: цифровий вхід</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-04.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #04</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-04.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #04</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

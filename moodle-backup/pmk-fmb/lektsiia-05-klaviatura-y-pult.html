@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #05. Клавіатура й пульт — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #05. Клавіатура й пульт Мета і завдання лекції Ознайомити студентів із матричн…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s05" class="hover:text-accent">Тема #05. Клавіатура й пульт</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #05. Клавіатура й пульт</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/126/PMK-05-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-05.-клавіатура-й-пульт">Тема #05. Клавіатура й пульт</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із матричною клавіатурою 4×4 та ІЧ-пультом, першими бібліотеками курсу Keypad і IRremote, типом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">char</code>, рядком <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">String</code> і оператором <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code>; навчити зчитувати клавіші й коди кнопок пульта та керувати пристроєм командами користувача.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як 16 клавіш підключаються до 8 виводів і як програма сканує матрицю; що таке бібліотека й об’єкт бібліотеки; чим символ <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'A'</code> відрізняється від рядка <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">"A"</code>; як працюють <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">case</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">break</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">default</code>; як ІЧ-пульт передає код кнопки за протоколом NEC; <strong>вміти</strong>: підключити клавіатуру й ІЧ-приймач, додати бібліотеку в симуляторі, виконувати дію за натиснутою клавішею або кнопкою пульта, збирати набраний код у рядок і порівнювати його з правильним.</p>
+<hr/>
+<h2 id="вступ-команди-від-людини">1. Вступ: команди від людини</h2>
+<p>У Темі #04 плата навчилася слухати одну кнопку. Але кодовому замку на дверях під’їзду, сейфу в готелі, терміналу оплати чи мікрохвильовці потрібні десятки команд: цифри, «Пуск», «Скасувати». Ставити 16 окремих кнопок на 16 входів — дорого й незручно: в Arduino Uno всього 20 виводів. Рішення — <strong>матрична клавіатура</strong>: 16 клавіш на 8 провідах.</p>
+<p>Другий спосіб передати команду — <strong>пульт дистанційного керування</strong>. Телевізор, кондиціонер, люстра з пультом отримують код кнопки інфрачервоним світлом, невидимим для ока.</p>
+<p>Опитування клавіатури й розшифрування сигналів пульта вже написано в <strong>бібліотеках</strong> — це перші бібліотеки курсу. Нове в C++: символ <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">char</code>, рядок <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">String</code> і вибір дії оператором <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code>.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Матрична клавіатура</strong> — це набір клавіш, розміщених на перетинах рядків і стовпців провідників: клавіша замикає свій рядок зі своїм стовпцем.</p>
+<p><strong>Сканування</strong> — це почергове опитування стовпців клавіатури: на один стовпець подають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> і читають рядки.</p>
+<p><strong>Бібліотека</strong> — це готовий код для роботи з пристроєм, який підключають до скетча директивою <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">#include</code>.</p>
+<p><strong>Об’єкт бібліотеки</strong> — це змінна, через яку програма звертається до функцій бібліотеки (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">keypad.getKey()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.decode()</code>).</p>
+<p><strong>char</strong> — це тип для одного символу, записаного в одинарних лапках: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'A'</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'5'</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'#'</code>.</p>
+<p><strong>String</strong> — це тип для рядка символів, записаного в подвійних лапках: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">"2580"</code>.</p>
+<p><strong>switch</strong> — це оператор вибору гілки програми за значенням цілого числа або символу.</p>
+<p><strong>ІЧ-приймач</strong> — це модуль, що приймає інфрачервоні імпульси пульта й видає на вихід цифровий сигнал.</p>
+<p><strong>Протокол NEC</strong> — це спосіб кодування команди пульта: адреса пристрою й код кнопки, передані імпульсами різної тривалості.</p>
+<h2 id="матрична-клавіатура-44">3. Матрична клавіатура 4×4</h2>
+<h3 id="рядки-стовпці-й-сканування">3.1. Рядки, стовпці й сканування</h3>
+<p>У клавіатурі 4×4 під клавішами проходять 4 горизонтальні провідники (рядки R1–R4) і 4 вертикальні (стовпці C1–C4). Натиснута клавіша з’єднує свій рядок зі своїм стовпцем (рис. 1). Отже, 16 клавіш потребують лише 8 виводів.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Матриця 4×4: стовпець C2 опитують (LOW), натиснута клавіша «5» замикає його з рядком R2 — рядок читається LOW" decoding="async" loading="lazy" src="files/125/fig1.svg" style="width:68.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Матриця 4×4: стовпець C2 опитують (LOW), натиснута клавіша «5» замикає його з рядком R2 — рядок читається LOW</em></p>
+<p>Програма визначає клавішу <strong>скануванням</strong>. Рядки — входи з підтягуванням (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code>, Тема #04), тобто без натискання там <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Програма по черзі подає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> на один стовпець і читає рядки. Якщо рядок R2 прочитався як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, коли опитують стовпець C2, натиснуто клавішу на їхньому перетині — «5». Обхід 4 стовпців триває частки мілісекунди. Сканування власноруч — у розділі 10 лекції, на практиці його робить бібліотека.</p>
+<p>Клавіатуру підключають так: виводи рядків R1–R4 — до D9, D8, D7, D6, стовпців C1–C4 — до D5, D4, D3, D2. Назви виводів у Tinkercad і Wokwi видно, якщо навести на вивід курсор. Резистори не потрібні: підтягування вмикає бібліотека.</p>
+<h3 id="перша-бібліотека-keypad">3.2. Перша бібліотека: Keypad</h3>
+<p>Бібліотеку Keypad підключає рядок <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">#include &lt;Keypad.h&gt;</code>. У Tinkercad вона вже вбудована. У Wokwi її додають один раз на проєкт: вкладка <strong>Library Manager</strong> → «+» → знайти <strong>Keypad</strong> і обрати.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Клавіатура 4×4: натиснута клавіша — у монітор порту</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Keypad.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> byte ROWS <span>=</span> <span style="color:#B35C00">4</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// рядків</span></span>
+<span><span style="color:#1C7293">const</span> byte COLS <span>=</span> <span style="color:#B35C00">4</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// стовпців</span></span>
+<span><span style="color:#1C7293">char</span> keys<span>[</span>ROWS<span>][</span>COLS<span>]</span> <span>=</span> <span>{</span>            <span style="color:#5B6B7C;font-style:italic">// символи на клавішах</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'1'</span><span>,</span> <span style="color:#2E7D32">'2'</span><span>,</span> <span style="color:#2E7D32">'3'</span><span>,</span> <span style="color:#2E7D32">'A'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'4'</span><span>,</span> <span style="color:#2E7D32">'5'</span><span>,</span> <span style="color:#2E7D32">'6'</span><span>,</span> <span style="color:#2E7D32">'B'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'7'</span><span>,</span> <span style="color:#2E7D32">'8'</span><span>,</span> <span style="color:#2E7D32">'9'</span><span>,</span> <span style="color:#2E7D32">'C'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'*'</span><span>,</span> <span style="color:#2E7D32">'0'</span><span>,</span> <span style="color:#2E7D32">'#'</span><span>,</span> <span style="color:#2E7D32">'D'</span><span>}</span></span>
+<span><span>};</span></span>
+<span>byte rowPins<span>[</span>ROWS<span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">9</span><span>,</span> <span style="color:#B35C00">8</span><span>,</span> <span style="color:#B35C00">7</span><span>,</span> <span style="color:#B35C00">6</span><span>};</span>   <span style="color:#5B6B7C;font-style:italic">// виводи рядків R1–R4</span></span>
+<span>byte colPins<span>[</span>COLS<span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">2</span><span>};</span>   <span style="color:#5B6B7C;font-style:italic">// виводи стовпців C1–C4</span></span>
+<span></span>
+<span>Keypad keypad <span>=</span> Keypad<span>(</span>makeKeymap<span>(</span>keys<span>),</span> rowPins<span>,</span> colPins<span>,</span> ROWS<span>,</span> COLS<span>);</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">char</span> key <span>=</span> keypad<span>.</span>getKey<span>();</span>        <span style="color:#5B6B7C;font-style:italic">// NO_KEY, якщо нічого не натиснуто</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>key <span>!=</span> NO_KEY<span>)</span> <span>{</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Key: "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>key<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Масив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">keys</code> описує, що написано на клавішах, — у тому самому порядку, у якому вони розміщені на клавіатурі. Масиви <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">rowPins</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">colPins</code> кажуть, куди підключено рядки й стовпці. Рядок <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Keypad keypad = …</code> створює <strong>об’єкт</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">keypad</code>. Далі програма працює лише з ним: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">keypad.getKey()</code> повертає символ натиснутої клавіші один раз на натискання. Якщо нічого не натиснуто, повертається <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NO_KEY</code>. Захист від брязкоту (Тема #04) уже є всередині бібліотеки.</p>
+<p>У симуляції клавіші «1», «A», «5», «*», «#», «D», «0», «C» дали в моніторі порту рядки <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: 1</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: A</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: 5</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: *</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: #</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: D</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: 0</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Key: C</code>. Скетч із бібліотекою займає 3144 байтів пам’яті програм із 32 256.</p>
+<h2 id="символ-char-і-вибір-switch">4. Символ char і вибір switch</h2>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">getKey()</code> повертає значення типу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">char</code> — <strong>один символ</strong>. Символ записують в <strong>одинарних</strong> лапках: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'A'</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'5'</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'*'</code>. Подвійні лапки <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">"A"</code> означають уже <strong>рядок</strong> — інший тип даних (розділ 9 лекції).</p>
+<p>Коли за кожною клавішею своя дія, ланцюжок <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if … else if …</code> стає довгим. Для вибору за значенням є оператор <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code></strong>: він порівнює змінну з мітками <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">case</code> і виконує гілку, що збіглася.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Клавіші-команди: switch вибирає дію за символом</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Keypad.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> byte ROWS <span>=</span> <span style="color:#B35C00">4</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// рядків</span></span>
+<span><span style="color:#1C7293">const</span> byte COLS <span>=</span> <span style="color:#B35C00">4</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// стовпців</span></span>
+<span><span style="color:#1C7293">char</span> keys<span>[</span>ROWS<span>][</span>COLS<span>]</span> <span>=</span> <span>{</span>            <span style="color:#5B6B7C;font-style:italic">// символи на клавішах</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'1'</span><span>,</span> <span style="color:#2E7D32">'2'</span><span>,</span> <span style="color:#2E7D32">'3'</span><span>,</span> <span style="color:#2E7D32">'A'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'4'</span><span>,</span> <span style="color:#2E7D32">'5'</span><span>,</span> <span style="color:#2E7D32">'6'</span><span>,</span> <span style="color:#2E7D32">'B'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'7'</span><span>,</span> <span style="color:#2E7D32">'8'</span><span>,</span> <span style="color:#2E7D32">'9'</span><span>,</span> <span style="color:#2E7D32">'C'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'*'</span><span>,</span> <span style="color:#2E7D32">'0'</span><span>,</span> <span style="color:#2E7D32">'#'</span><span>,</span> <span style="color:#2E7D32">'D'</span><span>}</span></span>
+<span><span>};</span></span>
+<span>byte rowPins<span>[</span>ROWS<span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">9</span><span>,</span> <span style="color:#B35C00">8</span><span>,</span> <span style="color:#B35C00">7</span><span>,</span> <span style="color:#B35C00">6</span><span>};</span>   <span style="color:#5B6B7C;font-style:italic">// виводи рядків R1–R4</span></span>
+<span>byte colPins<span>[</span>COLS<span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">2</span><span>};</span>   <span style="color:#5B6B7C;font-style:italic">// виводи стовпців C1–C4</span></span>
+<span></span>
+<span>Keypad keypad <span>=</span> Keypad<span>(</span>makeKeymap<span>(</span>keys<span>),</span> rowPins<span>,</span> colPins<span>,</span> ROWS<span>,</span> COLS<span>);</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_A <span>=</span> <span style="color:#B35C00">10</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_B <span>=</span> <span style="color:#B35C00">11</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> aOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> bOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_A<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LED_B<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">char</span> key <span>=</span> keypad<span>.</span>getKey<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>key <span>==</span> NO_KEY<span>)</span> <span style="color:#0B2545;font-weight:bold">return</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// нічого не натиснуто — вийти з loop()</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">switch</span> <span>(</span>key<span>)</span> <span>{</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> <span style="color:#2E7D32">'A'</span><span>:</span>                        <span style="color:#5B6B7C;font-style:italic">// символ — в одинарних лапках</span></span>
+<span>      aOn <span>=</span> <span>!</span>aOn<span>;</span></span>
+<span>      digitalWrite<span>(</span>LED_A<span>,</span> aOn<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span>                         <span style="color:#5B6B7C;font-style:italic">// без break виконається й наступна гілка</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> <span style="color:#2E7D32">'B'</span><span>:</span></span>
+<span>      bOn <span>=</span> <span>!</span>bOn<span>;</span></span>
+<span>      digitalWrite<span>(</span>LED_B<span>,</span> bOn<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> <span style="color:#2E7D32">'*'</span><span>:</span>                        <span style="color:#5B6B7C;font-style:italic">// вимкнути обидва</span></span>
+<span>      aOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>      bOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>      digitalWrite<span>(</span>LED_A<span>,</span> LOW<span>);</span></span>
+<span>      digitalWrite<span>(</span>LED_B<span>,</span> LOW<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">default</span><span>:</span>                         <span style="color:#5B6B7C;font-style:italic">// усі інші клавіші</span></span>
+<span>      Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"No action: "</span><span>);</span></span>
+<span>      Serial<span>.</span>println<span>(</span>key<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Кожна гілка закінчується <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">break</code></strong> — вийти зі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code>. Без нього виконання «провалиться» в наступну гілку (розділ 9 лекції). Гілка <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">default</code></strong> спрацьовує, якщо жодна мітка не збіглася. Рядок <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if (key == NO_KEY) return;</code> одразу завершує поточний прохід <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>, і решта коду працює лише з натиснутою клавішею.</p>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code> працює з цілими числами й символами, але, на відміну від JavaScript, не з рядками <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">String</code>.</p>
+<p>У симуляції послідовність «A», «B», «3», «A», «*», «B» дала стани світлодіодів (A, B): 10 → 11 → 11 → 01 → 00 → 01 (1 — світить). Для клавіші «3» мітки немає, тож спрацювала гілка <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">default</code>: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">No action: 3</code>.</p>
+<h2 id="кодовий-замок-рядок-string">5. Кодовий замок: рядок String</h2>
+<p>Наскрізний приклад теми — <strong>кодовий замок</strong>. Користувач набирає цифри, клавіша <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">#</code> підтверджує, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">*</code> стирає набране. Правильний код вмикає зелений світлодіод на 3 с («відчинено»), неправильний — червоний і низький звуковий сигнал.</p>
+<p>Набрані символи треба десь накопичувати. Для цього є тип <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">String</code></strong> — рядок, який може змінювати довжину. Він схожий на рядки JavaScript: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">+=</code> додає символ у кінець, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">==</code> порівнює два рядки, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">length()</code> повертає кількість символів.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Кодовий замок: набрати код і підтвердити клавішею #</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Keypad.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> byte ROWS <span>=</span> <span style="color:#B35C00">4</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// рядків</span></span>
+<span><span style="color:#1C7293">const</span> byte COLS <span>=</span> <span style="color:#B35C00">4</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// стовпців</span></span>
+<span><span style="color:#1C7293">char</span> keys<span>[</span>ROWS<span>][</span>COLS<span>]</span> <span>=</span> <span>{</span>            <span style="color:#5B6B7C;font-style:italic">// символи на клавішах</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'1'</span><span>,</span> <span style="color:#2E7D32">'2'</span><span>,</span> <span style="color:#2E7D32">'3'</span><span>,</span> <span style="color:#2E7D32">'A'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'4'</span><span>,</span> <span style="color:#2E7D32">'5'</span><span>,</span> <span style="color:#2E7D32">'6'</span><span>,</span> <span style="color:#2E7D32">'B'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'7'</span><span>,</span> <span style="color:#2E7D32">'8'</span><span>,</span> <span style="color:#2E7D32">'9'</span><span>,</span> <span style="color:#2E7D32">'C'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'*'</span><span>,</span> <span style="color:#2E7D32">'0'</span><span>,</span> <span style="color:#2E7D32">'#'</span><span>,</span> <span style="color:#2E7D32">'D'</span><span>}</span></span>
+<span><span>};</span></span>
+<span>byte rowPins<span>[</span>ROWS<span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">9</span><span>,</span> <span style="color:#B35C00">8</span><span>,</span> <span style="color:#B35C00">7</span><span>,</span> <span style="color:#B35C00">6</span><span>};</span>   <span style="color:#5B6B7C;font-style:italic">// виводи рядків R1–R4</span></span>
+<span>byte colPins<span>[</span>COLS<span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">2</span><span>};</span>   <span style="color:#5B6B7C;font-style:italic">// виводи стовпців C1–C4</span></span>
+<span></span>
+<span>Keypad keypad <span>=</span> Keypad<span>(</span>makeKeymap<span>(</span>keys<span>),</span> rowPins<span>,</span> colPins<span>,</span> ROWS<span>,</span> COLS<span>);</span></span>
+<span><span style="color:#1C7293">const</span> String CODE <span>=</span> <span style="color:#2E7D32">"2580"</span><span>;</span>          <span style="color:#5B6B7C;font-style:italic">// правильний код</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> GREEN_PIN <span>=</span> <span style="color:#B35C00">10</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// «відчинено»</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> RED_PIN <span>=</span> <span style="color:#B35C00">11</span><span>;</span>              <span style="color:#5B6B7C;font-style:italic">// «помилка»</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">12</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> OPEN_MS <span>=</span> <span style="color:#B35C00">3000</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// скільки триває «відчинено»</span></span>
+<span>String entered <span>=</span> <span style="color:#2E7D32">""</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// набрані символи</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>GREEN_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>RED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">char</span> key <span>=</span> keypad<span>.</span>getKey<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>key <span>==</span> NO_KEY<span>)</span> <span style="color:#0B2545;font-weight:bold">return</span><span>;</span></span>
+<span>  tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">2000</span><span>,</span> <span style="color:#B35C00">20</span><span>);</span>        <span style="color:#5B6B7C;font-style:italic">// клік клавіші</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>key <span>==</span> <span style="color:#2E7D32">'*'</span><span>)</span> <span>{</span>                  <span style="color:#5B6B7C;font-style:italic">// скинути набране</span></span>
+<span>    entered <span>=</span> <span style="color:#2E7D32">""</span><span>;</span></span>
+<span>    Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Cleared"</span><span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>key <span>==</span> <span style="color:#2E7D32">'#'</span><span>)</span> <span>{</span>           <span style="color:#5B6B7C;font-style:italic">// перевірити код</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>entered <span>==</span> CODE<span>)</span> <span>{</span></span>
+<span>      Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"OPEN"</span><span>);</span></span>
+<span>      digitalWrite<span>(</span>GREEN_PIN<span>,</span> HIGH<span>);</span></span>
+<span>      delay<span>(</span>OPEN_MS<span>);</span></span>
+<span>      digitalWrite<span>(</span>GREEN_PIN<span>,</span> LOW<span>);</span></span>
+<span>    <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>      Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"WRONG"</span><span>);</span></span>
+<span>      digitalWrite<span>(</span>RED_PIN<span>,</span> HIGH<span>);</span></span>
+<span>      tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">200</span><span>,</span> <span style="color:#B35C00">500</span><span>);</span>    <span style="color:#5B6B7C;font-style:italic">// низький довгий сигнал</span></span>
+<span>      delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>      digitalWrite<span>(</span>RED_PIN<span>,</span> LOW<span>);</span></span>
+<span>    <span>}</span></span>
+<span>    entered <span>=</span> <span style="color:#2E7D32">""</span><span>;</span>                    <span style="color:#5B6B7C;font-style:italic">// після перевірки — набирати заново</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    entered <span>+=</span> key<span>;</span>                  <span style="color:#5B6B7C;font-style:italic">// додати символ у кінець рядка</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Entered: "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>entered<span>.</span>length<span>());</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Перевірка в симуляції: спершу неправильний код <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">1234#</code>, потім правильний <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">2580#</code>, потім <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">25</code>, скидання <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">*</code> і знову <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">2580#</code>. Монітор порту показав (кожна спроба — в одному рядку, через « | »):</p>
+<pre class="text"><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Entered: 1 | Entered: 2 | Entered: 3 | Entered: 4 | WRONG
+Entered: 1 | Entered: 2 | Entered: 3 | Entered: 4 | OPEN
+Entered: 1 | Entered: 2 | Cleared
+Entered: 1 | Entered: 2 | Entered: 3 | Entered: 4 | OPEN</code></pre>
+<p>Зелений світлодіод світив двічі по 3000 мс, червоний — один раз, 1000 мс. Після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">*</code> набір почався заново: лічильник символів знову з 1. Код у монітор порту не виводиться — лише кількість символів. Так замок не «підказує» код тому, хто дивиться на екран.</p>
+<h2 id="іч-пульт">6. ІЧ-пульт</h2>
+<h3 id="як-пульт-передає-код">6.1. Як пульт передає код</h3>
+<p>Світлодіод пульта світить в інфрачервоному діапазоні, мерехтячи з частотою 38 кГц. ІЧ-приймач (наприклад, VS1838B) має три виводи: живлення 5 В, GND і вихід (у Wokwi — DAT). Приймач відфільтровує все, що не мерехтить на 38 кГц, — сонце, лампи. Поки отримує мерехтіння, він тримає вихід у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, без нього — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>.</p>
+<p>Код кнопки пульт кодує <strong>тривалістю пауз</strong> між імпульсами (рис. 2). За протоколом NEC спершу йде заголовок: 9 мс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> і 4,5 мс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Далі 32 біти — по 8 бітів <strong>адреси</strong> пристрою, адреси в інвертованому вигляді, <strong>команди</strong> (коду кнопки) й інвертованої команди. Кожен біт починається імпульсом 0,56 мс. Після нього пауза 0,56 мс означає 0, пауза 1,69 мс — 1. Інвертовані копії дають змогу перевірити, чи не спотворився кадр. Через ці копії в кадрі завжди 16 нулів і 16 одиниць, тож будь-який кадр триває однаково — близько 68 мс.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Кадр NEC для кнопки «1» пульта Wokwi (адреса 0, команда 48): вихід приймача" decoding="async" loading="lazy" src="files/125/fig2.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Кадр NEC для кнопки «1» пульта Wokwi (адреса 0, команда 48): вихід приймача</em></p>
+<p>Якщо кнопку тримають, пульт не повторює весь кадр, а кожні 108 мс надсилає короткий <strong>код повтору</strong>: 9 мс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, 2,25 мс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> та імпульс 0,56 мс.</p>
+<h3 id="бібліотека-irremote">6.2. Бібліотека IRremote</h3>
+<p>Розшифровує кадри бібліотека <strong>IRremote</strong>. ІЧ-пульт у курсі — у Wokwi: бібліотеку додають через Library Manager (<strong>IRremote</strong>), а коди кнопок пульта Wokwi відомі з його документації (табл. 1).</p>
+<p>Таблиця 1. Коди кнопок пульта Wokwi (адреса 0)</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Кнопка</th>
+<th>Код</th>
+<th>Кнопка</th>
+<th>Код</th>
+<th>Кнопка</th>
+<th>Код</th>
+<th>Кнопка</th>
+<th>Код</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Power</td>
+<td>162</td>
+<td>Menu</td>
+<td>226</td>
+<td>Test</td>
+<td>34</td>
+<td>+ (Plus)</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Back</td>
+<td>194</td>
+<td>Prev</td>
+<td>224</td>
+<td>Play</td>
+<td>168</td>
+<td>Next</td>
+<td>144</td>
+</tr>
+<tr class="odd">
+<td>− (Minus)</td>
+<td>152</td>
+<td>C</td>
+<td>176</td>
+<td>0</td>
+<td>104</td>
+<td>1</td>
+<td>48</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>24</td>
+<td>3</td>
+<td>122</td>
+<td>4</td>
+<td>16</td>
+<td>5</td>
+<td>56</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>90</td>
+<td>7</td>
+<td>66</td>
+<td>8</td>
+<td>74</td>
+<td>9</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перший скетч друкує код кожної прийнятої кнопки. З ним зручно «вивчати» будь-який невідомий пульт.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// ІЧ-пульт: код натиснутої кнопки — у монітор порту</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;IRremote.hpp&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> IR_PIN <span>=</span> <span style="color:#B35C00">11</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// вихід DAT ІЧ-приймача</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  IrReceiver<span>.</span>begin<span>(</span>IR_PIN<span>);</span>          <span style="color:#5B6B7C;font-style:italic">// запустити приймач</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>IrReceiver<span>.</span>decode<span>())</span> <span>{</span>         <span style="color:#5B6B7C;font-style:italic">// кадр прийнято й розібрано</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Command: "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>IrReceiver<span>.</span>decodedIRData<span>.</span>command<span>);</span></span>
+<span>    IrReceiver<span>.</span>resume<span>();</span>             <span style="color:#5B6B7C;font-style:italic">// готовий приймати наступний кадр</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Тут об’єкт уже створено всередині бібліотеки, він називається <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver</code>. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.begin(IR_PIN)</code> запускає приймач. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.decode()</code> повертає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">true</code>, коли кадр прийнято й розібрано. Код кнопки — у полі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.decodedIRData.command</code>. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.resume()</code> готує приймач до наступного кадру.</p>
+<p>У симуляції кнопки 1, 2, Power, а потім «+», яку тримали, дали:</p>
+<pre class="text"><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Command: 48
+Command: 24
+Command: 162
+Command: 2
+Command: 2
+Command: 2</code></pre>
+<p>Код «+» повторився 3 рази: перший раз — від повного кадру, далі — від кодів повтору.</p>
+<h2 id="пульт-керує-світлом">7. Пульт керує світлом</h2>
+<p>Пульт може перемикати два світлодіоди кнопками 1 і 2, змінювати яскравість третього кнопками «+» і «−» (ШІМ, Тема #02) та вимикати все кнопкою Power. Дії вибирає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code>. Мітки <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">case</code> можуть бути іменованими константами (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">const int BTN_1 = 48;</code>): так код читається легше, ніж із «магічними числами».</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Пульт керує світлом: 1 і 2 — світлодіоди, + і − — яскравість, Power — вимкнути все</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;IRremote.hpp&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> IR_PIN <span>=</span> <span style="color:#B35C00">11</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED1_PIN <span>=</span> <span style="color:#B35C00">7</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED2_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DIM_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// ШІМ: 5, 6, 9 або 10 (3 і 11 — ні, розділ 8)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEP <span>=</span> <span style="color:#B35C00">50</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// крок яскравості</span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// коди кнопок пульта Wokwi (адреса 0)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BTN_POWER <span>=</span> <span style="color:#B35C00">162</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BTN_PLUS <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BTN_MINUS <span>=</span> <span style="color:#B35C00">152</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BTN_1 <span>=</span> <span style="color:#B35C00">48</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BTN_2 <span>=</span> <span style="color:#B35C00">24</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">bool</span> led1 <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> led2 <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> level <span>=</span> <span style="color:#B35C00">0</span><span>;</span>                       <span style="color:#5B6B7C;font-style:italic">// яскравість 0…255</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED1_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LED2_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>DIM_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  IrReceiver<span>.</span>begin<span>(</span>IR_PIN<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>IrReceiver<span>.</span>decode<span>())</span> <span style="color:#0B2545;font-weight:bold">return</span><span>;</span>  <span style="color:#5B6B7C;font-style:italic">// нового кадру немає</span></span>
+<span>  <span style="color:#1C7293">int</span> cmd <span>=</span> IrReceiver<span>.</span>decodedIRData<span>.</span>command<span>;</span></span>
+<span>  <span style="color:#1C7293">bool</span> repeat <span>=</span> IrReceiver<span>.</span>decodedIRData<span>.</span>flags <span>&amp;</span> IRDATA_FLAGS_IS_REPEAT<span>;</span></span>
+<span>  IrReceiver<span>.</span>resume<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>repeat <span>&amp;&amp;</span> cmd <span>!=</span> BTN_PLUS <span>&amp;&amp;</span> cmd <span>!=</span> BTN_MINUS<span>)</span> <span style="color:#0B2545;font-weight:bold">return</span><span>;</span>  <span style="color:#5B6B7C;font-style:italic">// утримання повторює лише + і −</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">switch</span> <span>(</span>cmd<span>)</span> <span>{</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> BTN_1<span>:</span></span>
+<span>      led1 <span>=</span> <span>!</span>led1<span>;</span></span>
+<span>      digitalWrite<span>(</span>LED1_PIN<span>,</span> led1<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> BTN_2<span>:</span></span>
+<span>      led2 <span>=</span> <span>!</span>led2<span>;</span></span>
+<span>      digitalWrite<span>(</span>LED2_PIN<span>,</span> led2<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> BTN_PLUS<span>:</span></span>
+<span>      level <span>=</span> constrain<span>(</span>level <span>+</span> STEP<span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">255</span><span>);</span></span>
+<span>      analogWrite<span>(</span>DIM_PIN<span>,</span> level<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> BTN_MINUS<span>:</span></span>
+<span>      level <span>=</span> constrain<span>(</span>level <span>-</span> STEP<span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">255</span><span>);</span></span>
+<span>      analogWrite<span>(</span>DIM_PIN<span>,</span> level<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">case</span> BTN_POWER<span>:</span></span>
+<span>      led1 <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>      led2 <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>      level <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span>      digitalWrite<span>(</span>LED1_PIN<span>,</span> LOW<span>);</span></span>
+<span>      digitalWrite<span>(</span>LED2_PIN<span>,</span> LOW<span>);</span></span>
+<span>      analogWrite<span>(</span>DIM_PIN<span>,</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">break</span><span>;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">default</span><span>:</span></span>
+<span>      Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Unknown: "</span><span>);</span></span>
+<span>      Serial<span>.</span>println<span>(</span>cmd<span>);</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">return</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"L1="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>led1<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" L2="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>led2<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" DIM="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>level<span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Утримання кнопки 1 не повинно вмикати й вимикати світлодіод кожні 108 мс. Тому код повтору для кнопок-перемикачів пропускають. Бібліотека позначає повтор прапорцем у полі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">flags</code>, а вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">flags &amp; IRDATA_FLAGS_IS_REPEAT</code> (побітове «і») перевіряє, чи цей прапорець установлено. Для «+» і «−» повтор корисний: утримання плавно змінює яскравість. Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">constrain(x, 0, 255)</code> не дає яскравості вийти за межі 0…255.</p>
+<p>У симуляції кнопку 1 тримали (кадр і два повтори), далі натиснули 2, тричі «+», «−», 1, невідому кнопку з кодом 99 і Power:</p>
+<pre class="text"><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">L1=1 L2=0 DIM=0
+L1=1 L2=1 DIM=0
+L1=1 L2=1 DIM=50
+L1=1 L2=1 DIM=100
+L1=1 L2=1 DIM=150
+L1=1 L2=1 DIM=100
+L1=0 L2=1 DIM=100
+Unknown: 99
+L1=0 L2=0 DIM=0</code></pre>
+<p>Утримання кнопки 1 перемкнуло світлодіод один раз. Після трьох «+» заповнення ШІМ на D9 — 59%, тобто 150 із 255.</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>Timer2 зайнятий приймачем.</strong> IRremote на Arduino Uno користується таймером Timer2. Від нього ж працює ШІМ на D3 і D11. У симуляції після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.begin()</code> команда <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(3, 64)</code> не дала жодного імпульсу, а на D5 — 25%. Тому для яскравості з пультом — D5, D6, D9 або D10.</li>
+<li><strong>tone() разом із приймачем.</strong> Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> (Тема #03) теж працює на Timer2. У симуляції скетч, що «клацав» звуком після кожної команди, перестав працювати після першої ж кнопки: у монітор порту не дійшов жоден рядок.</li>
+<li><strong>Клавіатура займає 8 виводів.</strong> Разом із D0 і D1 (монітор порту) лишаються D10–D13 і A0–A5. Аналогові входи можна використовувати як цифрові: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(A0, OUTPUT)</code>.</li>
+<li><strong>Клавіатура 4×3</strong> (без літер): <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">COLS = 3</code>, у масиві <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">keys</code> — по три символи в рядку, стовпців три.</li>
+<li><strong>Справжній пульт.</strong> Інший пульт — інші адреса й коди кнопок. Спершу дізнатися їх скетчем із розділу 6.2, потім вписати в константи.</li>
+<li><strong>Кілька клавіш одночасно.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">getKey()</code> повертає одну клавішу. Для комбінацій у бібліотеці є <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">getKeys()</code>, у курсі вона не потрібна.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>Забули <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">break</code>.</strong> Виконання «провалюється» в наступну гілку: у симуляції клавіша «A» без <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">break</code> увімкнула обидва світлодіоди (11), друге натискання — вимкнула обидва. Компілятор лише попереджає, і то коли попередження ввімкнено: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">this statement may fall through [-Wimplicit-fallthrough=]</code>.</li>
+<li><strong>Подвійні лапки замість одинарних.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">if (key == "A")</code> порівнює символ з адресою рядка в пам’яті. Компілятор попереджає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">comparison with string literal results in unspecified behavior [-Waddress]</code>, а умова не справджується ніколи: у симуляції світлодіод так і не засвітився.</li>
+<li><strong>Немає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.resume()</code>.</strong> Приймач не готується до нового кадру, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">decode()</code> знову й знову повертає старий: менш ніж за секунду монітор порту заповнили 68 однакових рядків <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Command: 48</code>, а наступні кнопки прийнято не було.</li>
+<li><strong>Довгий <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</strong> Клавіатуру опитують, лише коли викликають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">getKey()</code>. З <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(500)</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> із 8 швидких натискань програма помітила лише 1.</li>
+<li><strong>Переплутано рядки й стовпці.</strong> Символи «віддзеркалюються»: у симуляції клавіші «1», «2», «5», «A» дали «1», «4», «5», «*». Звіряти виводи з назвами R1–R4, C1–C4.</li>
+<li><strong>Пульт керує ШІМ на D3 або D11.</strong> Яскравість не змінюється (розділ 8 лекції).</li>
+</ul>
+<h2 id="для-допитливих-сканування-без-бібліотеки">10. Для допитливих: сканування без бібліотеки</h2>
+<p>Бібліотека ховає сканування, але його неважко написати самому. Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">scanKeys()</code> по черзі робить стовпець виходом із <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, читає 4 рядки й повертає символ на перетині або 0. Решту — фронт натискання й затримку від брязкоту — ви вже знаєте з Теми #04.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: сканування матриці без бібліотеки</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ROWS<span>[</span><span style="color:#B35C00">4</span><span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">9</span><span>,</span> <span style="color:#B35C00">8</span><span>,</span> <span style="color:#B35C00">7</span><span>,</span> <span style="color:#B35C00">6</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> COLS<span>[</span><span style="color:#B35C00">4</span><span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">2</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">char</span> KEYS<span>[</span><span style="color:#B35C00">4</span><span>][</span><span style="color:#B35C00">4</span><span>]</span> <span>=</span> <span>{</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'1'</span><span>,</span> <span style="color:#2E7D32">'2'</span><span>,</span> <span style="color:#2E7D32">'3'</span><span>,</span> <span style="color:#2E7D32">'A'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'4'</span><span>,</span> <span style="color:#2E7D32">'5'</span><span>,</span> <span style="color:#2E7D32">'6'</span><span>,</span> <span style="color:#2E7D32">'B'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'7'</span><span>,</span> <span style="color:#2E7D32">'8'</span><span>,</span> <span style="color:#2E7D32">'9'</span><span>,</span> <span style="color:#2E7D32">'C'</span><span>},</span></span>
+<span>  <span>{</span><span style="color:#2E7D32">'*'</span><span>,</span> <span style="color:#2E7D32">'0'</span><span>,</span> <span style="color:#2E7D32">'#'</span><span>,</span> <span style="color:#2E7D32">'D'</span><span>}</span></span>
+<span><span>};</span></span>
+<span><span style="color:#1C7293">char</span> lastKey <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">char</span> scanKeys<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> c <span>=</span> <span style="color:#B35C00">0</span><span>;</span> c <span>&lt;</span> <span style="color:#B35C00">4</span><span>;</span> c<span>++)</span> <span>{</span></span>
+<span>    pinMode<span>(</span>COLS<span>[</span>c<span>],</span> OUTPUT<span>);</span>          <span style="color:#5B6B7C;font-style:italic">// «опитати» стовпець c:</span></span>
+<span>    digitalWrite<span>(</span>COLS<span>[</span>c<span>],</span> LOW<span>);</span>        <span style="color:#5B6B7C;font-style:italic">// подати на нього LOW</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> r <span>=</span> <span style="color:#B35C00">0</span><span>;</span> r <span>&lt;</span> <span style="color:#B35C00">4</span><span>;</span> r<span>++)</span> <span>{</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>digitalRead<span>(</span>ROWS<span>[</span>r<span>])</span> <span>==</span> LOW<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// рядок r замкнено на стовпець c</span></span>
+<span>        pinMode<span>(</span>COLS<span>[</span>c<span>],</span> INPUT<span>);</span></span>
+<span>        <span style="color:#0B2545;font-weight:bold">return</span> KEYS<span>[</span>r<span>][</span>c<span>];</span></span>
+<span>      <span>}</span></span>
+<span>    <span>}</span></span>
+<span>    pinMode<span>(</span>COLS<span>[</span>c<span>],</span> INPUT<span>);</span>           <span style="color:#5B6B7C;font-style:italic">// відпустити стовпець</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> <span style="color:#B35C00">0</span><span>;</span>                            <span style="color:#5B6B7C;font-style:italic">// нічого не натиснуто</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> r <span>=</span> <span style="color:#B35C00">0</span><span>;</span> r <span>&lt;</span> <span style="color:#B35C00">4</span><span>;</span> r<span>++)</span> pinMode<span>(</span>ROWS<span>[</span>r<span>],</span> INPUT_PULLUP<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">char</span> key <span>=</span> scanKeys<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>key <span>!=</span> <span style="color:#B35C00">0</span> <span>&amp;&amp;</span> key <span>!=</span> lastKey<span>)</span> <span>{</span>    <span style="color:#5B6B7C;font-style:italic">// фронт: нова клавіша</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Key: "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>key<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  lastKey <span>=</span> key<span>;</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">20</span><span>);</span>                           <span style="color:#5B6B7C;font-style:italic">// проти брязкоту</span></span>
+<span><span>}</span></span></code></pre>
+<p>Ті самі вісім клавіш, що в розділі 3.2, дали той самий результат. Скетч займає 2254 байтів замість 3144. Бібліотека більша, бо вміє більше: кілька клавіш одночасно, утримання, події «натиснуто» й «відпущено».</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Матрична клавіатура підключає 16 клавіш до 8 виводів. Програма знаходить натиснуту клавішу, коли почергово подає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> на стовпці й читає рядки. Бібліотека Keypad робить це сама, і скетчу лишається викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">keypad.getKey()</code>. Символ (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">char</code>, одинарні лапки) і рядок (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">String</code>, подвійні лапки) — різні типи. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">switch</code> вибирає дію за символом або числом, і кожна гілка закінчується <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">break</code>. ІЧ-пульт передає адресу й код кнопки за протоколом NEC. Бібліотека IRremote розшифровує кадр, а після кожного кадру потрібен <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.resume()</code>. Приймач займає Timer2, тож ШІМ на D3 і D11 та <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> поруч із ним не працюють.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Як програма визначає, яку клавішу натиснуто в матриці 4×4?</li>
+<li>Чим <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">'A'</code> відрізняється від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">"A"</code>?</li>
+<li>Що станеться, якщо в гілці <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">case</code> забути <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">break</code>?</li>
+<li>Як за протоколом NEC передаються 0 і 1?</li>
+<li>Навіщо викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">IrReceiver.resume()</code> після кожного прийнятого кадру?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Матрична клавіатура</strong> — клавіші на перетинах рядків і стовпців; 16 клавіш підключаються до 8 виводів.</li>
+<li><strong>Сканування</strong> — почергове опитування стовпців: LOW на стовпець і читання рядків.</li>
+<li><strong>Бібліотека</strong> — готовий код для роботи з пристроєм, що підключається через #include.</li>
+<li><strong>char</strong> — тип для одного символу в одинарних лапках.</li>
+<li><strong>String</strong> — тип для рядка змінної довжини в подвійних лапках.</li>
+<li><strong>switch</strong> — вибір гілки за значенням числа або символу: case, default, вихід break.</li>
+<li><strong>ІЧ-приймач</strong> — модуль, що перетворює інфрачервоні імпульси пульта на цифровий сигнал.</li>
+<li><strong>Протокол NEC</strong> — кадр із заголовка, адреси, команди та їх інвертованих копій.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol start="5" style="counter-reset:list-item 4" type="1">
+<li>Технології Інтернету речей в управлінні пристроями на мікроконтролерах : навч. посіб. / І. Ш. Невлюдов, В. А. Андрусевич, С. П. Новоселов, О. Г. Резніченко. Харків : ХНУРЕ, 2023. 214 с. ISBN 978-966-659-364-4. DOI: https://doi.org/10.30837/978-966-659-364-4. С. 147–161.</li>
+</ol>
+<!-- -->
+<ol start="7" style="counter-reset:list-item 6" type="1">
+<li>Васильєв О. Програмування на С++ в прикладах і задачах : навч. посіб. Київ : Ліра-К, 2026. 382 с. ISBN 978-617-7507-41-2. С. 70–82.</li>
+</ol>
+<!-- -->
+<ol start="10" style="counter-reset:list-item 9" type="1">
+<li>Проектування мікропроцесорних систем керування : навч. посіб. / І. Р. Козбур, П. О. Марущак, В. Р. Медвідь та ін. Тернопіль : Вид-во ТНТУ ім. І. Пулюя, 2022. 324 с. ISBN 978-966-305-120-8. URL: http://elartu.tntu.edu.ua/handle/lib/39189. С. 225–232.</li>
+</ol>
+<p>Інформаційні ресурси: Keypad // Arduino Reference. URL: https://www.arduino.cc/reference/en/libraries/keypad; Arduino-IRremote // GitHub. URL: https://github.com/Arduino-IRremote/Arduino-IRremote; wokwi-ir-remote Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-ir-remote; wokwi-membrane-keypad Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-membrane-keypad.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-04.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #04</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-05-klaviatura-y-pult.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #05. Клавіатура й пульт</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/126/PMK-05-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #05. Клавіатура й пульт (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>131 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/127/PMK-05-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #05. Клавіатура й пульт</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>233 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-05-klaviatura-y-pult.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #05. Клавіатура й пульт</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-05.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #05</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-05.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #05</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

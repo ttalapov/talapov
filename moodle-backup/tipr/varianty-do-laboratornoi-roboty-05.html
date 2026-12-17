@@ -1,0 +1,6794 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варіанти до лабораторної роботи #05 — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="Варіанти індивідуальних завдань — Тема #05. Метод варіювання зваженої суми критеріїв Обрати найкращу альтернативу (ноутбук) для покупки за 8 критеріями з у…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s06" class="hover:text-accent">Тема #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg> Варіанти</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Варіанти до лабораторної роботи #05</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><h3>Варіанти індивідуальних завдань — Тема #05. Метод варіювання зваженої суми критеріїв</h3>
+<p>Обрати найкращу альтернативу (ноутбук) для покупки за 8 критеріями з урахуванням вагових коефіцієнтів w.</p>
+<p><strong>Переваги особи, яка приймає рішення, щодо критеріїв із нечисловою шкалою — спільні для варіантів 16–50</strong> (варіанти 1–15 мають власні таблиці переваг, наведені в кожному варіанті):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 11 Home</td>
+<td>95</td>
+</tr>
+<tr class="even">
+<td>Dell</td>
+<td>60</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Linux Mint</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>Acer</td>
+<td>45</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 1</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>9 899,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,2 кг</td>
+<td>macOS</td>
+<td>26 789,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 2</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>100</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>9 899,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,2 кг</td>
+<td>macOS</td>
+<td>26 789,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 3</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,2 кг</td>
+<td>macOS</td>
+<td>26 789,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 4</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,2 кг</td>
+<td>macOS</td>
+<td>26 789,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 5</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 6</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>50</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>100</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>90</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 7</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>50</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>100</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>90</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,2 кг</td>
+<td>Endless</td>
+<td>13 989,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 8</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>50</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>100</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>90</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,2 кг</td>
+<td>Endless</td>
+<td>13 989,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 9</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>50</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>100</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>90</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,2 кг</td>
+<td>Endless</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 10</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,2 кг</td>
+<td>Endless</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 11</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>30</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>30</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>50</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 12</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>30</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>30</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>50</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 13</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>30</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>100</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>90</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Windows 10 Home</td>
+<td>6 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>DOS</td>
+<td>11 899,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 14</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>100</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>50</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>50</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>1,25 кг</td>
+<td>macOS</td>
+<td>30 479,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,9 кг</td>
+<td>Endless</td>
+<td>7 399,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 15</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Переваги особи, яка приймає рішення (для цього варіанта):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Виробник</th>
+<th>Оцінка</th>
+<th></th>
+<th>Тип зовн. пам’яті</th>
+<th>Оцінка</th>
+<th></th>
+<th>ОС</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apple</td>
+<td>70</td>
+<td></td>
+<td>eMMC</td>
+<td>50</td>
+<td></td>
+<td>DOS</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Asus</td>
+<td>90</td>
+<td></td>
+<td>HDD</td>
+<td>0</td>
+<td></td>
+<td>Endless</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>HP</td>
+<td>100</td>
+<td></td>
+<td>SSD</td>
+<td>100</td>
+<td></td>
+<td>macOS</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lenovo</td>
+<td>40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Windows 10 Home</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>Prestigio</td>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,2 кг</td>
+<td>DOS</td>
+<td>13 989,00 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>4 Гб</td>
+<td>17,1’’</td>
+<td>2,1 кг</td>
+<td>Endless</td>
+<td>11 699,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>1,25 кг</td>
+<td>macOS</td>
+<td>30 479,00 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>27 085,00 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>17 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,35 кг</td>
+<td>macOS</td>
+<td>23 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 16</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,40</td>
+<td>0,15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>2,38 кг</td>
+<td>Windows 11 Home</td>
+<td>6 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>1,32 кг</td>
+<td>Windows 11 Home</td>
+<td>24 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,41 кг</td>
+<td>Linux Mint</td>
+<td>25 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,6 кг</td>
+<td>macOS</td>
+<td>10 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,55 кг</td>
+<td>Windows 11 Home</td>
+<td>11 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 17</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,20</td>
+<td>0,15</td>
+<td>0,15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>2,15 кг</td>
+<td>Windows 11 Home</td>
+<td>13 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>2,17 кг</td>
+<td>Windows 10 Home</td>
+<td>6 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,14 кг</td>
+<td>Windows 10 Home</td>
+<td>18 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,48 кг</td>
+<td>Linux Mint</td>
+<td>17 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,38 кг</td>
+<td>Linux Mint</td>
+<td>10 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Lenovo</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>2,46 кг</td>
+<td>macOS</td>
+<td>11 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 18</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,30</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>1,38 кг</td>
+<td>Windows 10 Home</td>
+<td>26 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,3 кг</td>
+<td>Windows 11 Home</td>
+<td>7 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>1,24 кг</td>
+<td>Linux Mint</td>
+<td>22 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>1,87 кг</td>
+<td>macOS</td>
+<td>19 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,0 кг</td>
+<td>Windows 10 Home</td>
+<td>7 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 19</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,20</td>
+<td>0,25</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>2,41 кг</td>
+<td>Linux Mint</td>
+<td>17 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,78 кг</td>
+<td>Linux Mint</td>
+<td>29 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Dell</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,01 кг</td>
+<td>Windows 11 Home</td>
+<td>23 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,4 кг</td>
+<td>Linux Mint</td>
+<td>19 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,42 кг</td>
+<td>Windows 11 Home</td>
+<td>14 500 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,54 кг</td>
+<td>DOS</td>
+<td>26 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 20</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,20</td>
+<td>0,25</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>32 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,62 кг</td>
+<td>Windows 10 Home</td>
+<td>14 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>1,7 кг</td>
+<td>Linux Mint</td>
+<td>26 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,6 кг</td>
+<td>macOS</td>
+<td>22 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>1,65 кг</td>
+<td>Windows 11 Home</td>
+<td>9 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,92 кг</td>
+<td>DOS</td>
+<td>15 500 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,25 кг</td>
+<td>Endless</td>
+<td>20 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 21</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,41 кг</td>
+<td>Linux Mint</td>
+<td>21 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,25 кг</td>
+<td>Windows 10 Home</td>
+<td>23 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Acer</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>1,82 кг</td>
+<td>Endless</td>
+<td>17 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>64 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>2,45 кг</td>
+<td>Endless</td>
+<td>12 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>1,28 кг</td>
+<td>macOS</td>
+<td>21 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,1 кг</td>
+<td>Windows 11 Home</td>
+<td>26 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 22</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,35</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>2,21 кг</td>
+<td>DOS</td>
+<td>28 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>2,45 кг</td>
+<td>Windows 11 Home</td>
+<td>15 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,55 кг</td>
+<td>Windows 11 Home</td>
+<td>25 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,44 кг</td>
+<td>DOS</td>
+<td>13 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>2,14 кг</td>
+<td>DOS</td>
+<td>5 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,54 кг</td>
+<td>Endless</td>
+<td>15 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 23</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,30</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,66 кг</td>
+<td>macOS</td>
+<td>23 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>HP</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>1,97 кг</td>
+<td>Endless</td>
+<td>9 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>2,21 кг</td>
+<td>Windows 10 Home</td>
+<td>29 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,43 кг</td>
+<td>DOS</td>
+<td>22 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Apple</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,09 кг</td>
+<td>Endless</td>
+<td>26 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 24</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,20</td>
+<td>0,25</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Lenovo</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,07 кг</td>
+<td>Windows 10 Home</td>
+<td>9 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,68 кг</td>
+<td>macOS</td>
+<td>21 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>2,54 кг</td>
+<td>DOS</td>
+<td>14 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>2,14 кг</td>
+<td>Windows 10 Home</td>
+<td>19 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,37 кг</td>
+<td>DOS</td>
+<td>19 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>2,2 кг</td>
+<td>Endless</td>
+<td>15 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 25</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,15</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>1,69 кг</td>
+<td>Endless</td>
+<td>20 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>1,48 кг</td>
+<td>Windows 11 Home</td>
+<td>13 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,21 кг</td>
+<td>macOS</td>
+<td>24 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,33 кг</td>
+<td>macOS</td>
+<td>20 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,96 кг</td>
+<td>Endless</td>
+<td>25 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 26</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,35</td>
+<td>0,10</td>
+<td>0,20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,6 кг</td>
+<td>DOS</td>
+<td>17 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>1,78 кг</td>
+<td>macOS</td>
+<td>8 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>2,34 кг</td>
+<td>Windows 11 Home</td>
+<td>23 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>1,51 кг</td>
+<td>Endless</td>
+<td>16 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>2,57 кг</td>
+<td>Windows 10 Home</td>
+<td>26 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 27</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,71 кг</td>
+<td>DOS</td>
+<td>22 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,74 кг</td>
+<td>DOS</td>
+<td>25 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,48 кг</td>
+<td>Linux Mint</td>
+<td>13 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,4 кг</td>
+<td>Windows 11 Home</td>
+<td>9 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,44 кг</td>
+<td>Endless</td>
+<td>28 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>1,4 кг</td>
+<td>macOS</td>
+<td>13 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 28</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,20</td>
+<td>0,20</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>17,3’’</td>
+<td>2,06 кг</td>
+<td>DOS</td>
+<td>13 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>16 Гб</td>
+<td>17,3’’</td>
+<td>1,82 кг</td>
+<td>Endless</td>
+<td>11 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>2,02 кг</td>
+<td>Linux Mint</td>
+<td>26 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,55 кг</td>
+<td>Endless</td>
+<td>19 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,86 кг</td>
+<td>macOS</td>
+<td>22 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,38 кг</td>
+<td>Windows 10 Home</td>
+<td>6 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 29</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,20</td>
+<td>0,05</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,19 кг</td>
+<td>Windows 11 Home</td>
+<td>20 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>1,94 кг</td>
+<td>Linux Mint</td>
+<td>23 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>1,96 кг</td>
+<td>macOS</td>
+<td>26 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,73 кг</td>
+<td>Linux Mint</td>
+<td>7 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>2,4 кг</td>
+<td>Windows 11 Home</td>
+<td>19 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 30</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,15</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>2,03 кг</td>
+<td>macOS</td>
+<td>28 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,56 кг</td>
+<td>DOS</td>
+<td>30 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,59 кг</td>
+<td>Windows 10 Home</td>
+<td>9 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,01 кг</td>
+<td>Windows 11 Home</td>
+<td>7 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>2,22 кг</td>
+<td>macOS</td>
+<td>26 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>2,49 кг</td>
+<td>Linux Mint</td>
+<td>8 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 31</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,20</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,86 кг</td>
+<td>DOS</td>
+<td>7 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,56 кг</td>
+<td>Windows 10 Home</td>
+<td>23 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,31 кг</td>
+<td>Endless</td>
+<td>11 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>2,26 кг</td>
+<td>macOS</td>
+<td>11 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Apple</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>1,46 кг</td>
+<td>DOS</td>
+<td>21 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 32</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,25</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,15</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Dell</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>1,39 кг</td>
+<td>DOS</td>
+<td>23 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,41 кг</td>
+<td>Windows 10 Home</td>
+<td>15 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>2,28 кг</td>
+<td>Endless</td>
+<td>27 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>2,29 кг</td>
+<td>Windows 11 Home</td>
+<td>25 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,52 кг</td>
+<td>Windows 11 Home</td>
+<td>28 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 33</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,20</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,30</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,81 кг</td>
+<td>Windows 11 Home</td>
+<td>23 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,71 кг</td>
+<td>Windows 11 Home</td>
+<td>15 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>2,36 кг</td>
+<td>Endless</td>
+<td>20 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>HDD</td>
+<td>32 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>1,27 кг</td>
+<td>macOS</td>
+<td>8 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,25 кг</td>
+<td>DOS</td>
+<td>6 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 34</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,65 кг</td>
+<td>macOS</td>
+<td>18 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,77 кг</td>
+<td>Endless</td>
+<td>15 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,63 кг</td>
+<td>Linux Mint</td>
+<td>16 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>1,45 кг</td>
+<td>Linux Mint</td>
+<td>16 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>16 Гб</td>
+<td>17,3’’</td>
+<td>2,59 кг</td>
+<td>Linux Mint</td>
+<td>12 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 35</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,25</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,07 кг</td>
+<td>Linux Mint</td>
+<td>12 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,69 кг</td>
+<td>Endless</td>
+<td>27 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>1,4 кг</td>
+<td>DOS</td>
+<td>18 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>1,26 кг</td>
+<td>macOS</td>
+<td>18 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,41 кг</td>
+<td>Endless</td>
+<td>22 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>2,23 кг</td>
+<td>Endless</td>
+<td>22 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 36</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,35</td>
+<td>0,20</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>HP</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>2,43 кг</td>
+<td>Linux Mint</td>
+<td>5 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,69 кг</td>
+<td>Windows 11 Home</td>
+<td>19 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>1,63 кг</td>
+<td>Linux Mint</td>
+<td>23 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,88 кг</td>
+<td>Windows 11 Home</td>
+<td>12 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,85 кг</td>
+<td>Endless</td>
+<td>28 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 37</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,25</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>2,59 кг</td>
+<td>DOS</td>
+<td>27 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,97 кг</td>
+<td>Linux Mint</td>
+<td>14 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>2,11 кг</td>
+<td>Windows 11 Home</td>
+<td>5 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,75 кг</td>
+<td>macOS</td>
+<td>28 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,93 кг</td>
+<td>DOS</td>
+<td>19 500 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,41 кг</td>
+<td>Endless</td>
+<td>14 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 38</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,25</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,20</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,92 кг</td>
+<td>macOS</td>
+<td>12 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>2,15 кг</td>
+<td>Endless</td>
+<td>30 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>2,35 кг</td>
+<td>Endless</td>
+<td>25 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>1,31 кг</td>
+<td>Windows 10 Home</td>
+<td>28 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,65 кг</td>
+<td>Windows 11 Home</td>
+<td>10 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 39</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>HP</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,6 кг</td>
+<td>Windows 11 Home</td>
+<td>28 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,24 кг</td>
+<td>Endless</td>
+<td>28 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>2,04 кг</td>
+<td>macOS</td>
+<td>19 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,27 кг</td>
+<td>Linux Mint</td>
+<td>9 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,23 кг</td>
+<td>Endless</td>
+<td>21 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>1,94 кг</td>
+<td>Windows 11 Home</td>
+<td>20 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 40</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,15</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>HP</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>2,34 кг</td>
+<td>Windows 10 Home</td>
+<td>27 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>2,36 кг</td>
+<td>macOS</td>
+<td>11 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,75 кг</td>
+<td>Windows 11 Home</td>
+<td>13 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Dell</td>
+<td>eMMC</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>2,23 кг</td>
+<td>macOS</td>
+<td>9 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>2,19 кг</td>
+<td>Windows 11 Home</td>
+<td>17 500 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>2,12 кг</td>
+<td>Windows 10 Home</td>
+<td>9 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 41</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,30</td>
+<td>0,15</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,52 кг</td>
+<td>macOS</td>
+<td>27 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>1,92 кг</td>
+<td>macOS</td>
+<td>20 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>2,57 кг</td>
+<td>macOS</td>
+<td>28 000 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>1,23 кг</td>
+<td>Windows 10 Home</td>
+<td>10 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,27 кг</td>
+<td>macOS</td>
+<td>5 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,94 кг</td>
+<td>DOS</td>
+<td>24 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 42</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,15</td>
+<td>0,25</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,48 кг</td>
+<td>macOS</td>
+<td>11 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>2,22 кг</td>
+<td>Windows 11 Home</td>
+<td>22 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,51 кг</td>
+<td>Windows 11 Home</td>
+<td>15 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>2,14 кг</td>
+<td>Windows 11 Home</td>
+<td>22 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>2,59 кг</td>
+<td>Linux Mint</td>
+<td>21 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 43</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,20</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,40</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>2,48 кг</td>
+<td>DOS</td>
+<td>24 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>HP</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,8 кг</td>
+<td>macOS</td>
+<td>26 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>13,3’’</td>
+<td>1,75 кг</td>
+<td>Linux Mint</td>
+<td>12 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,91 кг</td>
+<td>Windows 10 Home</td>
+<td>24 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,67 кг</td>
+<td>DOS</td>
+<td>30 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>1,34 кг</td>
+<td>DOS</td>
+<td>13 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 44</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,20</td>
+<td>0,05</td>
+<td>0,30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>2,14 кг</td>
+<td>Linux Mint</td>
+<td>29 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>2,59 кг</td>
+<td>macOS</td>
+<td>18 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>2,17 кг</td>
+<td>Windows 11 Home</td>
+<td>25 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Lenovo</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,53 кг</td>
+<td>Linux Mint</td>
+<td>29 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,68 кг</td>
+<td>Windows 11 Home</td>
+<td>26 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>32 Гб</td>
+<td>15,6’’</td>
+<td>1,51 кг</td>
+<td>Windows 10 Home</td>
+<td>11 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 45</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,99 кг</td>
+<td>Endless</td>
+<td>24 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>2,2 кг</td>
+<td>DOS</td>
+<td>16 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>1,42 кг</td>
+<td>macOS</td>
+<td>24 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>SSD</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>2,41 кг</td>
+<td>macOS</td>
+<td>19 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Prestigio</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>1,57 кг</td>
+<td>macOS</td>
+<td>15 000 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>500 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>2,21 кг</td>
+<td>Windows 10 Home</td>
+<td>9 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 46</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,30</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>13,3’’</td>
+<td>1,38 кг</td>
+<td>Linux Mint</td>
+<td>8 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Dell</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>2,11 кг</td>
+<td>Linux Mint</td>
+<td>7 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>16 Гб</td>
+<td>14,1’’</td>
+<td>1,42 кг</td>
+<td>macOS</td>
+<td>21 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>2,08 кг</td>
+<td>Windows 11 Home</td>
+<td>20 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Lenovo</td>
+<td>eMMC</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,82 кг</td>
+<td>Endless</td>
+<td>21 500 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>14,1’’</td>
+<td>1,4 кг</td>
+<td>Endless</td>
+<td>11 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 47</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,20</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,15</td>
+<td>0,30</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>13,3’’</td>
+<td>1,49 кг</td>
+<td>Windows 11 Home</td>
+<td>20 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,6 кг</td>
+<td>macOS</td>
+<td>28 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>eMMC</td>
+<td>500 Гб</td>
+<td>4 Гб</td>
+<td>15,6’’</td>
+<td>1,58 кг</td>
+<td>Windows 11 Home</td>
+<td>16 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>HP</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>14,1’’</td>
+<td>1,38 кг</td>
+<td>Windows 10 Home</td>
+<td>25 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>eMMC</td>
+<td>256 Гб</td>
+<td>2 Гб</td>
+<td>15,6’’</td>
+<td>1,54 кг</td>
+<td>Linux Mint</td>
+<td>6 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 48</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,20</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,15</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>HP</td>
+<td>SSD</td>
+<td>128 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,35 кг</td>
+<td>Linux Mint</td>
+<td>28 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,78 кг</td>
+<td>Windows 11 Home</td>
+<td>21 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Dell</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>16 Гб</td>
+<td>13,3’’</td>
+<td>1,51 кг</td>
+<td>Windows 11 Home</td>
+<td>9 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Dell</td>
+<td>eMMC</td>
+<td>32 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,48 кг</td>
+<td>Windows 11 Home</td>
+<td>20 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Asus</td>
+<td>SSD</td>
+<td>500 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,0 кг</td>
+<td>macOS</td>
+<td>26 500 грн</td>
+</tr>
+<tr class="even">
+<td>А6</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>32 Гб</td>
+<td>14,1’’</td>
+<td>2,42 кг</td>
+<td>macOS</td>
+<td>11 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 49</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,15</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,50</td>
+<td>0,05</td>
+<td>0,05</td>
+<td>0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Dell</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,86 кг</td>
+<td>macOS</td>
+<td>12 500 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Prestigio</td>
+<td>SSD</td>
+<td>64 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>2,04 кг</td>
+<td>Windows 10 Home</td>
+<td>15 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>Lenovo</td>
+<td>HDD</td>
+<td>32 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>2,52 кг</td>
+<td>DOS</td>
+<td>16 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Asus</td>
+<td>HDD</td>
+<td>1000 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>1,92 кг</td>
+<td>DOS</td>
+<td>20 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>HP</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>16 Гб</td>
+<td>15,6’’</td>
+<td>2,57 кг</td>
+<td>DOS</td>
+<td>19 000 грн</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 50</h4>
+<p><strong>Вагові коефіцієнти критеріїв (w):</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>w</td>
+<td>0,10</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,10</td>
+<td>0,05</td>
+<td>0,25</td>
+<td>0,20</td>
+<td>0,15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Характеристики альтернатив:</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Виробник</th>
+<th>Тип зовн. пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>А1</td>
+<td>Prestigio</td>
+<td>HDD</td>
+<td>128 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,52 кг</td>
+<td>Windows 10 Home</td>
+<td>10 000 грн</td>
+</tr>
+<tr class="even">
+<td>А2</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>1000 Гб</td>
+<td>32 Гб</td>
+<td>17,3’’</td>
+<td>1,53 кг</td>
+<td>Endless</td>
+<td>15 500 грн</td>
+</tr>
+<tr class="odd">
+<td>А3</td>
+<td>HP</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>4 Гб</td>
+<td>17,3’’</td>
+<td>2,26 кг</td>
+<td>Endless</td>
+<td>25 500 грн</td>
+</tr>
+<tr class="even">
+<td>А4</td>
+<td>Apple</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>14,1’’</td>
+<td>1,78 кг</td>
+<td>macOS</td>
+<td>25 000 грн</td>
+</tr>
+<tr class="odd">
+<td>А5</td>
+<td>Acer</td>
+<td>HDD</td>
+<td>64 Гб</td>
+<td>2 Гб</td>
+<td>17,3’’</td>
+<td>2,36 кг</td>
+<td>Linux Mint</td>
+<td>6 500 грн</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="laboratorna-robota-05-metod-variiuvannia-zvazhenoi-sumy-kryteriiv.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #05. Метод варіювання зваженої суми критеріїв</span>
+        </a>
+        
+        
+        <a href="lektsiia-06-metod-analizu-iierarkhii-metod-analitychnoi-iierarkhii.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лекція #06. Метод аналізу ієрархій (метод аналітичної ієрархії)</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-indigo-50 text-indigo-600 ring-indigo-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="lektsiia-05-metod-variiuvannia-zvazhenoi-sumy-kryteriiv-liniina.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Лекція</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/134/TIPR-05-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #05. Метод варіювання зваженої суми критеріїв (лінійна згортка) (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>168 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/135/TIPR-05-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>820 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-05-metod-variiuvannia-zvazhenoi-sumy-kryteriiv.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #05. Метод варіювання зваженої суми критеріїв</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

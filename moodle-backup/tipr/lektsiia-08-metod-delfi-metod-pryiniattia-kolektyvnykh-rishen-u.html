@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #08. Метод Дельфі (метод прийняття колективних рішень у малих групах) — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #08. Метод Дельфі (метод прийняття колективних рішень у малих групах) Мета і з…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s09" class="hover:text-accent">Тема #08. Метод Дельфі (метод прийняття колективних рішень у малих групах)</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #08. Метод Дельфі (метод прийняття колективних рішень у малих групах)</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/149/TIPR-08-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-08.-метод-дельфі-метод-прийняття-колективних-рішень-у-малих-групах">Тема #08. Метод Дельфі (метод прийняття колективних рішень у малих групах)</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із методом Дельфі як багатотуровою процедурою анонімного експертного оцінювання зі зворотним зв’язком, з його етапами, статистичною обробкою результатів туру та критерієм завершення експертизи; навчити організовувати опитування, обчислювати середнє, медіану, показник квартиль і область довіри, приймати рішення про завершення експертизи й критично оцінювати отриманий консенсус.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: ідею й етапи методу Дельфі, роль робочої та експертної груп, принципи анонімності й зворотного зв’язку, формули статистичної обробки туру, критерій завершення експертизи, переваги й обмеження методу; <strong>вміти</strong>: формулювати питання для експертизи, обробляти результати туру, визначати експертів поза областю довіри, вирішувати, чи потрібен наступний тур, і формулювати підсумок з урахуванням стійкості медіани до викидів.</p>
+<hr/>
+<h2 id="вступ-оракул-який-радиться-з-експертами">1. Вступ: оракул, який радиться з експертами</h2>
+<p>Багато рішень неможливо прийняти за формулою: скільки часу займе розроблення нового продукту, яким буде попит через три роки, наскільки ризикований проєкт. Для таких питань немає точних даних, і єдине джерело інформації — <strong>думка фахівців</strong>. Але як поєднати думки кількох експертів? Відкрите обговорення має відомі вади: найавторитетніший чи найгучніший учасник «перетягує» решту, а хтось погоджується з більшістю, щоб не сперечатися.</p>
+<p>Метод Дельфі розробили в 1950-х роках у американській дослідницькій корпорації <strong>RAND</strong> (О. Гелмер, Н. Далкі та ін.) для прогнозування у військовій і технологічній сферах. Назва — від давньогрецького міста Дельфи, відомого своїм оракулом, до якого зверталися по передбачення. На відміну від наради чи «мозкового штурму», де думки висловлюють відкрито й одразу, метод Дельфі розділяє <strong>формування</strong> думки (індивідуально) і <strong>обмін</strong> нею (анонімно, через організаторів). Ідея методу: експерти <strong>не зустрічаються й не знають</strong> думок один одного поіменно, а обмінюються лише анонімними оцінками й обґрунтуваннями через організаторів — у кілька турів, поки думки не зблизяться.</p>
+<p>У сфері інформаційних технологій метод і його модифікації особливо поширені:</p>
+<ul>
+<li><strong>оцінювання трудомісткості розроблення програмного забезпечення</strong>: модифікацію Wideband Delphi популяризував Б. Боем, а поширена в гнучких методологіях гра <strong>Planning Poker</strong> — її спрощений «швидкий» варіант (оцінки відкривають одночасно, щоб уникнути впливу авторитету, розбіжності обговорюють і голосують знову);</li>
+<li><strong>технологічне прогнозування</strong>: коли технологія стане масовою, якими будуть вимоги до систем;</li>
+<li><strong>оцінювання ризиків проєкту</strong> й <strong>пріоритизація вимог</strong> групою фахівців.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Експерт</strong> — фахівець у предметній області, який дає кількісну оцінку й обґрунтовує її. <strong>Експертна група</strong> — 10–15 експертів із різних напрямів діяльності в цій області.</p>
+<p><strong>Робоча (аналітична) група</strong> — організатори експертизи: формулюють питання, розсилають матеріали, після кожного туру виконують статистичну обробку й передають її експертам.</p>
+<p><strong>Тур</strong> — один цикл опитування: експерти отримують питання (і, крім першого туру, результати попереднього), дають оцінки й обґрунтування, а робоча група їх обробляє.</p>
+<p><strong>Зворотний зв’язок</strong> — ознайомлення експертів із результатами попереднього туру: оцінками, обґрунтуваннями й статистикою.</p>
+<p><strong>Анонімність</strong> — експерти не знають, хто яку оцінку дав; оцінюється зміст аргументів, а не авторитет автора.</p>
+<p><strong>Середнє значення</strong> <img alt="SR" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fca71254458.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> — середнє арифметичне оцінок туру.</p>
+<p><strong>Медіана</strong> — середній член упорядкованого за зростанням ряду оцінок.</p>
+<p><strong>Показник квартиль</strong> <img alt="kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdfc6e5a21b.svg" style="height:1.595ex;vertical-align:-0.025ex;"/> — у методичних вказівках: чверть різниці між максимальною й мінімальною оцінкою туру.</p>
+<p><strong>Область довіри</strong> <img alt="[d_1; d_2]" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fda8b6c6cc2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — інтервал, що відтинає від ряду оцінок по одному показнику квартиль з кожного боку.</p>
+<p><strong>Допустима величина розподілу оцінок</strong> — наперед задане максимальне значення розкиду; у цій лекції розкид вимірюємо шириною області довіри <img alt="d_2 - d_1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f9ac30ac522.svg" style="height:1.91ex;vertical-align:-0.339ex;"/>.</p>
+<p><strong>Консенсус (збіжність)</strong> — стан, за якого розкид оцінок не перевищує допустимої величини.</p>
+<h2 id="постановка-задачі">3. Постановка задачі</h2>
+<h3 id="етапи-методу">3.1. Етапи методу</h3>
+<ol type="1">
+<li><strong>Формування робочої групи</strong>, яка організовує експертизу й обробляє результати кожного туру.</li>
+<li><strong>Формування експертної групи</strong> з 10–15 фахівців різних напрямів у предметній області.</li>
+<li><strong>Формулювання питань.</strong> Питання мають бути чіткими, однозначно трактованими й припускати кількісну відповідь. <strong>Тут же, до початку опитування,</strong> визначають допустиму величину розподілу оцінок і параметр, який буде відповіддю (середнє чи медіана).</li>
+<li><strong>Проведення експертизи.</strong> У першому турі експерти отримують лише питання; у кожному наступному — ще й оцінки, обґрунтування та статистичну обробку попереднього туру. Кожен експерт обов’язково дає кількісну оцінку й обґрунтування; він може змінити думку або залишитися при своїй, навівши контраргументи. Експертизу завершують, коли розкид оцінок не перевищує допустимої величини. Якщо протягом 4–5 турів розкид не зменшується, аналізують доцільність продовження (наприклад, чи не утворилися протилежні за поглядами підгрупи).</li>
+<li><strong>Підбиття підсумків</strong>: результат експертизи, аналіз дій експертів і помилок в організації.</li>
+</ol>
+<h3 id="статистична-обробка-туру">3.2. Статистична обробка туру</h3>
+<p>Нехай <img alt="O = \{o_1, o_2, \dots, o_n\}" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f9df8e8e49f.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — оцінки <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> експертів у турі. Робоча група обчислює:</p>
+<ol type="1">
+<li><strong>Середнє значення:</strong></li>
+</ol>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="SR = \frac{1}{n} \sum_{i=1}^{n} o_i" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fca3a1c1c57.svg" style="height:6.354ex;vertical-align:-2.819ex;"/></span></p>
+<ol start="2" type="1">
+<li><p><strong>Медіану.</strong> Оцінки впорядковують за зростанням. За непарного <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> медіана — оцінка з номером <img alt="\lfloor n/2 \rfloor + 1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f9b30b9911a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>; за парного — середнє арифметичне оцінок з номерами <img alt="n/2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/faf04bff847.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="n/2 + 1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f17c8052cc8.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p></li>
+<li><p><strong>Показник квартиль:</strong></p></li>
+</ol>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="kv = \frac{o_{\max} - o_{\min}}{4}" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fbf4f8872e8.svg" style="height:4.4ex;vertical-align:-1.552ex;"/></span></p>
+<ol start="4" type="1">
+<li><strong>Область довіри:</strong></li>
+</ol>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="d_1 = o_{\min} + kv, \qquad d_2 = o_{\max} - kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f74ef6b102b.svg" style="height:2.009ex;vertical-align:-0.439ex;"/></span></p>
+<p>Ширина області довіри <img alt="d_2 - d_1 = (o_{\max} - o_{\min})/2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fba5b111663.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — половина розмаху оцінок. Критерій завершення: <img alt="d_2 - d_1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f9ac30ac522.svg" style="height:1.91ex;vertical-align:-0.339ex;"/> не перевищує допустимої величини, заданої на етапі 3.</p>
+<h3 id="наскрізний-приклад">3.3. Наскрізний приклад</h3>
+<p>ІТ-компанія оцінює трудомісткість розроблення мобільного застосунку. Робоча група сформулювала питання: <strong>«Скільки людино-місяців потрібно на розроблення першої версії застосунку за технічним завданням?»</strong> Опитано 11 експертів (розробники, тестувальники, керівники проєктів). Заздалегідь визначено: відповідь — <strong>медіана</strong>; експертизу завершують, коли ширина області довіри не перевищує <strong>3</strong> людино-місяців.</p>
+<p>Оцінки експертів у трьох турах:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Експерт</th>
+<th>Тур 1</th>
+<th>Тур 2</th>
+<th>Тур 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>6</td>
+<td>8</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>10</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>10</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td>14</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>E9</td>
+<td>15</td>
+<td>13</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>E10</td>
+<td>18</td>
+<td>14</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>E11</td>
+<td>30</td>
+<td>20</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="як-сформулювати-питання">3.4. Як сформулювати питання</h3>
+<p>Від формулювання питання залежить, чи взагалі можлива збіжність: якщо експерти розуміють питання по-різному, вони оцінюють різні речі, і тури нічого не дадуть. Добре питання має <strong>об’єкт</strong> (що саме оцінюємо), <strong>одиницю виміру</strong> і, якщо потрібно, <strong>горизонт часу</strong>.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Нечітке формулювання</th>
+<th>Чітке формулювання</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Скільки часу займе проєкт?</td>
+<td>Скільки людино-місяців потрібно на розроблення першої версії застосунку за чинним технічним завданням?</td>
+</tr>
+<tr class="even">
+<td>Яким буде попит на випускників-програмістів?</td>
+<td>Скільки вакансій для молодших розробників буде опубліковано в місті протягом наступного року?</td>
+</tr>
+<tr class="odd">
+<td>Чи варто переходити на хмару?</td>
+<td>Яку частку (у %) серверних сервісів компанії доцільно перенести в хмару протягом двох років?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Питання з банку тем лабораторної роботи #08 часто потребують такого уточнення: наприклад, «Яким буде попит на випускників спеціальності через 3 роки?» треба перетворити на вимірюване питання з конкретною одиницею. Уточнення питання — перший і обов’язковий крок роботи.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Чому оцінки зближуються.</strong> Після кожного туру експерти бачать розподіл оцінок і аргументи колег. Той, хто не врахував важливого чинника, коригує оцінку; той, хто має вагомі аргументи на користь «незвичної» оцінки, наводить їх, і вони можуть переконати інших. На відміну від простого усереднення, тут вплив слабко обґрунтованих оцінок зменшується з кожним туром.</p>
+<p><strong>2. Навіщо анонімність.</strong> Анонімність усуває вплив авторитету й посади на групову думку та послаблює конформізм — схильність погоджуватися з більшістю, щоб не пояснювати свою позицію. Проте повністю усунути конформізм не вдається: сама вимога обґрунтовувати відмінну думку може підштовхнути експерта до «зручної» оцінки.</p>
+<p><strong>3. Медіана стійкіша за середнє.</strong> Одна екстремальна оцінка суттєво зміщує середнє, але майже не впливає на медіану. У першому турі прикладу експерт E11 дав 30 людино-місяців за медіани 12: середнє <img alt="SR \approx 13{,}09" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fe65e04301d.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> зміщене вгору, а медіана лишилася 12. Тому відповіддю експертизи частіше беруть медіану.</p>
+<p><strong>4. Показник квартиль — не статистичний квартиль.</strong> У методичних вказівках <img alt="kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdfc6e5a21b.svg" style="height:1.595ex;vertical-align:-0.025ex;"/> — це чверть <strong>розмаху</strong>, тож він залежить лише від мінімальної й максимальної оцінок і дуже чутливий до викидів. У першому турі прикладу область довіри <img alt="[12;\,24]" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f7198f3248a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> через викид зсунута вгору й не містить п’ятьох найнижчих оцінок, хоча вони ближчі до медіани, ніж оцінка 30. Справжні статистичні квартилі (межі середніх 50% оцінок) дають інтервал <img alt="[9{,}5;\,14{,}5]" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f8620d827e3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, що на викид майже не реагує. Спрощена формула зручна для ручних розрахунків, але її ваду варто розуміти.</p>
+<p><strong>5. Збіжність не означає правильності.</strong> Метод гарантує, що думки експертів зблизяться, але не гарантує, що спільна думка правильна: уся група може помилятися однаково. Якість результату визначають насамперед компетентність і різноманітність експертів та чіткість питання.</p>
+<p><strong>6. Скільки експертів.</strong> Методичні вказівки рекомендують 10–15 експертів. За меншої кількості результат надто залежить від окремих людей: одна-дві нетипові оцінки суттєво змінюють і середнє, і розмах. За більшої — зростають витрати часу на організацію й обробку, а точність підвищується вже мало. Важливіша за кількість <strong>різноманітність</strong> групи: фахівці різних напрямів бачать різні чинники й ризики.</p>
+<h2 id="процедура-методу-дельфі">5. Процедура методу Дельфі</h2>
+<h3 id="обробка-туру">5.1. Обробка туру</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Зібрати оцінки й обґрунтування всіх експертів туру.</li>
+<li>Упорядкувати оцінки за зростанням; знайти <img alt="o_{\min}" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fb54f530e10.svg" style="height:1.337ex;vertical-align:-0.339ex;"/>, <img alt="o_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f04c666c48b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/>.</li>
+<li>Обчислити <img alt="SR" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fca71254458.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, медіану, <img alt="kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdfc6e5a21b.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>, <img alt="d_1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fc4bed00b94.svg" style="height:1.91ex;vertical-align:-0.339ex;"/>, <img alt="d_2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f34e155babe.svg" style="height:1.91ex;vertical-align:-0.339ex;"/> і ширину <img alt="d_2 - d_1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f9ac30ac522.svg" style="height:1.91ex;vertical-align:-0.339ex;"/>.</li>
+<li>Визначити експертів, чиї оцінки лежать поза областю довіри, — саме від них особливо важливо отримати обґрунтування.</li>
+<li>Порівняти ширину з допустимою величиною: якщо не перевищує — завершити експертизу й сформулювати відповідь; інакше — передати експертам результати й провести наступний тур.</li>
+</ol>
+<h3 id="приклад">5.2. Приклад</h3>
+<p><strong>Приклад.</strong> Перший тур. Упорядковані оцінки: 6, 8, 9, 10, 10, 12, 12, 14, 15, 18, 30. Сума 144, <img alt="SR = 144/11 \approx 13{,}091" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fc294514def.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Оцінок 11 (непарно), тож медіана — оцінка з номером <img alt="\lfloor 11/2 \rfloor + 1 = 6" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f15e21f5e43.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, тобто 12. Показник квартиль <img alt="kv = (30 - 6)/4 = 6" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f04439a76be.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, область довіри <img alt="[6 + 6;\; 30 - 6] = [12;\, 24]" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f102f534bb9.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, ширина 12 &gt; 3: потрібен другий тур. Поза областю довіри — експерти E1, E2, E3, E4, E5, E11; їхні обґрунтування передаються групі разом зі статистикою.</p>
+<p><strong>Другий тур.</strong> Отримавши статистику й зведення аргументів, частина експертів змінила оцінки: найвища оцінка знизилася з 30 до 20, найнижча зросла з 6 до 8. Упорядковані оцінки: 8, 9, 10, 10, 11, 12, 12, 12, 13, 14, 20. Сума 131, <img alt="SR \approx 11{,}909" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f5f87af00af.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, медіана 12, <img alt="kv = (20 - 8)/4 = 3" class="lecture-formula" decoding="async" loading="lazy" src="files/148/ff6d284695c.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, область довіри <img alt="[11;\, 17]" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f72e820a18f.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> шириною 6. Розкид зменшився вдвічі, але ще перевищує 3: потрібен третій тур. Поза областю довіри — експерти E1, E2, E3, E4, E11.</p>
+<p>Результати всіх турів:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Показник</th>
+<th>Тур 1</th>
+<th>Тур 2</th>
+<th>Тур 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Кількість оцінок n</td>
+<td>11</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Сума оцінок</td>
+<td>144</td>
+<td>131</td>
+<td>128</td>
+</tr>
+<tr class="odd">
+<td>Середнє SR</td>
+<td>13,091</td>
+<td>11,909</td>
+<td>11,636</td>
+</tr>
+<tr class="even">
+<td>Медіана</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>o_min</td>
+<td>6</td>
+<td>8</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>o_max</td>
+<td>30</td>
+<td>20</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Показник квартиль kv</td>
+<td>6</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Область довіри d₁</td>
+<td>12</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Область довіри d₂</td>
+<td>24</td>
+<td>17</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Ширина d₂ − d₁</td>
+<td>12</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Ширина ≤ 3?</td>
+<td>ні — наступний тур</td>
+<td>ні — наступний тур</td>
+<td>так — завершити</td>
+</tr>
+</tbody>
+</table></div>
+<p>У другому турі ширина зменшилася до 6, але ще перевищує 3. У третьому турі ширина 2 ≤ 3: <strong>експертизу завершено</strong>. Відповідь (медіана третього туру) — <strong>12 людино-місяців</strong>. Поза областю довіри лишилися експерти E1, E2, E11; їхні аргументи варто зафіксувати в підсумковому звіті як можливі ризики.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Оцінки експертів, медіана, середнє й область довіри в трьох турах" decoding="async" loading="lazy" src="files/148/fig1.svg" style="width:84.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Оцінки експертів, медіана, середнє й область довіри в трьох турах</em></p>
+<p>Рисунок показує типову картину: область довіри звужується від туру до туру (ширина 12 → 6 → 2), медіана стабільна, а середнє поступово наближається до неї, бо екстремальна оцінка E11 зменшується з 30 до 14.</p>
+<h3 id="перевірка-розрахунків">5.3. Перевірка розрахунків</h3>
+<ol type="1">
+<li><strong>Кількість оцінок</strong> у кожному турі дорівнює кількості експертів (якщо ніхто не вибув).</li>
+<li><strong>Медіану взято з упорядкованого ряду</strong> за правилом для парного чи непарного <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>.</li>
+<li><strong><img alt="d_1 + d_2 = o_{\min} + o_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fe223b0ec98.svg" style="height:1.927ex;vertical-align:-0.357ex;"/></strong> — область довіри симетрична відносно середини розмаху.</li>
+<li><strong>Ширина <img alt="d_2 - d_1 = (o_{\max} - o_{\min})/2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fba5b111663.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></strong> — контроль обчислення <img alt="kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdfc6e5a21b.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>.</li>
+<li><strong>Критерій завершення</strong> застосовано з допустимою величиною, визначеною <strong>до</strong> першого туру.</li>
+</ol>
+<h3 id="що-робоча-група-передає-експертам">5.4. Що робоча група передає експертам</h3>
+<p>Зворотний зв’язок — серце методу, тому після кожного туру робоча група готує для експертів однаковий для всіх пакет матеріалів:</p>
+<ol type="1">
+<li><strong>Анонімну таблицю оцінок</strong> туру — без імен, лише оцінки (наприклад, упорядковані за зростанням).</li>
+<li><strong>Статистику туру:</strong> <img alt="SR" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fca71254458.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, медіану, <img alt="kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdfc6e5a21b.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>, область довіри та її ширину, а також нагадування про допустиму величину.</li>
+<li><strong>Зведення обґрунтувань</strong> — насамперед тих експертів, чиї оцінки лежать поза областю довіри. Наприклад, у першому турі прикладу анонімне зведення могло б містити: «одна з найвищих оцінок пов’язана з потребою розробити власний сервер синхронізації; кілька найнижчих — з можливістю використати готову платформу».</li>
+<li><strong>Запитання наступного туру:</strong> дати нову оцінку (можна залишити попередню) й обґрунтувати її, особливо якщо вона лежить поза областю довіри.</li>
+</ol>
+<p>Робоча група не коментує й не оцінює аргументи експертів: її завдання — передати інформацію повно й нейтрально.</p>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Парна кількість експертів.</strong> Медіана — середнє двох центральних оцінок. Якби в першому турі прикладу не було експерта E11, 10 оцінок 6, 8, 9, 10, 10, 12, 12, 14, 15, 18 дали б медіану <img alt="(10 + 12)/2 = 11" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f5c31b39fdb.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<p><strong>6.2. Викиди.</strong> Одна дуже висока чи дуже низька оцінка зміщує середнє й область довіри (розділ 4, пункти 3–4). Автора такої оцінки просять обґрунтувати її: можливо, він бачить ризик, який не помітили інші, а можливо, неправильно зрозумів питання.</p>
+<p><strong>6.3. Немає збіжності.</strong> Якщо за 4–5 турів розкид не зменшується, найчастіша причина — <strong>дві протилежні за поглядами підгрупи</strong> (наприклад, одні експерти закладають повторне використання готових компонентів, інші — розроблення з нуля). Тоді доцільно уточнити питання чи розділити його на кілька, а не продовжувати тури.</p>
+<p><strong>6.4. Однакові оцінки.</strong> Якщо всі експерти дали одну оцінку, <img alt="kv = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fb5187b5cc6.svg" style="height:1.756ex;vertical-align:-0.186ex;"/>, <img alt="d_1 = d_2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fb374e8ac8c.svg" style="height:1.91ex;vertical-align:-0.339ex;"/>, і експертизу завершено. Але одностайність уже в першому турі — привід перевірити, чи справді експерти працювали незалежно.</p>
+<p><strong>6.5. Вибування експерта.</strong> Якщо експерт не відповів у якомусь турі, <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> змінюється. Порівнюючи тури, це варто враховувати, а в підсумковому звіті — зазначати.</p>
+<p><strong>6.6. Змодельовані експерти в лабораторній роботі.</strong> У лабораторній роботі #08 оцінки «експертів» студент може змоделювати сам. Тоді кожна оцінка має супроводжуватися правдоподібним обґрунтуванням, а зміни між турами — пояснюватися аргументами з попереднього туру. Розрахунки мають бути коректними незалежно від того, реальні чи змодельовані дані.</p>
+<p><strong>6.7. Модифікації методу.</strong> Класичний метод Дельфі тривалий: кожен тур може займати дні чи тижні. Тому в розробленні програмного забезпечення поширені прискорені модифікації. У <strong>Wideband Delphi</strong> експерти після першої анонімної оцінки коротко обговорюють припущення, на яких ґрунтуються найбільші розбіжності, і знову оцінюють анонімно. У <strong>Planning Poker</strong> команда оцінює завдання картками з числами (зазвичай з модифікованої послідовності Фібоначчі: 1, 2, 3, 5, 8, 13…): усі відкривають картки одночасно, автори найвищої й найнижчої оцінок пояснюють свої міркування, і голосування повторюють, доки оцінки не зблизяться. Принцип той самий — незалежні оцінки, обмін аргументами, повторні тури, — але замість анонімності використовується одночасне відкриття оцінок.</p>
+<p><strong>6.8. Коли метод не підходить.</strong> Метод Дельфі доречний, коли точних даних немає, а думки фахівців — єдине джерело інформації. Якщо відповідь можна обчислити чи отримати з даних (статистики продажів, журналів виконання завдань), розрахунок надійніший за будь-яку експертизу. Метод погано підходить і для термінових рішень (кілька турів потребують часу), і для ситуацій, коли компетентних експертів менше п’яти: тоді замість колективної оцінки фактично отримуємо думки кількох осіб.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Медіана без упорядкування.</strong> Спершу оцінки впорядковують за зростанням, і лише потім беруть середній член.</li>
+<li><strong>Правило медіани для парного <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>.</strong> За парної кількості оцінок медіана — середнє двох центральних, а не одна з них.</li>
+<li><strong>Неправильний <img alt="kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fdfc6e5a21b.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>.</strong> Показник квартиль — чверть розмаху, <img alt="(o_{\max} - o_{\min})/4" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f4dcb8dae62.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, а не розмах і не статистичний квартиль.</li>
+<li><strong>Переплутані <img alt="d_1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fc4bed00b94.svg" style="height:1.91ex;vertical-align:-0.339ex;"/> і <img alt="d_2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f34e155babe.svg" style="height:1.91ex;vertical-align:-0.339ex;"/>.</strong> <img alt="d_1" class="lecture-formula" decoding="async" loading="lazy" src="files/148/fc4bed00b94.svg" style="height:1.91ex;vertical-align:-0.339ex;"/> — нижня межа (<img alt="o_{\min} + kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f721578f5d3.svg" style="height:1.91ex;vertical-align:-0.339ex;"/>), <img alt="d_2" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f34e155babe.svg" style="height:1.91ex;vertical-align:-0.339ex;"/> — верхня (<img alt="o_{\max} - kv" class="lecture-formula" decoding="async" loading="lazy" src="files/148/f0092bb19fe.svg" style="height:1.927ex;vertical-align:-0.357ex;"/>).</li>
+<li><strong>Допустиму величину змінено після туру.</strong> Критерій завершення визначають до опитування; «підганяти» його під результати не можна.</li>
+<li><strong>Тур без зворотного зв’язку.</strong> Наступний тур без передачі оцінок, обґрунтувань і статистики — просто повторне опитування, а не метод Дельфі.</li>
+<li><strong>Оцінки без обґрунтувань.</strong> Обґрунтування обов’язкові: саме вони забезпечують зближення думок.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Метод Дельфі дозволяє отримати колективну кількісну оцінку там, де точних даних немає: експерти анонімно дають оцінки з обґрунтуваннями, робоча група обробляє кожен тур і повертає результати, і так триває, доки розкид не стане меншим за наперед заданий. У наскрізному прикладі за три тури ширина області довіри зменшилася з 12 до 2 людино-місяців, а відповіддю стала медіана 12, стійка до початкової екстремальної оцінки 30. Водночас спрощений показник квартиль залежить лише від крайніх оцінок, а збіжність думок не гарантує їхньої правильності, тому якість експертизи визначають насамперед добір експертів і формулювання питання. В ІТ метод найвідоміший як основа оцінювання трудомісткості розроблення — від Wideband Delphi до Planning Poker.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Опишіть етапи методу Дельфі і роль робочої та експертної груп.</li>
+<li>Навіщо в методі Дельфі анонімність і зворотний зв’язок між турами?</li>
+<li>Як обчислюють медіану, показник квартиль і область довіри? Чому медіана стійкіша до викидів, ніж середнє?</li>
+<li>За яким критерієм завершують експертизу і що роблять, якщо за 4–5 турів розкид оцінок не зменшується?</li>
+<li>Чому збіжність думок експертів не гарантує правильності результату і які обмеження має показник квартиль із методичних вказівок?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Метод Дельфі</strong> — багатотурове анонімне експертне оцінювання зі зворотним зв’язком між турами.</li>
+<li><strong>Робоча (аналітична) група</strong> — організатори експертизи, які обробляють результати кожного туру й передають їх експертам.</li>
+<li><strong>Тур</strong> — один цикл опитування експертів і обробки їхніх оцінок.</li>
+<li><strong>Медіана</strong> — середній член упорядкованого за зростанням ряду оцінок.</li>
+<li><strong>Показник квартиль</strong> — чверть різниці між максимальною й мінімальною оцінкою туру.</li>
+<li><strong>Область довіри</strong> — інтервал від мінімальної оцінки плюс показник квартиль до максимальної оцінки мінус показник квартиль.</li>
+<li><strong>Консенсус</strong> — стан, за якого розкид оцінок не перевищує наперед заданої допустимої величини.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Мічківський С. М., Подольський Р. Ю., Талапов Т. К. <a class="autolink" href="files/166/MichkivskyiSM_PodolskyiRYu_TalapovTK-Systemy_ta_metody_pryiniattia_rishen.pdf">Системи та методи прийняття рішень : методичні вказівки</a>. Старобільськ : ЛНАУ, 2020. 80 с. Розд. 6, с. 72–75.</li>
+<li>Катренко А. В. Системний аналіз : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 396 с. ISBN 978-966-418-102-7. § 4.3.2.</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. § 7.4.</li>
+<li>Методи та моделі прийняття рішень у складних системах : навч. посіб. / В. М. Теслюк, В. М. Сеньківський, І. В. Піх, А. В. Кудряшова. Львів : Вид-во Львів. політехніки, 2025. 200 с.</li>
+<li>Гевко І. Б. Методи прийняття управлінських рішень : підручник. Київ : Кондор, 2025. 187 с. ISBN 978-966-351-235-8. § 4.4.</li>
+<li>Теорія прийняття рішень : підручник / М. П. Бутко, І. М. Бутко, В. П. Мащенко та ін. ; за заг. ред. М. П. Бутка. Київ : Центр учб. л-ри, 2018. 360 с. ISBN 978-611-01-1050-1. С. 176, 179.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-07.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #07</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-08-metod-delfi.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #08. Метод Дельфі</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/149/TIPR-08-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #08. Метод Дельфі (метод прийняття колективних рішень у малих групах) (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>162 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/150/TIPR-08-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #08. Метод Дельфі (метод прийняття колективних рішень у малих групах)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>519 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-red-50 text-red-600 ring-red-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="https://youtu.be/tRz4ww1o90g" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           target="_blank" rel="noopener">Відеозапис Zoom (практикум) #08. Метод Дельфі</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Відео</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-08-metod-delfi.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #08. Метод Дельфі</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-08.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #08</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

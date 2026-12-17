@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #04. Точка беззбитковості й аналіз чутливості — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #04. Точка беззбитковості й аналіз чутливості Мета і завдання лекції Ознайомит…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s05" class="hover:text-accent">Тема #04. Точка беззбитковості й аналіз чутливості</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #04. Точка беззбитковості й аналіз чутливості</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811306/EPV-04-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-04.-точка-беззбитковості-й-аналіз-чутливості">Тема #04. Точка беззбитковості й аналіз чутливості</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів з аналізом беззбитковості як способом визначити, скільки клієнтів потрібно ІТ-продукту, щоб він перестав приносити збитки; навчити ділити витрати на постійні й змінні, розраховувати маржинальний дохід, точку беззбитковості в одиницях і в грошах, обсяг для цільового прибутку, запас фінансової міцності й операційний важіль, ураховувати відтік клієнтів і вартість їх залучення, виконувати аналіз чутливості й будувати ці розрахунки в MS Excel.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття постійних і змінних витрат, маржинального доходу, точки беззбитковості, запасу фінансової міцності, операційного важеля, відтоку, вартості залучення клієнта й цінності клієнта; формули точки беззбитковості, цільового обсягу, запасу міцності, операційного важеля й LTV; <strong>вміти</strong>: класифікувати витрати продукту, розраховувати й будувати графік беззбитковості, оцінювати ризик продукту за запасом міцності й важелем, виконувати аналіз чутливості й визначати параметр, від якого прибуток залежить найбільше.</p>
+<hr/>
+<h2 id="вступ-від-проєкту-до-продукту">1. Вступ: від проєкту до продукту</h2>
+<p>У Темі #03 студія розробила на замовлення Telegram-бот з адмінкою за 9 440 $. Це був <strong>проєкт</strong>: разова робота, разова оплата. Тепер студія бачить, що такий бот потрібен багатьом: салонам краси, барбершопам, масажистам для онлайн-запису клієнтів. Вона продає його як <strong>продукт</strong> за моделлю підписки (SaaS, Software as a Service): 25 $ на місяць за один салон.</p>
+<p>У проєкті головне питання було «скільки взяти із замовника?». У продукті воно інше: скільки клієнтів потрібно, щоб продукт перестав приносити збитки? Цю кількість називають <strong>точкою беззбитковості</strong>. Аналіз беззбитковості — один із найстаріших інструментів економіки виробництва: графік беззбитковості з лініями виручки й витрат використовують на підприємствах з першої половини XX століття, щоб вирішувати, скільки випускати й за якою ціною продавати.</p>
+<p>Фахівцеві з комп’ютерної інженерії аналіз беззбитковості потрібен у типових задачах: запуск власного сервісу за підпискою, рішення про випуск партії пристроїв, вибір ціни на послуги обслуговування комп’ютерної техніки, оцінка, чи варто відкривати сервісний центр. Тема продовжує Тему #03, а в Темі #05 до тих самих чисел додамо час і гроші: коли повернуться інвестиції в розробку.</p>
+<p>Перш ніж читати далі, спробуйте відповісти: підписка коштує 25 $ на місяць, на утримання продукту студія витрачає 2 400 $ на місяць. Скільки салонів потрібно, щоб вийти в нуль? До відповіді повернемося в розділі 6.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Постійні витрати</strong> <img alt="FC" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f2e48afa1a8.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> (fixed costs) — це витрати, що не залежать від кількості клієнтів у певних межах: зарплата розробника однакова і за 50, і за 200 салонів.</p>
+<p><strong>Змінні витрати</strong> <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> (variable costs) — це витрати на одного клієнта, що ростуть разом із кількістю клієнтів: навантаження на сервер, комісія платіжної системи, звернення до підтримки.</p>
+<p><strong>Маржинальний дохід</strong> <img alt="CM" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f77489a7b0a.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> (contribution margin) — це різниця між ціною й змінними витратами на одиницю: внесок одного клієнта в покриття постійних витрат і прибуток.</p>
+<p><strong>Коефіцієнт маржинального доходу</strong> <img alt="k" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f0d0f5e2c9c.svg" style="height:1.595ex;vertical-align:-0.025ex;"/> — це частка виручки, що йде на покриття постійних витрат і прибуток.</p>
+<p><strong>Точка беззбитковості</strong> — це обсяг продажів, за якого виручка дорівнює загальним витратам, а прибуток — нулю.</p>
+<p><strong>Запас фінансової міцності</strong> <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/> (margin of safety) — це частка, на яку можуть упасти продажі, поки продукт не стане збитковим.</p>
+<p><strong>Операційний важіль</strong> <img alt="DOL" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f028b383aad.svg" style="height:1.643ex;vertical-align:-0.05ex;"/> (degree of operating leverage) — це показник того, у скільки разів відсоткова зміна прибутку більша за відсоткову зміну продажів.</p>
+<p><strong>Відтік</strong> <img alt="c" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb5a9af7b13.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> (churn) — це частка клієнтів, що відмовляються від підписки за місяць.</p>
+<p><strong>Вартість залучення клієнта</strong> <img alt="CAC" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f6ef2a0924d.svg" style="height:1.67ex;vertical-align:-0.05ex;"/> (customer acquisition cost) — це витрати на продажі й маркетинг у розрахунку на одного нового клієнта.</p>
+<p><strong>Цінність клієнта</strong> <img alt="LTV" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb298b6183e.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> (lifetime value) — це маржинальний дохід від клієнта за весь час його підписки.</p>
+<h2 id="модель-беззбитковості">3. Модель беззбитковості</h2>
+<h3 id="постійні-й-змінні-витрати-продукту">3.1. Постійні й змінні витрати продукту</h3>
+<p>Усі витрати продукту ділять на дві групи за одним питанням: чи зміниться витрата, якщо з’явиться ще один клієнт? Витрати бота на місяць:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 23%"/>
+<col style="width: 30%"/>
+<col style="width: 23%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Стаття</th>
+<th>Тип</th>
+<th style="text-align: right;">Сума, $</th>
+<th>Коментар</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Розробник на підтримці й розвитку</td>
+<td>постійна</td>
+<td style="text-align: right;">1 200</td>
+<td>половина робочого часу</td>
+</tr>
+<tr class="even">
+<td>Маркетинг</td>
+<td>постійна</td>
+<td style="text-align: right;">800</td>
+<td>реклама, контент, демо</td>
+</tr>
+<tr class="odd">
+<td>Базова інфраструктура й сервіси</td>
+<td>постійна</td>
+<td style="text-align: right;">200</td>
+<td>сервер, моніторинг</td>
+</tr>
+<tr class="even">
+<td>Бухгалтерія й адміністрування</td>
+<td>постійна</td>
+<td style="text-align: right;">200</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Разом постійні, FC</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>2 400</strong></td>
+<td>на місяць</td>
+</tr>
+<tr class="even">
+<td>Хостинг і база даних</td>
+<td>змінна</td>
+<td style="text-align: right;">1,50</td>
+<td>на один салон</td>
+</tr>
+<tr class="odd">
+<td>Підтримка клієнтів</td>
+<td>змінна</td>
+<td style="text-align: right;">1,50</td>
+<td>приблизно 5 хв на місяць</td>
+</tr>
+<tr class="even">
+<td>Комісія платіжної системи</td>
+<td>змінна</td>
+<td style="text-align: right;">0,75</td>
+<td>3% від ціни</td>
+</tr>
+<tr class="odd">
+<td>Єдиний податок</td>
+<td>змінна</td>
+<td style="text-align: right;">1,25</td>
+<td>5% від ціни</td>
+</tr>
+<tr class="even">
+<td><strong>Разом змінні на клієнта, v</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>5,00</strong></td>
+<td>на салон на місяць</td>
+</tr>
+</tbody>
+</table></div>
+<p>Хостинг і підтримка залежать від кількості клієнтів, а комісія й податок — ще й від ціни: якщо знизити ціну, вони теж зменшаться. Це знадобиться в аналізі чутливості. Витрат на розробку бота (9 440 $) у моделі немає: це одноразова інвестиція, а ми шукаємо, коли продукт перестає щомісяця «їсти» гроші. Коли повернуться вкладені гроші, розберемо в Темі #05.</p>
+<h3 id="рівняння-прибутку">3.2. Рівняння прибутку</h3>
+<p>Місячний прибуток за <img alt="Q" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/ff2375d8a6a.svg" style="height:2.032ex;vertical-align:-0.439ex;"/> клієнтів:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\pi = p \cdot Q - FC - v \cdot Q = (p - v) \cdot Q - FC" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f2951934ae8.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></span></p>
+<p>де <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> — ціна підписки на місяць. Усі показники лекції виводяться з цього рівняння.</p>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Розділити витрати на постійні й змінні; змінні, що залежать від ціни, записати як частку ціни.</li>
+<li>Розрахувати маржинальний дохід і його коефіцієнт (розділ 5).</li>
+<li>Розрахувати точку беззбитковості в одиницях і в грошах, округливши кількість клієнтів угору (розділ 6).</li>
+<li>Для планового обсягу розрахувати прибуток, запас міцності й операційний важіль; для цільового прибутку — потрібний обсяг (розділ 7).</li>
+<li>Для підписки врахувати відтік і вартість залучення (розділ 8).</li>
+<li>Виконати аналіз чутливості й назвати найвпливовіший параметр (розділ 9).</li>
+</ol>
+<h3 id="наскрізний-приклад">3.3. Наскрізний приклад</h3>
+<p>Ціна підписки — 25 $ на місяць, постійні витрати — 2 400 $ на місяць, змінні витрати й комісії — як у таблиці розділу 3.1. Студія планує 200 салонів і хоче заробляти 2 000 $ на місяць; відтік клієнтів — 5% на місяць, залучення одного клієнта коштує 40 $. Суми й відсотки — навчальні припущення.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<ol type="1">
+<li><strong>Постійні витрати покриває маржинальний дохід, а не ціна.</strong> Від кожного платежу спершу віднімають змінні витрати.</li>
+<li><strong>Прибуток лінійно залежить від обсягу</strong> в межах, де постійні витрати й ціна сталі.</li>
+<li><strong>Точка беззбитковості не залежить від запланованого обсягу</strong>, а лише від ціни й витрат.</li>
+<li><strong>Що ближче продукт до точки беззбитковості, то вищий операційний важіль</strong> і то ризикованіший продукт.</li>
+<li><strong>У підписці частина маркетингу йде на заміну тих, хто пішов</strong>, тож відтік збільшує постійні витрати.</li>
+<li><strong>Модель працює в межах діапазону обсягів</strong>: за його межами змінюються постійні витрати, ціна чи попит.</li>
+</ol>
+<h2 id="маржинальний-дохід">5. Маржинальний дохід</h2>
+<p>Кожен салон платить 25 $, але на покриття постійних витрат і прибуток лишається лише 20 $:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="CM = p - v, \qquad k = \frac{p - v}{p}" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f62d40d6f39.svg" style="height:4.839ex;vertical-align:-1.991ex;"/></span></p>
+<p>У прикладі: <img alt="CM = 25 - 5{,}00 = 20" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f27da7c701f.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> $ на салон на місяць, <img alt="k = 20 / 25 = 0{,}8" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/ffadabb7b91.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, тобто 80%.</p>
+<p>Характерна риса програмних продуктів — високий коефіцієнт маржинального доходу (часто 70–90%). Копія програми для наступного клієнта майже нічого не коштує, на відміну від виробництва фізичних товарів, де кожна одиниця потребує матеріалів і праці. Зате постійні витрати (команда) високі, тому важливо набрати обсяг.</p>
+<p><strong>Порівняння з фізичним продуктом.</strong> Припустімо, студія продаватиме ще й IoT-кнопку виклику майстра за 60 $, а компоненти, складання й доставка коштують 39 $ на штуку. Маржинальний дохід становитиме 21 $, а коефіцієнт — лише 35%. Щоб покрити ті самі 2 400 $ постійних витрат, потрібно 115 кнопок на місяць, а виручка в точці беззбитковості становитиме 6 857 $ — більш ніж удвічі вища, ніж у підписки. Що нижчий коефіцієнт маржинального доходу, то більшу виручку треба мати для беззбитковості.</p>
+<h2 id="точка-беззбитковості">6. Точка беззбитковості</h2>
+<p>У точці беззбитковості виручка дорівнює загальним витратам: <img alt="p \cdot Q = FC + v \cdot Q" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f1dc1b60063.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>. Звідси дві формули — у клієнтах і в грошах:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Q^* = \frac{FC}{p - v}, \qquad B^* = \frac{FC}{k}" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f9103cab4f1.svg" style="height:5.115ex;vertical-align:-1.991ex;"/></span></p>
+<ol type="1">
+<li><img alt="Q^* = 2\,400 / (25 - 5{,}00) = 2\,400 / 20 = 120" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fd0f657c010.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> салонів.</li>
+<li><img alt="B^* = 2\,400 / 0{,}8 = 3 000" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f8aa842bd06.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> $ виручки на місяць.</li>
+<li>Перевірка: виручка <img alt="120 \cdot 25 = 3000" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fe28dc124f2.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> $; витрати <img alt="2400 + 120 \cdot 5 = 3000" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fcbcaf4fea2.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $. Прибуток дорівнює нулю.</li>
+</ol>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Графік беззбитковості, суми на місяць" decoding="async" loading="lazy" src="files/811305/fig1.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Графік беззбитковості, суми на місяць</em></p>
+<p>Лінія виручки виходить з нуля, лінія загальних витрат — з рівня постійних витрат. Виручка зростає швидше (25 $ на клієнта проти 5,00 $), тому наздоганяє витрати. Відстань між лініями праворуч від точки перетину дорівнює прибутку, ліворуч — збитку.</p>
+<p><strong>Округлення.</strong> Якщо <img alt="Q^*" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fa1d1bce5aa.svg" style="height:2.032ex;vertical-align:-0.439ex;"/> виходить дробовим, його завжди округлюють угору: 135,6 клієнта означає, що потрібно 136.</p>
+<p><strong>Відповідь на питання з розділу 1.</strong> Відповідь «96 салонів» (<img alt="2400 / 25" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fc53d29bb88.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>) не враховує 5,00 $ змінних витрат на кожного клієнта: постійні витрати ділять не на ціну, а на маржинальний дохід. За 96 салонів студія щомісяця втрачала б −480 $.</p>
+<h2 id="цільовий-прибуток-запас-міцності-й-операційний-важіль">7. Цільовий прибуток, запас міцності й операційний важіль</h2>
+<p>Студія планує 200 салонів: прибуток <img alt="200 \cdot 20 - 2400 = 1\,600" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f115093f73b.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $ на місяць. Три показники відповідають на три питання власника продукту.</p>
+<p><strong>Скільки клієнтів потрібно для заданого прибутку?</strong></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Q_{\pi} = \frac{FC + \pi}{p - v}" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f470372a79f.svg" style="height:5.115ex;vertical-align:-1.991ex;"/></span></p>
+<p>Щоб заробляти 2 000 $ на місяць: <img alt="(2\,400 + 2\,000) / 20 = 220" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/ff1c0c02218.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> салонів.</p>
+<p><strong>Наскільки можуть упасти продажі, поки не почнуться збитки?</strong></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Z = \frac{Q - Q^*}{Q}" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f134dc90d04.svg" style="height:5.113ex;vertical-align:-1.991ex;"/></span></p>
+<p>За 200 салонів: <img alt="(200 - 120) / 200 = 40%" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f0c78f68a3d.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Продажі можуть упасти на 40%, і продукт ще не буде збитковим.</p>
+<p><strong>Як сильно реагує прибуток на зміну продажів?</strong></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="DOL = \frac{CM \cdot Q}{CM \cdot Q - FC} = \frac{1}{Z}" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fd85e263a58.svg" style="height:5.115ex;vertical-align:-1.991ex;"/></span></p>
+<p>За 200 салонів: <img alt="4\,000 / 1\,600 = 2{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/ff1df39861a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Якщо продажі зростуть на 10% (220 салонів), прибуток зросте на 25% (з 1 600 до 2 000 $); якщо впадуть на 10% — упаде на 25%.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Кількість клієнтів</th>
+<th style="text-align: right;">Прибуток, $ на місяць</th>
+<th style="text-align: right;">Запас міцності Z</th>
+<th style="text-align: right;">Важіль DOL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>150 салонів</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">5,0</td>
+</tr>
+<tr class="even">
+<td>200 салонів (план)</td>
+<td style="text-align: right;">1 600</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">2,5</td>
+</tr>
+<tr class="odd">
+<td>250 салонів</td>
+<td style="text-align: right;">2 600</td>
+<td style="text-align: right;">52%</td>
+<td style="text-align: right;">1,9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Високий важіль означає і швидке зростання прибутку під час росту, і швидке падіння під час спаду. Саме тому ІТ-продукти з високими постійними витратами або стрімко ростуть, або швидко закриваються.</p>
+<h2 id="підписка-відтік-вартість-залучення-ltv">8. Підписка: відтік, вартість залучення, LTV</h2>
+<p>У підписці мало один раз набрати 200 клієнтів: за відтоку 5% на місяць студія має щомісяця залучати 10 нових салонів лише для заміни тих, що пішли.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Показник</th>
+<th>Що означає</th>
+<th>Формула</th>
+<th>Приклад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Відтік <img alt="c" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb5a9af7b13.svg" style="height:1.025ex;vertical-align:-0.025ex;"/></td>
+<td>частка клієнтів, що відмовляються за місяць</td>
+<td>пішли / було на початок місяця</td>
+<td>5%</td>
+</tr>
+<tr class="even">
+<td><img alt="CAC" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f6ef2a0924d.svg" style="height:1.67ex;vertical-align:-0.05ex;"/></td>
+<td>вартість залучення одного клієнта</td>
+<td>витрати на продажі й маркетинг / нові клієнти</td>
+<td>40 $</td>
+</tr>
+<tr class="odd">
+<td><img alt="LTV" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb298b6183e.svg" style="height:1.595ex;vertical-align:-0.05ex;"/></td>
+<td>маржинальний дохід від клієнта за весь час підписки</td>
+<td><img alt="CM / c" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f3004867b87.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></td>
+<td>20 / 0,05 = 400 $</td>
+</tr>
+</tbody>
+</table></div>
+<p>Середній час життя клієнта дорівнює <img alt="1 / c = 1 / 0{,}05 = 20" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f8acade2063.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> місяців. За цей час клієнт приносить <img alt="20 \cdot 20 = 400" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f454f1188e6.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $ маржинального доходу — це і є <img alt="LTV" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb298b6183e.svg" style="height:1.595ex;vertical-align:-0.05ex;"/>.</p>
+<p><strong>Правило LTV / CAC.</strong> Залучення клієнта окуповується, коли <img alt="LTV" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb298b6183e.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> більший за <img alt="CAC" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f6ef2a0924d.svg" style="height:1.67ex;vertical-align:-0.05ex;"/>. Поширений орієнтир для SaaS: <img alt="LTV / CAC \ge 3" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f289df698b6.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. У прикладі <img alt="400 / 40 = 10" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f6dff398cb5.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, тобто запас великий.</p>
+<p><strong>Зв’язок із беззбитковістю.</strong> Заміна 10 клієнтів на місяць коштує 400 $. Ці гроші входять у 800 $ маркетингу, але половина бюджету йде лише на те, щоб стояти на місці. Якщо відтік зросте, зростуть витрати на залучення, а разом із ними постійні витрати й точка беззбитковості. Відтік часто визначають технічні речі: збої, швидкість, зручність. Зменшивши відтік з 5% до 4%, розробник піднімає <img alt="LTV" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/fb298b6183e.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> з 400 до 500 $ на кожного клієнта.</p>
+<h2 id="аналіз-чутливості">9. Аналіз чутливості</h2>
+<p>Аналіз чутливості відповідає на питання «що буде, якщо…?». Змінюють один параметр на фіксований відсоток, решту лишають без змін і дивляться, наскільки змінився прибуток. Результат показують <strong>діаграмою-торнадо</strong>: найширша смуга вгорі вказує на параметр, який треба контролювати в першу чергу (рис. 2).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Зміна місячного прибутку, якщо параметр змінити на 10% (у дужках — напрям зміни параметра)" decoding="async" loading="lazy" src="files/811305/fig2.svg" style="width:90.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Зміна місячного прибутку, якщо параметр змінити на 10% (у дужках — напрям зміни параметра)</em></p>
+<p><strong>Чому ціна впливає сильніше за кількість клієнтів.</strong> Зниження ціни до 22,50 $ зменшує маржинальний дохід кожного з 200 клієнтів: з 20 до 17,70 $ (комісія й податок трохи зменшуються разом із ціною). Прибуток утрачає <img alt="2{,}30 \cdot 200 = 460" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f33c9f1cac0.svg" style="height:1.971ex;vertical-align:-0.439ex;"/> $. Утрата 10% клієнтів забирає лише <img alt="20 \cdot 20 = 400" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f454f1188e6.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Сценарій</th>
+<th style="text-align: right;">Маржинальний дохід на клієнта, $</th>
+<th style="text-align: right;">Точка беззбитковості</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>База: ціна 25 $</td>
+<td style="text-align: right;">20,00</td>
+<td style="text-align: right;">120 салонів</td>
+</tr>
+<tr class="even">
+<td>Ціна −10% (22,50 $)</td>
+<td style="text-align: right;">17,70</td>
+<td style="text-align: right;">136 салонів</td>
+</tr>
+<tr class="odd">
+<td>Ціна +10% (27,50 $)</td>
+<td style="text-align: right;">22,30</td>
+<td style="text-align: right;">108 салонів</td>
+</tr>
+<tr class="even">
+<td>Постійні витрати +10% (2 640 $)</td>
+<td style="text-align: right;">20,00</td>
+<td style="text-align: right;">132 салонів</td>
+</tr>
+<tr class="odd">
+<td>Змінні витрати +10% (5,50 $)</td>
+<td style="text-align: right;">19,50</td>
+<td style="text-align: right;">124 салонів</td>
+</tr>
+<tr class="even">
+<td>Кількість клієнтів ±10%</td>
+<td style="text-align: right;">20,00</td>
+<td style="text-align: right;">120 салонів (не змінюється)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Висновок для практики.</strong> Знижувати ціну, щоб обійти конкурентів, дорожче, ніж здається: щоб компенсувати знижку 10%, потрібно <img alt="(2400 + 1600) / 17{,}70 \approx 226" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f67c0b8e862.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> салонів замість 200, тобто на 13% більше.</p>
+<h2 id="розрахунок-у-ms-excel">10. Розрахунок у MS Excel</h2>
+<ol type="1">
+<li>На аркуші «Модель» записати параметри з підписами: ціну (B2), постійні витрати (B3), хостинг і підтримку (B4, B5), комісію й податок у відсотках (B6, B7), плановий обсяг (B8), цільовий прибуток (B9), відтік (B10), CAC (B11).</li>
+<li>Змінні витрати <code>B13 = B4+B5+(B6+B7)*B2</code>, маржинальний дохід <code>B14 = B2-B13</code>, коефіцієнт <code>B15 = B14/B2</code>.</li>
+<li>Точка беззбитковості <code>B16 = ROUNDUP(B3/B14;0)</code>, у грошах <code>B17 = B3/B15</code>, прибуток <code>B18 = B14*B8-B3</code>, цільовий обсяг <code>=ROUNDUP((B3+B9)/B14;0)</code>, запас міцності <code>=(B8-B3/B14)/B8</code>, важіль <code>=B14*B8/B18</code>, LTV <code>=B14/B10</code>.</li>
+<li>Графік: таблиця з кількістю клієнтів від 0 до 250 з кроком 10, виручкою й загальними витратами; «Вставлення → Точкова з прямими лініями». Точку беззбитковості можна перевірити інструментом «Аналіз «що як»» → «Підбір параметра»: прибуток = 0 зміною обсягу.</li>
+<li>Аналіз чутливості: скопіювати модель для кожного сценарію або змінювати параметр множником (<code>=B2*0,9</code>); діаграма-торнадо — «Лінійчата з групуванням» з від’ємними й додатними значеннями зміни прибутку.</li>
+</ol>
+<p><strong>Двовимірна таблиця даних.</strong> Щоб побачити прибуток одразу для кількох цін і обсягів, використовують «Аналіз «що як»» → «Таблиця даних»: у рядку — ціни (22,50; 25; 27,50 $), у стовпці — кількість клієнтів (150; 200; 250), у кутовій клітинці — посилання на прибуток. Excel перераховує модель для кожної пари значень. Така таблиця показує, наприклад, що за ціни 22,50 $ і 250 салонах прибуток становить 2 025 $ — більше, ніж за базової ціни й 200 салонів: знижка окупається лише тоді, коли вона справді приводить значно більше клієнтів.</p>
+<h2 id="особливі-випадки">11. Особливі випадки</h2>
+<p><strong>Плановий обсяг нижчий за точку беззбитковості.</strong> Прибуток від’ємний, запас міцності від’ємний: продажі мають зрости, а не можуть упасти. Операційний важіль у такому разі втрачає звичний зміст.</p>
+<p><strong>Ціна не перевищує змінних витрат.</strong> Якщо <img alt="p \le v" class="lecture-formula" decoding="async" loading="lazy" src="files/811305/f1811003b58.svg" style="height:1.878ex;vertical-align:-0.439ex;"/>, маржинальний дохід нульовий або від’ємний і точки беззбитковості немає: кожен новий клієнт лише збільшує збиток.</p>
+<p><strong>Сходинкові постійні витрати.</strong> Один розробник і один сервер витримують не безкінечну кількість клієнтів. Якщо сервер витримує 300 салонів, на 301-му постійні витрати стрибком зростають; точку беззбитковості тоді рахують для кожної сходинки окремо.</p>
+<p><strong>Змішані витрати.</strong> Хмарний тариф «20 $ на місяць + оплата за кожну тисячу запитів» розкладають на постійну й змінну частини.</p>
+<p><strong>Ціна й попит пов’язані.</strong> Модель вважає, що за зміни ціни кількість клієнтів не змінюється. Насправді підвищення ціни часто зменшує продажі, тож рішення про ціну вимагає ще й даних про ринок.</p>
+<p><strong>Кілька тарифів.</strong> Якщо продукт має тарифи «Базовий» і «Про», рахують середньозважений маржинальний дохід за структурою продажів; зміна структури зсуває точку беззбитковості.</p>
+<p><strong>Найчутливіший параметр — постійні витрати.</strong> Коли продукт близько до точки беззбитковості або нижче за неї, зміна постійних витрат на 10% може вплинути на прибуток сильніше, ніж зміна ціни.</p>
+<h2 id="типові-помилки">12. Типові помилки</h2>
+<ul>
+<li><strong>Ділять постійні витрати на ціну.</strong> Отримують 96 салонів замість 120. Ділити треба на маржинальний дохід.</li>
+<li><strong>Забувають змінні витрати, що залежать від ціни.</strong> Комісія й податок зменшуються разом із ціною — це важливо в аналізі чутливості.</li>
+<li><strong>Округлюють точку беззбитковості вниз.</strong> 135,6 клієнта — це 136, а не 135.</li>
+<li><strong>Включають інвестиції в розробку в місячні постійні витрати.</strong> Це одноразова сума; її повернення — тема NPV (Тема #05).</li>
+<li><strong>Вважають, що зниження ціни компенсується невеликим зростанням продажів.</strong> Знижка 10% вимагає на 13% більше клієнтів.</li>
+<li><strong>Рахують LTV від ціни, а не від маржинального доходу.</strong> Отримують 500 $ замість 400 $: цінність клієнта завищено на чверть.</li>
+<li><strong>Ігнорують відтік.</strong> Без нього здається, що клієнти, набрані один раз, залишаться назавжди.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Постійні витрати продукту покриває не ціна, а маржинальний дохід — те, що лишається від ціни після змінних витрат. Бот за підпискою виходить у нуль за 120 салонів, а за плану 200 салонів приносить 1 600 $ на місяць із запасом міцності 40% і операційним важелем 2,5. Аналіз чутливості показав, що ціна впливає на прибуток сильніше за все: знижка 10% забирає 460 $ і вимагає на 13% більше клієнтів. У підписці треба враховувати й відтік: цінність клієнта 400 $ має бути помітно більшою за вартість його залучення.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чому постійні витрати ділять на маржинальний дохід, а не на ціну? Поясніть на прикладі з лекції.</li>
+<li>Чому кількість клієнтів не впливає на точку беззбитковості, хоча сильно впливає на прибуток?</li>
+<li>Як пов’язані запас фінансової міцності й операційний важіль і чому продукт поблизу точки беззбитковості ризикованіший?</li>
+<li>Як відтік клієнтів впливає на цінність клієнта, витрати на залучення й точку беззбитковості?</li>
+<li>Чому зниження ціни на 10% зменшує прибуток сильніше, ніж утрата 10% клієнтів?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Постійні витрати</strong> — витрати, що не залежать від кількості клієнтів у межах певного діапазону обсягів.</li>
+<li><strong>Змінні витрати</strong> — витрати на одного клієнта, що ростуть разом із кількістю клієнтів.</li>
+<li><strong>Маржинальний дохід</strong> — різниця між ціною й змінними витратами на одиницю, внесок одиниці в покриття постійних витрат і прибуток.</li>
+<li><strong>Точка беззбитковості</strong> — обсяг продажів, за якого виручка дорівнює загальним витратам, а прибуток — нулю.</li>
+<li><strong>Запас фінансової міцності</strong> — частка, на яку можуть упасти продажі, поки продукт не стане збитковим.</li>
+<li><strong>Операційний важіль</strong> — показник того, у скільки разів відсоткова зміна прибутку більша за відсоткову зміну продажів.</li>
+<li><strong>Відтік клієнтів</strong> — частка клієнтів, що відмовляються від підписки за місяць.</li>
+<li><strong>Цінність клієнта (LTV)</strong> — маржинальний дохід від клієнта за весь час його підписки.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Доберчак Н. І., Швець Л. П. Економіка виробництва : навч. посіб. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 258 с. ISBN 978-966-418-126-3.</li>
+<li>Сулим М. В., Пенцак О. С. Обґрунтування господарських рішень та оцінювання ризиків : підручник. Львів : Новий Світ-2000, 2025. 332 с. ISBN 978-966-418-165-2.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-praktychnoi-roboty-03.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до практичної роботи #03</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-04-bezzbytkovist-i-chutlyvist-it-produktu.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #04. Беззбитковість і чутливість ІТ-продукту</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811306/EPV-04-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #04. Точка беззбитковості й аналіз чутливості (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>172 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811307/EPV-04-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #04. Точка беззбитковості й аналіз чутливості</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>273 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-04-bezzbytkovist-i-chutlyvist-it-produktu.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #04. Беззбитковість і чутливість ІТ-продукту</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-04.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #04</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-green-50 text-green-700 ring-green-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25v13.5A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V5.25zM3 9h18M3 15h18M9 3v18"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811311/EPV-04-dani-variantiv.xlsx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Дані варіантів до практичної роботи #04</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Таблиця Excel</span><span aria-hidden="true">·</span><span>63 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #07. Методи аналізу колективних рішень (вибори) — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #07. Методи аналізу колективних рішень (вибори) Мета і завдання лекції Ознайом…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s08" class="hover:text-accent">Тема #07. Методи аналізу колективних рішень (вибори)</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #07. Методи аналізу колективних рішень (вибори)</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/144/TIPR-07-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-07.-методи-аналізу-колективних-рішень-вибори">Тема #07. Методи аналізу колективних рішень (вибори)</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із методами визначення колективного рішення на основі індивідуальних переваг — принципом де Кондорсе, правилом більшості голосів і методом Борда, з парадоксом де Кондорсе й причинами розбіжності результатів різних процедур; навчити визначати переможця кожним методом, виявляти парадокс і пояснювати, чому різні методи обирають різних переможців.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття профілю переваг і колективного рішення, принцип і парадокс де Кондорсе, правило більшості голосів, метод Борда, зміст теореми Ерроу про неможливість ідеальної процедури голосування; <strong>вміти</strong>: будувати матрицю попарних порівнянь кандидатів, визначати переможця за принципом де Кондорсе, правилом більшості та методом Борда, виявляти порушення транзитивності, перевіряти розрахунки контрольними сумами й пояснювати розбіжність результатів.</p>
+<hr/>
+<h2 id="вступ-як-скласти-рішення-з-багатьох-думок">1. Вступ: як скласти рішення з багатьох думок</h2>
+<p>У попередніх темах рішення приймала одна особа. Тепер рішення колективне: кожен учасник (виборець, експерт, член команди) має власне впорядкування альтернатив, а потрібно отримати <strong>одне спільне</strong>. Здавалося б, досить «порахувати голоси». Але, як з’ясувалося ще у XVIII столітті, результат істотно залежить від того, <strong>як саме</strong> рахувати.</p>
+<p>Інтерес до систем голосування виник у Франції. Французький учений <strong>маркіз де Кондорсе</strong> (1743–1794) сформулював принцип, за яким переможцем має бути кандидат, що перемагає кожного з інших у порівнянні один на один, — і сам же виявив, що такого кандидата може не існувати (парадокс де Кондорсе). Його сучасник <strong>Ж.-Ш. де Борда</strong> запропонував Французькій академії наук інший спосіб — нараховувати бали за місця в упорядкуваннях. У 1951 році американський економіст <strong>К. Ерроу</strong> довів, що для трьох і більше кандидатів <strong>не існує</strong> процедури голосування, яка задовольняла б одночасно кілька природних вимог справедливості; за цю та інші роботи він отримав Нобелівську премію з економіки 1972 року.</p>
+<p>Позиційні системи, подібні до методу Борда, застосовують і сьогодні: у спортивних та мистецьких конкурсах журі чи глядачі нараховують бали за місця у своїх рейтингах, а підсумок визначає сума балів. Правило ж простої більшості залишається найпоширенішим на виборах, бо воно найпростіше для виборця: потрібно назвати лише одного кандидата.</p>
+<p>Методи колективного вибору широко використовують і в ІТ:</p>
+<ul>
+<li><strong>ансамблі моделей машинного навчання</strong>: кілька класифікаторів «голосують», і підсумковий клас визначається більшістю голосів;</li>
+<li><strong>агрегування рейтингів</strong>: об’єднання результатів кількох пошукових систем чи рекомендаційних алгоритмів у спільний рейтинг, зокрема підрахунком балів за місця, як у методі Борда;</li>
+<li><strong>командні рішення в розробленні</strong>: пріоритизація завдань голосуванням, вибір технології командою;</li>
+<li><strong>опитування й рейтинги</strong> в застосунках, де підсумок формують з упорядкувань багатьох користувачів.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Виборець</strong> — учасник колективного рішення, що має власне впорядкування альтернатив. <strong>Кандидат</strong> — альтернатива, з якої обирають.</p>
+<p><strong>Індивідуальне впорядкування</strong> — перелік кандидатів від найкращого до найгіршого на думку виборця, наприклад <img alt="A \succ C \succ B \succ D" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fd33dd20a76.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>. Воно транзитивне: якщо виборець вважає <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> кращим за <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, а <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> кращим за <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, то й <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> кращим за <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>.</p>
+<p><strong>Профіль переваг</strong> — сукупність упорядкувань усіх виборців; зазвичай подається таблицею «впорядкування — кількість виборців з таким упорядкуванням».</p>
+<p><strong>Колективне рішення</strong> — переможець або спільне впорядкування, отримане з профілю за певною процедурою.</p>
+<p><strong>Попарне порівняння</strong> кандидатів <img alt="X" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f371ceacc50.svg" style="height:1.545ex;vertical-align:0ex;"/> і <img alt="Y" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f230a955e4c.svg" style="height:1.545ex;vertical-align:0ex;"/> — підрахунок <img alt="d(X, Y)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f4f74a60c6b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — кількості виборців, які ставлять <img alt="X" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f371ceacc50.svg" style="height:1.545ex;vertical-align:0ex;"/> вище за <img alt="Y" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f230a955e4c.svg" style="height:1.545ex;vertical-align:0ex;"/>.</p>
+<p><strong>Переможець за Кондорсе</strong> — кандидат, який у попарному порівнянні перемагає кожного з інших кандидатів.</p>
+<p><strong>Парадокс де Кондорсе</strong> — ситуація, коли колективна перевага за попарними порівняннями нетранзитивна (утворює цикл <img alt="A \succ B \succ C \succ A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdba50d4d22.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>), і переможця за Кондорсе немає.</p>
+<p><strong>Правило більшості голосів</strong> (відносної більшості) — переможцем є кандидат, якого найбільше виборців поставили на перше місце.</p>
+<p><strong>Метод Борда</strong> — переможцем є кандидат із найбільшою сумою балів, де кожен виборець дає <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> балів за перше місце, <img alt="n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fe3cffecf59.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> — за друге, …, 1 — за останнє.</p>
+<h2 id="постановка-задачі">3. Постановка задачі</h2>
+<h3 id="вихідні-дані">3.1. Вихідні дані</h3>
+<p>Задано <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> кандидатів і профіль переваг: для кожного варіанта впорядкування — кількість виборців, які його обрали. Загальна кількість виборців <img alt="N" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f50885f9360.svg" style="height:1.545ex;vertical-align:0ex;"/>. Потрібно визначити переможця кількома методами й порівняти результати. Кожен рядок профілю — це <strong>група виборців</strong> з однаковим упорядкуванням; у всіх розрахунках його враховують стільки разів, скільки в ньому голосів.</p>
+<h3 id="наскрізний-приклад">3.2. Наскрізний приклад</h3>
+<p>Команда з 50 розробників обирає одну з чотирьох технологій (A, B, C, D) для нового проєкту. Кожен упорядкував технології за власною оцінкою. Зведений профіль:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>№</th>
+<th>Кількість голосів</th>
+<th>Упорядкування кандидатів</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>20</td>
+<td><img alt="A \succ D \succ B \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0162c7afd6.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>9</td>
+<td><img alt="B \succ A \succ D \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f7e1c3c0f37.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>13</td>
+<td><img alt="B \succ D \succ C \succ A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f22f18bdb30.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>8</td>
+<td><img alt="D \succ A \succ B \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fddf852ab4f.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>50</strong></td>
+<td><strong>Усього голосів</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Колективна перевага може бути нетранзитивною.</strong> Кожен виборець упорядковує кандидатів транзитивно, але переваги <strong>більшості</strong> можуть утворити цикл: більшість вважає <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> кращим за <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, інша більшість — <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> кращим за <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, ще інша — <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> кращим за <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>. Причина в тому, що це <strong>різні</strong> більшості, складені з різних груп виборців.</p>
+<p><strong>2. Переможець за Кондорсе, якщо існує, — єдиний.</strong> Двоє кандидатів не можуть обидва перемогти всіх: у своєму попарному порівнянні один із них програє (або є нічия, розділ 6.2).</p>
+<p><strong>3. Методи використовують різну інформацію.</strong> Правило більшості враховує лише <strong>перші місця</strong>; метод Борда — <strong>усі позиції</strong> кандидата в упорядкуваннях; принцип де Кондорсе — <strong>попарні</strong> порівняння. Тому вони й можуть обрати різних переможців: кандидат, якого багато хто ставить першим, але багато хто й останнім, виграє за більшістю й програє за Борда.</p>
+<p><strong>4. Метод Борда може не обрати переможця за Кондорсе.</strong> Бали за позиції враховують «відстань» у рейтингу: кандидат, який трохи програє попарно, але стабільно займає високі місця, може набрати більше балів. І навпаки, правило більшості може обрати кандидата, якому більшість виборців віддає перевагу <strong>перед іншим</strong> кандидатом (розділ 5.4).</p>
+<p><strong>5. Переможений за Кондорсе.</strong> Кандидат, який програє <strong>кожному</strong> суперникові в попарному порівнянні, — переможений за Кондорсе. Метод Борда ніколи його не обирає: якщо кандидат програє кожному, то його сумарні бали менші за середні, а бали хоча б одного суперника — більші. Правило ж більшості може обрати й такого кандидата, якщо в нього найбільша «віддана» група, а решта виборців ставлять його низько. У наскрізному прикладі переможений за Кондорсе — технологія C: вона програє всім трьом і має найменшу суму балів Борда.</p>
+<p><strong>6. Теорема Ерроу.</strong> Для трьох і більше кандидатів не існує процедури, яка завжди дає транзитивне колективне впорядкування й водночас задовольняє кілька природних вимог (одностайна перевага виборців зберігається в колективному рішенні; порядок двох кандидатів не залежить від третього; немає «диктатора», чия думка завжди стає колективною). Отже, вибір процедури голосування — <strong>самостійне рішення</strong>, а не технічна деталь.</p>
+<h2 id="методи-визначення-переможця">5. Методи визначення переможця</h2>
+<h3 id="принцип-де-кондорсе">5.1. Принцип де Кондорсе</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Для кожної пари кандидатів <img alt="(X, Y)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f648a5071db.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> обчислити <img alt="d(X, Y)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f4f74a60c6b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — суму голосів тих груп, де <img alt="X" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f371ceacc50.svg" style="height:1.545ex;vertical-align:0ex;"/> стоїть вище за <img alt="Y" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f230a955e4c.svg" style="height:1.545ex;vertical-align:0ex;"/>. Пар <img alt="n(n-1)/2" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f39d7d0d6e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: для 4 кандидатів — 6.</li>
+<li>Записати <strong>матрицю попарних порівнянь</strong>: на перетині рядка <img alt="X" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f371ceacc50.svg" style="height:1.545ex;vertical-align:0ex;"/> і стовпця <img alt="Y" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f230a955e4c.svg" style="height:1.545ex;vertical-align:0ex;"/> — <img alt="d(X, Y)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f4f74a60c6b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Зауважте, що <img alt="d(X, Y) + d(Y, X) = N" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f14284725f5.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</li>
+<li><img alt="X" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f371ceacc50.svg" style="height:1.545ex;vertical-align:0ex;"/> перемагає <img alt="Y" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f230a955e4c.svg" style="height:1.545ex;vertical-align:0ex;"/>, якщо <img alt="d(X, Y) &gt; d(Y, X)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f02e09a6b6a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, тобто <img alt="d(X, Y) &gt; N/2" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f88b0af2924.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</li>
+<li>Переможець за Кондорсе — кандидат, що перемагає всіх інших. Якщо такого немає — перевірити наявність циклу (парадокс, розділ 6.1).</li>
+</ol>
+<p><strong>Приклад.</strong> Порівняємо A і B: A вище за B у групах 1 (20 голосів) і 4 (8 голосів), тож <img alt="d(A, B) = 20 + 8 = 28" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f91a777da62.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, а <img alt="d(B, A) = 50 - 28 = 22" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8d800ab39f.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. A перемагає B. Повна матриця (виділено перемоги):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Переважає ↓ над →</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>Перемог</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>—</td>
+<td><strong>28</strong></td>
+<td><strong>37</strong></td>
+<td><strong>29</strong></td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>22</td>
+<td>—</td>
+<td><strong>50</strong></td>
+<td>22</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>C</strong></td>
+<td>13</td>
+<td>0</td>
+<td>—</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>D</strong></td>
+<td>21</td>
+<td><strong>28</strong></td>
+<td><strong>50</strong></td>
+<td>—</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Кандидат <strong>A</strong> перемагає всіх трьох суперників — він <strong>переможець за Кондорсе</strong>. Граф попарних перемог показано на рисунку 1а.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Графи попарних перемог: а) наскрізний приклад; б) парадокс де Кондорсе" decoding="async" loading="lazy" src="files/143/fig1.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Графи попарних перемог: а) наскрізний приклад; б) парадокс де Кондорсе</em></p>
+<h3 id="правило-більшості-голосів">5.2. Правило більшості голосів</h3>
+<p><strong>Алгоритм.</strong> Для кожного кандидата підсумувати голоси груп, у яких він стоїть <strong>на першому місці</strong>. Переможець — кандидат із найбільшою сумою.</p>
+<p><strong>Приклад.</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Кандидат</th>
+<th>Перших місць</th>
+<th>Разом</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>20</td>
+<td><strong>20</strong></td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>9 + 13</td>
+<td><strong>22</strong></td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>—</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>8</td>
+<td><strong>8</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Зверніть увагу: це правило <strong>відносної</strong> більшості — достатньо мати більше перших місць, ніж будь-хто інший. <strong>Абсолютна</strong> більшість вимагає понад половину всіх голосів (<img alt="&gt; N/2" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fe4f5ca9c14.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>); у прикладі її не має жоден кандидат, тож за правилом абсолютної більшості знадобився б другий тур (розділ 5.6).</p>
+<p>За правилом більшості перемагає <strong>B</strong> (22 голосів проти 20 у A). Технологію C жоден розробник не поставив першою.</p>
+<h3 id="метод-борда">5.3. Метод Борда</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Кожен виборець дає кандидату бали за місце: для <img alt="n = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f570dfa09e8.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> — 4 бали за перше, 3 — за друге, 2 — за третє, 1 — за четверте.</li>
+<li>Для кожної групи помножити кількість голосів на бали кандидата в її упорядкуванні.</li>
+<li>Підсумувати бали кожного кандидата за всіма групами: <img alt="b_i = \sum_j v_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f4152c3f75e.svg" style="height:2.669ex;vertical-align:-0.972ex;"/>. Переможець — кандидат із найбільшою сумою.</li>
+</ol>
+<p><strong>Приклад.</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Група виборців</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 · (<img alt="A \succ D \succ B \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0162c7afd6.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>)</td>
+<td>20·4 = 80</td>
+<td>20·2 = 40</td>
+<td>20·1 = 20</td>
+<td>20·3 = 60</td>
+</tr>
+<tr class="even">
+<td>9 · (<img alt="B \succ A \succ D \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f7e1c3c0f37.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>)</td>
+<td>9·3 = 27</td>
+<td>9·4 = 36</td>
+<td>9·1 = 9</td>
+<td>9·2 = 18</td>
+</tr>
+<tr class="odd">
+<td>13 · (<img alt="B \succ D \succ C \succ A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f22f18bdb30.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>)</td>
+<td>13·1 = 13</td>
+<td>13·4 = 52</td>
+<td>13·2 = 26</td>
+<td>13·3 = 39</td>
+</tr>
+<tr class="even">
+<td>8 · (<img alt="D \succ A \succ B \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fddf852ab4f.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>)</td>
+<td>8·3 = 24</td>
+<td>8·2 = 16</td>
+<td>8·1 = 8</td>
+<td>8·4 = 32</td>
+</tr>
+<tr class="odd">
+<td><strong>Разом</strong></td>
+<td><strong>144</strong></td>
+<td><strong>144</strong></td>
+<td><strong>63</strong></td>
+<td><strong>149</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>За методом Борда перемагає <strong>D</strong> (149 балів). A і B мають по 144 балів.</p>
+<h3 id="порівняння-результатів">5.4. Порівняння результатів</h3>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Метод</th>
+<th>Переможець</th>
+<th>Яку інформацію використовує</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Принцип де Кондорсе</td>
+<td><strong>A</strong></td>
+<td>попарні порівняння</td>
+</tr>
+<tr class="even">
+<td>Правило більшості</td>
+<td><strong>B</strong></td>
+<td>лише перші місця</td>
+</tr>
+<tr class="odd">
+<td>Метод Борда</td>
+<td><strong>D</strong></td>
+<td>усі позиції</td>
+</tr>
+</tbody>
+</table></div>
+<p>Три методи — три різні переможці, і жоден розрахунок не помилковий. B перемагає за більшістю, бо має найбільшу «відданість» (22 перших місць), хоча 28 розробників із 50 віддають перевагу A перед B. D перемагає за Борда, бо ніколи не опиняється останньою й часто стоїть другою, хоча попарно програє A (21 : 29). A перемагає кожного суперника один на один, але має лише 20 перших місць. Отже, <strong>спосіб визначення переможця істотно залежить від процедури голосування</strong>, і процедуру варто обирати <strong>до</strong> голосування.</p>
+<h3 id="перевірка-розрахунків">5.5. Перевірка розрахунків</h3>
+<ol type="1">
+<li><strong>Сума голосів груп дорівнює <img alt="N" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f50885f9360.svg" style="height:1.545ex;vertical-align:0ex;"/>.</strong></li>
+<li><strong>Для кожної пари <img alt="d(X, Y) + d(Y, X) = N" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f14284725f5.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></strong> (за відсутності нічиїх у впорядкуваннях).</li>
+<li><strong>Сума перших місць усіх кандидатів дорівнює <img alt="N" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f50885f9360.svg" style="height:1.545ex;vertical-align:0ex;"/>.</strong></li>
+<li><strong>Сума балів Борда дорівнює</strong> <img alt="N \cdot (1 + 2 + \dots + n)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f4a8c66c02f.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: для 4 кандидатів — <img alt="10N" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f721e35ef95.svg" style="height:1.595ex;vertical-align:-0.05ex;"/>. У прикладі: 144 + 144 + 63 + 149 <img alt="= 500 = 10 \cdot 50" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f52b6c8ebf2.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>.</li>
+</ol>
+<h3 id="інші-процедури">5.6. Інші процедури</h3>
+<p>Три розглянуті методи — не єдині. Дві поширені процедури легко обчислити з тих самих даних:</p>
+<ul>
+<li><strong>Двотурова система.</strong> Якщо в першому турі ніхто не має абсолютної більшості (понад половину перших місць), до другого туру виходять двоє лідерів, і переможця визначає їхнє попарне порівняння. У прикладі в першому турі B має 22 голоси, A — 20; абсолютної більшості (26 голосів) немає. У другому турі B проти A: 22 : 28, перемагає <strong>A</strong>. Два тури «виправили» результат правила більшості й обрали переможця за Кондорсе.</li>
+<li><strong>Метод Коупленда.</strong> Кожен кандидат отримує +1 за кожну попарну перемогу й −1 за кожну поразку (стовпчик «Перемог» у матриці розділу 5.1 — перша половина цього рахунку). У прикладі: A: +3, B: −1, C: −3, D: +1. Переможець за Кондорсе завжди має найбільшу оцінку Коупленда; якщо ж його немає, метод Коупленда все одно визначає лідера (можливо, з нічиєю).</li>
+</ul>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Парадокс де Кондорсе.</strong> Розглянемо 60 виборців і трьох кандидатів:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Кількість голосів</th>
+<th>Упорядкування</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>23</td>
+<td><img alt="A \succ B \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8b46878332.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td><img alt="B \succ C \succ A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8bd104f223.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td><img alt="C \succ A \succ B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f4a1bb5a14e.svg" style="height:1.713ex;vertical-align:-0.093ex;"/></td>
+</tr>
+</tbody>
+</table></div>
+<p>Попарно: <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> перемагає <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> (43 : 17), <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> перемагає <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> (40 : 20), але <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> перемагає <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> (37 : 23). Колективна перевага утворює цикл <img alt="A \succ B \succ C \succ A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdba50d4d22.svg" style="height:1.713ex;vertical-align:-0.093ex;"/> (рис. 1б), переможця за Кондорсе немає. Сам Кондорсе в такому разі пропонував обирати «найменше зло» — кандидата, якого підтримує більшість голосів: тут це <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> (23 перших місць). Метод Борда (3, 2 і 1 бал) дає: A — 126, B — 117, C — 117, тобто теж <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>. Парадокс трапляється у варіантах лабораторної роботи #07 1, 2, 6, 7, 9, 26, 30, 32, 41, 47, 48 — це не помилка розрахунку, а властивість профілю, яку треба зафіксувати у висновку.</p>
+<p><strong>6.2. Нічия в попарному порівнянні.</strong> За парної кількості виборців можливо <img alt="d(X, Y) = d(Y, X)" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f43a281d94c.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Якщо нічия не стосується лідера, вона нічого не змінює. Якщо ж два кандидати перемагають усіх інших, а між собою мають нічию, строгого переможця за Кондорсе немає, а обох називають <strong>слабкими переможцями за Кондорсе</strong>. Так відбувається у варіанті 45 лабораторної роботи: <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> і <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> мають по 162 голоси один проти одного й обидва перемагають <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> і <img alt="D" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f3f8f3ee89d.svg" style="height:1.545ex;vertical-align:0ex;"/>. Нічиї в попарних порівняннях є також у варіантах 4, 5, 43, 45.</p>
+<p><strong>6.3. Нічия за методом Борда чи за більшістю.</strong> Двоє кандидатів можуть набрати однакову найбільшу кількість балів чи перших місць. Тоді у звіті вказують обох, а для остаточного рішення використовують додаткове правило, наприклад результат їхнього попарного порівняння. У варіанті 27 лабораторної роботи <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> і <img alt="D" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f3f8f3ee89d.svg" style="height:1.545ex;vertical-align:0ex;"/> мають однакову суму балів Борда.</p>
+<p><strong>6.4. Кандидат без жодного першого місця.</strong> Кандидат, якого ніхто не ставить першим, не може виграти за правилом більшості, але цілком може виграти за Борда чи за Кондорсе, якщо майже всі ставлять його другим. Це найнаочніший приклад того, що правило більшості ігнорує більшу частину інформації.</p>
+<p><strong>6.5. Стратегічне голосування.</strong> Виборці, знаючи процедуру, можуть свідомо спотворювати свої упорядкування (наприклад, ставити сильного суперника свого фаворита останнім, щоб знизити його бали Борда). Жоден із розглянутих методів не захищений від цього повністю; у задачах лабораторної роботи вважаємо, що виборці голосують чесно.</p>
+<p><strong>6.6. Властивості методів.</strong> Узагальнимо, чим різняться процедури:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Властивість</th>
+<th>Кондорсе</th>
+<th>Більшість</th>
+<th>Борда</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Обирає переможця за Кондорсе, якщо він існує</td>
+<td>так (за означенням)</td>
+<td>не завжди</td>
+<td>не завжди</td>
+</tr>
+<tr class="even">
+<td>Завжди визначає переможця</td>
+<td>ні (парадокс)</td>
+<td>так (крім нічиєї)</td>
+<td>так (крім нічиєї)</td>
+</tr>
+<tr class="odd">
+<td>Використовує всі позиції в упорядкуваннях</td>
+<td>попарно — так</td>
+<td>ні, лише перші</td>
+<td>так</td>
+</tr>
+<tr class="even">
+<td>Складність обчислень для <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> кандидатів</td>
+<td><img alt="n(n-1)/2" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f39d7d0d6e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> порівнянь</td>
+<td>один підрахунок</td>
+<td><img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> сум</td>
+</tr>
+</tbody>
+</table></div>
+<p>Жоден метод не має всіх бажаних властивостей одночасно — це і є практичний зміст теореми Ерроу.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Для правила більшості рахують не лише перші місця.</strong> Правило більшості враховує тільки першу позицію кожного впорядкування.</li>
+<li><strong>Бали Борда «навпаки».</strong> За перше місце — найбільше балів (<img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/143/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>), за останнє — 1, а не навпаки.</li>
+<li><strong>Не враховано кількість голосів групи.</strong> Рядок профілю — це група виборців; бали й попарні підрахунки множать на кількість голосів.</li>
+<li><strong>Попарне порівняння за кількістю рядків.</strong> Рахують голоси, а не кількість різних упорядкувань, у яких <img alt="X" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f371ceacc50.svg" style="height:1.545ex;vertical-align:0ex;"/> вище за <img alt="Y" class="lecture-formula" decoding="async" loading="lazy" src="files/143/f230a955e4c.svg" style="height:1.545ex;vertical-align:0ex;"/>.</li>
+<li><strong>«Перемагає більшість суперників» замість «усіх».</strong> Переможець за Кондорсе мусить перемогти <strong>кожного</strong> суперника.</li>
+<li><strong>Парадокс як помилка.</strong> Цикл у попарних перевагах — законний результат; його треба виявити й описати, а не «виправляти».</li>
+<li><strong>Немає перевірки.</strong> Контрольні суми (розділ 5.5) виявляють більшість арифметичних помилок.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Колективне рішення не можна отримати «очевидним» способом: принцип де Кондорсе, правило більшості голосів і метод Борда використовують різну інформацію з того самого профілю переваг і можуть обрати різних переможців. У наскрізному прикладі з 50 голосів переможцем за Кондорсе став A, за правилом більшості — B, за методом Борда — D, і кожен результат коректний у межах своєї процедури. Парадокс де Кондорсе показує, що колективна перевага може бути нетранзитивною навіть за транзитивних індивідуальних переваг, а теорема Ерроу — що ідеальної процедури для трьох і більше кандидатів не існує. Тому процедуру колективного вибору обирають і погоджують до голосування, а результат завжди подають разом із назвою методу.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Сформулюйте принцип де Кондорсе й поясніть, як будують матрицю попарних порівнянь кандидатів.</li>
+<li>У чому полягає парадокс де Кондорсе і чому колективна перевага може бути нетранзитивною за транзитивних індивідуальних переваг?</li>
+<li>Чим відрізняються правило більшості голосів і метод Борда за інформацією, яку вони використовують із профілю переваг?</li>
+<li>Чому різні методи можуть визначити різних переможців для того самого профілю переваг? Наведіть приклад із лекції.</li>
+<li>Які контрольні суми дозволяють перевірити розрахунки і що робити в разі нічиєї чи парадоксу?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Профіль переваг</strong> — сукупність упорядкувань кандидатів усіма виборцями.</li>
+<li><strong>Попарне порівняння</strong> — підрахунок виборців, які ставлять одного кандидата вище за іншого.</li>
+<li><strong>Переможець за Кондорсе</strong> — кандидат, який у попарному порівнянні перемагає кожного з інших кандидатів.</li>
+<li><strong>Парадокс де Кондорсе</strong> — нетранзитивність колективної переваги, за якої переможця за Кондорсе немає.</li>
+<li><strong>Правило більшості голосів</strong> — переможцем є кандидат із найбільшою кількістю перших місць.</li>
+<li><strong>Метод Борда</strong> — переможцем є кандидат із найбільшою сумою балів за місця в упорядкуваннях.</li>
+<li><strong>Теорема Ерроу</strong> — твердження про неможливість процедури голосування, яка задовольняє водночас усі природні вимоги справедливості.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Мічківський С. М., Подольський Р. Ю., Талапов Т. К. <a class="autolink" href="files/166/MichkivskyiSM_PodolskyiRYu_TalapovTK-Systemy_ta_metody_pryiniattia_rishen.pdf">Системи та методи прийняття рішень : методичні вказівки</a>. Старобільськ : ЛНАУ, 2020. 80 с. Розд. 5, с. 66–71.</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. Розд. 9.</li>
+<li>Теорія прийняття рішень : підручник / М. П. Бутко, І. М. Бутко, В. П. Мащенко та ін. ; за заг. ред. М. П. Бутка. Київ : Центр учб. л-ри, 2018. 360 с. ISBN 978-611-01-1050-1. С. 161–162.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-06.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #06</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-07-metody-analizu-kolektyvnykh-rishen-vybory.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #07. Методи аналізу колективних рішень (вибори)</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/144/TIPR-07-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #07. Методи аналізу колективних рішень (вибори) (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>127 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/145/TIPR-07-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #07. Методи аналізу колективних рішень (вибори)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>548 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-07-metody-analizu-kolektyvnykh-rishen-vybory.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #07. Методи аналізу колективних рішень (вибори)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-07.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #07</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

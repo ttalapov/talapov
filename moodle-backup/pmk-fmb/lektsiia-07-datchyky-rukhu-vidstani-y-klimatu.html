@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #07. Датчики руху, відстані й клімату — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #07. Датчики руху, відстані й клімату Мета і завдання лекції Ознайомити студен…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s07" class="hover:text-accent">Тема #07. Датчики руху, відстані й клімату</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #07. Датчики руху, відстані й клімату</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/138/PMK-07-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-07.-датчики-руху-відстані-й-клімату">Тема #07. Датчики руху, відстані й клімату</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із датчиком руху PIR, ультразвуковим далекоміром HC-SR04 і датчиком температури й вологості DHT22, функцією <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code>, схемою роботи з датчиком «бібліотека → об’єкт → читання» та перевіркою <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">isnan()</code>; навчити вимірювати відстань за тривалістю імпульсу, читати цифровий датчик через бібліотеку й обробляти помилку читання.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як PIR-датчик повідомляє про рух; як HC-SR04 вимірює відстань і чому тривалість відлуння ділять на 2; що робить <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code> і навіщо їй тайм-аут; як DHT22 передає дані одним проводом; що таке <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NAN</code> і як його перевірити; <strong>вміти</strong>: підключити PIR, HC-SR04 і DHT22, обчислити відстань у сантиметрах, прочитати температуру й вологість бібліотекою DHT і реагувати на виміряні значення.</p>
+<hr/>
+<h2 id="вступ-що-відчуває-пристрій">1. Вступ: що відчуває пристрій</h2>
+<p>Охоронна сигналізація вмикає сирену, коли в кімнаті хтось рухається. Паркувальний датчик пищить дедалі частіше, коли бампер наближається до стіни. Теплиця відчиняє кватирку, коли стає спекотно й волого. За цим стоять три поширені датчики: <strong>PIR</strong> (рух), <strong>HC-SR04</strong> (відстань) і <strong>DHT22</strong> (температура й вологість).</p>
+<p>Вони відповідають трьом способам отримати дані. PIR — звичайний цифровий вхід, як кнопка з Теми #04. HC-SR04 кодує відстань <strong>тривалістю імпульсу</strong>, яку вимірює <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code>. DHT22 передає 40 бітів по одному проводу, і розібрати їх допомагає бібліотека. Для неї ж — та сама схема, що й для клавіатури та пульта з Теми #05: <strong>бібліотека → об’єкт → читання</strong>.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>PIR-датчик</strong> (пасивний інфрачервоний) — це датчик руху, що реагує на зміну теплового випромінювання людини чи тварини й видає на виході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>.</p>
+<p><strong>Ультразвуковий далекомір</strong> — це датчик, що вимірює відстань за часом, за який звук долітає до перешкоди й повертається.</p>
+<p><strong>Імпульс</strong> — це короткочасна зміна рівня сигналу, наприклад <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW → HIGH → LOW</code>.</p>
+<p><strong>pulseIn()</strong> — це функція, що вимірює тривалість імпульсу на вході в мікросекундах.</p>
+<p><strong>Тайм-аут</strong> — це найбільший час очікування, після якого функція припиняє чекати й повертає 0.</p>
+<p><strong>DHT22</strong> — це цифровий датчик температури й відносної вологості, що передає дані по одному проводу.</p>
+<p><strong>NAN</strong> (not a number) — це особливе значення <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">float</code> «не число», яке повертає бібліотека, коли прочитати датчик не вдалося.</p>
+<h2 id="датчик-руху-pir">3. Датчик руху PIR</h2>
+<p>PIR-датчик має три виводи: живлення 5 В, вихід OUT і GND. Поки датчик фіксує рух, вихід — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Після руху вихід ще кілька секунд лишається <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. На справжньому модулі HC-SR501 цей час і чутливість регулюють двома потенціометрами. Для Arduino це звичайний цифровий вхід, як кнопка (Тема #04). Підтягування не потрібне, бо вихід датчика сам дає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>. У Tinkercad і Wokwi рух імітують клацанням на датчику під час симуляції.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Датчик руху PIR: світлодіод і повідомлення про початок і кінець руху</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> PIR_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// вихід OUT датчика</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> lastState <span>=</span> LOW<span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>PIR_PIN<span>,</span> INPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> state <span>=</span> digitalRead<span>(</span>PIR_PIN<span>);</span>  <span style="color:#5B6B7C;font-style:italic">// HIGH — є рух</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> state<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>==</span> HIGH <span>&amp;&amp;</span> lastState <span>==</span> LOW<span>)</span> <span>{</span></span>
+<span>    Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Motion"</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>==</span> LOW <span>&amp;&amp;</span> lastState <span>==</span> HIGH<span>)</span> <span>{</span></span>
+<span>    Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Calm"</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span>  lastState <span>=</span> state<span>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>Повідомлення виводяться лише на <strong>фронтах</strong> — коли рух почався і коли закінчився. Прапорець <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lastState</code> — той самий прийом, що й для натискання кнопки. У симуляції рух подавали двічі: з 1-ї по 4-ту секунду і з 6-ї по 8-му. Монітор порту показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Motion</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Calm</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Motion</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Calm</code>, а світлодіод засвічувався на 1-й і 6-й секундах.</p>
+<h2 id="ультразвуковий-далекомір-hc-sr04">4. Ультразвуковий далекомір HC-SR04</h2>
+<h3 id="як-вимірюється-відстань">4.1. Як вимірюється відстань</h3>
+<p>HC-SR04 має чотири виводи: VCC (5 В), TRIG, ECHO і GND. Програма подає на TRIG імпульс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> тривалістю не менше 10 мкс. Модуль випромінює вісім ультразвукових імпульсів 40 кГц і переводить ECHO в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Коли відлуння повертається, ECHO стає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>. Отже, <strong>тривалість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> на ECHO — це час, за який звук долетів до перешкоди й повернувся</strong> (рис. 1).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Сигнали HC-SR04 у симуляції: імпульс запуску на TRIG і відлуння на ECHO для перешкоди на 57 см" decoding="async" loading="lazy" src="files/137/fig1.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Сигнали HC-SR04 у симуляції: імпульс запуску на TRIG і відлуння на ECHO для перешкоди на 57 см</em></p>
+<p>Звук у повітрі за 20 °C проходить 343 м/с, тобто 0,0343 см за мікросекунду. За тривалості відлуння t мкс шлях туди й назад — t · 0,0343 см, а відстань удвічі менша: <strong>d = t · 0,0343 / 2</strong>. Те саме приблизно дає поширена формула d = t / 58. Діапазон HC-SR04 — від 2 до 400 см. Якщо перешкоди немає, ECHO тримається в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> близько 38 мс.</p>
+<h3 id="функція-pulsein">4.2. Функція pulseIn()</h3>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn(вивід, HIGH, тайм_аут)</code> чекає, поки вхід стане <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, і вимірює, скільки мікросекунд він так протримається. Результат має тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">long</code>. Якщо за тайм-аут (у мікросекундах) імпульс не закінчився, функція повертає 0. Вимір відстані зручно винести у власну функцію <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">readDistance()</code>.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Далекомір HC-SR04: відстань у сантиметрах</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TRIG_PIN <span>=</span> <span style="color:#B35C00">3</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ECHO_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">float</span> readDistance<span>()</span> <span>{</span>               <span style="color:#5B6B7C;font-style:italic">// відстань, см; −1 — відлуння немає</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> LOW<span>);</span></span>
+<span>  delayMicroseconds<span>(</span><span style="color:#B35C00">2</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> HIGH<span>);</span>      <span style="color:#5B6B7C;font-style:italic">// імпульс запуску 10 мкс</span></span>
+<span>  delayMicroseconds<span>(</span><span style="color:#B35C00">10</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> LOW<span>);</span></span>
+<span>  <span style="color:#1C7293">long</span> us <span>=</span> pulseIn<span>(</span>ECHO_PIN<span>,</span> HIGH<span>,</span> <span style="color:#B35C00">30000</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// тривалість відлуння, мкс</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>us <span>==</span> <span style="color:#B35C00">0</span><span>)</span> <span style="color:#0B2545;font-weight:bold">return</span> <span>-</span><span style="color:#B35C00">1</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// за 30 мс відлуння не прийшло</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> us <span>*</span> <span style="color:#B35C00">0.0343</span> <span>/</span> <span style="color:#B35C00">2</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// 0,0343 см/мкс; туди й назад — ділимо на 2</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>TRIG_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>ECHO_PIN<span>,</span> INPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">float</span> cm <span>=</span> readDistance<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>cm <span>&lt;</span> <span style="color:#B35C00">0</span><span>)</span> <span>{</span></span>
+<span>    Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"No echo"</span><span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Distance: "</span><span>);</span></span>
+<span>    Serial<span>.</span>print<span>(</span>cm<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">" cm"</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">200</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Тайм-аут 30 000 мкс відповідає приблизно 5 м, з запасом над діапазоном датчика. Без перешкоди функція повертає −1, і програма друкує <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">No echo</code>. У симуляції для відстаней 10; 57; 200 і 380 см скетч показав 9,9; 56,5; 198,6 і 377,3 см, а без перешкоди — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">No echo</code>. Похибка — не більше 1%.</p>
+<h2 id="паркувальний-датчик">5. Паркувальний датчик</h2>
+<p>Наскрізний приклад теми — <strong>паркувальний датчик</strong>. Що ближче перешкода, то коротша пауза між звуковими сигналами. Ближче 10 см сигнал безперервний, далі 1 м — тиша. Паузу між сигналами обчислює <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> (Тема #06): відстань 10…100 см перетворюється на 50…600 мс.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Паркувальний датчик: що ближче перешкода, то частіше сигнал</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TRIG_PIN <span>=</span> <span style="color:#B35C00">3</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ECHO_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">float</span> readDistance<span>()</span> <span>{</span>               <span style="color:#5B6B7C;font-style:italic">// відстань, см; −1 — відлуння немає</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> LOW<span>);</span></span>
+<span>  delayMicroseconds<span>(</span><span style="color:#B35C00">2</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> HIGH<span>);</span>      <span style="color:#5B6B7C;font-style:italic">// імпульс запуску 10 мкс</span></span>
+<span>  delayMicroseconds<span>(</span><span style="color:#B35C00">10</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> LOW<span>);</span></span>
+<span>  <span style="color:#1C7293">long</span> us <span>=</span> pulseIn<span>(</span>ECHO_PIN<span>,</span> HIGH<span>,</span> <span style="color:#B35C00">30000</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// тривалість відлуння, мкс</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>us <span>==</span> <span style="color:#B35C00">0</span><span>)</span> <span style="color:#0B2545;font-weight:bold">return</span> <span>-</span><span style="color:#B35C00">1</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// за 30 мс відлуння не прийшло</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> us <span>*</span> <span style="color:#B35C00">0.0343</span> <span>/</span> <span style="color:#B35C00">2</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// 0,0343 см/мкс; туди й назад — ділимо на 2</span></span>
+<span><span>}</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> NEAR <span>=</span> <span style="color:#B35C00">10</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// ближче — безперервний сигнал</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> FAR <span>=</span> <span style="color:#B35C00">100</span><span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// далі — тиша</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>TRIG_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>ECHO_PIN<span>,</span> INPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">float</span> cm <span>=</span> readDistance<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>cm <span>&lt;</span> <span style="color:#B35C00">0</span> <span>||</span> cm <span>&gt;</span> FAR<span>)</span> <span>{</span>          <span style="color:#5B6B7C;font-style:italic">// далеко або перешкоди немає</span></span>
+<span>    noTone<span>(</span>BUZZER_PIN<span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">100</span><span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>cm <span>&lt;</span> NEAR<span>)</span> <span>{</span>            <span style="color:#5B6B7C;font-style:italic">// зовсім близько</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">1000</span><span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">100</span><span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span>                           <span style="color:#5B6B7C;font-style:italic">// пауза пропорційна відстані</span></span>
+<span>    <span style="color:#1C7293">int</span> pause <span>=</span> map<span>(</span>cm<span>,</span> NEAR<span>,</span> FAR<span>,</span> <span style="color:#B35C00">50</span><span>,</span> <span style="color:#B35C00">600</span><span>);</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">1000</span><span>,</span> <span style="color:#B35C00">50</span><span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">50</span> <span>+</span> pause<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">readDistance()</code> — та сама, що в розділі 4.2. Скетч не змінюють, а доповнюють: вимірювання вже є, лишається логіка реакції.</p>
+<p>У симуляції перешкода за 8 с наближалася зі 150 до 5 см. Перший сигнал пролунав на відстані 99 см. Інтервал між сигналами скорочувався: 643 мс на 99 см, 365 мс на 52 см, 199 мс на 26 см, 101 мс на 9 см. З 7 см звук став безперервним.</p>
+<h2 id="dht22-бібліотека-обєкт-читання">6. DHT22: бібліотека → об’єкт → читання</h2>
+<h3 id="як-dht22-передає-дані">6.1. Як DHT22 передає дані</h3>
+<p>DHT22 має виводи VCC, SDA (дані), NC (не підключено) і GND. Дані йдуть <strong>одним проводом в обидва боки</strong> (рис. 2). Arduino тримає лінію в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> 1,1 мс — це запит. Датчик відповідає імпульсами 80 мкс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> і 80 мкс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, а потім передає 40 бітів. Біт починається паузою 50 мкс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, а тривалість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> після неї кодує значення: 26 мкс — 0, 70 мкс — 1. Перші 16 бітів — вологість, помножена на 10, наступні 16 — температура, помножена на 10. Останні 8 — контрольна сума, за якою бібліотека перевіряє, чи не спотворилися дані.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Запит Arduino й початок відповіді DHT22: вологість 40,0% (за моделлю датчика в симуляції)" decoding="async" loading="lazy" src="files/137/fig2.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Запит Arduino й початок відповіді DHT22: вологість 40,0% (за моделлю датчика в симуляції)</em></p>
+<p>Розбирати такі мікросекундні імпульси вручну незручно, тож читання бере на себе бібліотека.</p>
+<h3 id="бібліотека-dht-і-перевірка-isnan">6.2. Бібліотека DHT і перевірка isnan()</h3>
+<p>DHT22 у курсі — у Wokwi: Tinkercad такого датчика не має. Бібліотеку додають через Library Manager: <strong>DHT sensor library</strong> (Adafruit). Якщо компілятор повідомляє, що не знайдено <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Adafruit_Sensor.h</code>, додають ще <strong>Adafruit Unified Sensor</strong>.</p>
+<p>Схема та сама, що для клавіатури й пульта:</p>
+<ol type="1">
+<li><strong>Бібліотека:</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">#include &lt;DHT.h&gt;</code>.</li>
+<li><strong>Об’єкт:</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DHT dht(DHT_PIN, DHT22);</code> — вивід і тип датчика (DHT22 або DHT11).</li>
+<li><strong>Запуск:</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">dht.begin()</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code>.</li>
+<li><strong>Читання:</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">dht.readTemperature()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">dht.readHumidity()</code> повертають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">float</code>.</li>
+</ol>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// DHT22 (Wokwi): температура й вологість через бібліотеку</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;DHT.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DHT_PIN <span>=</span> <span style="color:#B35C00">7</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// вивід SDA датчика</span></span>
+<span>DHT dht<span>(</span>DHT_PIN<span>,</span> DHT22<span>);</span>             <span style="color:#5B6B7C;font-style:italic">// об’єкт: вивід і тип датчика</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  dht<span>.</span>begin<span>();</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">2000</span><span>);</span>                       <span style="color:#5B6B7C;font-style:italic">// DHT22 оновлює дані не частіше ніж раз на 2 с</span></span>
+<span>  <span style="color:#1C7293">float</span> h <span>=</span> dht<span>.</span>readHumidity<span>();</span>      <span style="color:#5B6B7C;font-style:italic">// відносна вологість, %</span></span>
+<span>  <span style="color:#1C7293">float</span> t <span>=</span> dht<span>.</span>readTemperature<span>();</span>   <span style="color:#5B6B7C;font-style:italic">// температура, °C</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>isnan<span>(</span>h<span>)</span> <span>||</span> isnan<span>(</span>t<span>))</span> <span>{</span>        <span style="color:#5B6B7C;font-style:italic">// NAN — «не число»: прочитати не вдалося</span></span>
+<span>    Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Sensor error"</span><span>);</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">return</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"T="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>t<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" H="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>h<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Якщо датчик не відповів або контрольна сума не збіглася, бібліотека повертає <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NAN</code></strong> — «не число». Звичайне порівняння з <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NAN</code> не працює, тож для перевірки є функція <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">isnan()</code></strong>. У симуляції датчику задавали 24,5 °C і 40,0%, а через 3 с — −5,3 °C і 85,2%. Монітор порту показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">T=24.5 H=40.0</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">T=-5.3 H=85.2</code>. Без датчика вийшло <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Sensor error</code>.</p>
+<h2 id="інші-датчики-з-бібліотеками">7. Інші датчики з бібліотеками</h2>
+<p>За тією самою схемою працюють датчики з каталогу компонентів ІНДЗ. Їх є в Wokwi, а бібліотеки встановлюють через Library Manager.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Пристрій</th>
+<th>Бібліотека</th>
+<th>Об’єкт</th>
+<th>Читання</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Годинник реального часу DS1307</td>
+<td>RTClib</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">RTC_DS1307 rtc;</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">rtc.now().hour()</code></td>
+</tr>
+<tr class="even">
+<td>Ваги з модулем HX711</td>
+<td>HX711</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HX711 scale;</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">scale.get_units()</code></td>
+</tr>
+<tr class="odd">
+<td>Акселерометр MPU6050</td>
+<td>Adafruit MPU6050</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Adafruit_MPU6050 mpu;</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">mpu.getEvent(&amp;a, &amp;g, &amp;temp)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Годинник і акселерометр під’єднують до шини I²C (виводи A4 і A5) — про неї в Темі #10. Готовий приклад бібліотеки можна відкрити й запустити без змін, а потім змінювати під свою задачу.</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>PIR «прогрівається».</strong> Справжній датчик після ввімкнення до хвилини може видавати хибні спрацювання. У симуляторі цього немає.</li>
+<li><strong>Межі HC-SR04.</strong> Ближче 2 см і далі 4 м вимір ненадійний. М’які предмети (тканина) і поверхні під кутом відбивають звук погано. Два далекоміри поруч заважають один одному, тож їх запускають по черзі.</li>
+<li><strong>3-вивідний далекомір у Tinkercad.</strong> У Tinkercad є і 4-вивідний, і 3-вивідний ультразвуковий далекомір. У 3-вивідного запуск і відлуння йдуть одним виводом SIG: спершу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(SIG, OUTPUT)</code> для імпульсу, потім <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(SIG, INPUT)</code> для <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code>.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code> зупиняє програму</strong> на час вимірювання — до тайм-ауту. Поки вона чекає, клавіші й кнопки не опитуються.</li>
+<li><strong>DHT11 замість DHT22.</strong> Об’єкт <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DHT dht(pin, DHT11);</code>. DHT11 вимірює лише 0…50 °C із точністю ±2 °C і лише цілі значення.</li>
+<li><strong>Не частіше ніж раз на 2 с.</strong> Бібліотека DHT читає датчик не частіше ніж раз на 2 с, а між читаннями повертає попереднє значення.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> для тривалості.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> вміщує не більше 32 767, а без перешкоди відлуння триває 38 000 мкс. У симуляції <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int us = pulseIn(…)</code> для перешкоди на 200 см дав 11582, а без перешкоди — −27758. Для тривалості потрібен <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">long</code>.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code> без тайм-ауту.</strong> Якщо ECHO не під’єднано, кожен вимір чекає до тайм-ауту за замовчуванням (за документацією — 1 с). У симуляції прохід <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> із <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(200)</code> тривав не 200, а 892 мс: рядки з’являлися на 691, 1583, 2475… мс.</li>
+<li><strong>Відстань без ділення на 2.</strong> Тривалість — це шлях туди й назад, тож без ділення відстань подвоюється.</li>
+<li><strong>DHT22 частіше ніж раз на 2 с.</strong> Значення не оновлюються: зі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(500)</code> температура змінилася на 1,2-й секунді, а в моніторі порту нове значення з’явилося лише в 5-му рядку, на 2,5-й секунді.</li>
+<li><strong>Немає перевірки <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">isnan()</code>.</strong> Без датчика монітор показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">T=nan H=nan</code>, а умова на кшталт <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">t &gt; 30</code> мовчки не спрацює.</li>
+</ul>
+<h2 id="для-допитливих-поправка-на-температуру">10. Для допитливих: поправка на температуру</h2>
+<p>Швидкість звуку залежить від температури повітря: v ≈ 331,3 + 0,606 · T м/с. За 0 °C це 331 м/с, за 35 °C — 353 м/с. Отже, постійний коефіцієнт 0,0343 дає похибку в кілька відсотків. DHT22 разом із HC-SR04 дозволяє її прибрати.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: поправка на температуру повітря (HC-SR04 + DHT22)</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;DHT.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TRIG_PIN <span>=</span> <span style="color:#B35C00">3</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ECHO_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span>DHT dht<span>(</span><span style="color:#B35C00">7</span><span>,</span> DHT22<span>);</span></span>
+<span></span>
+<span><span style="color:#1C7293">long</span> echoTime<span>()</span> <span>{</span>                    <span style="color:#5B6B7C;font-style:italic">// тривалість відлуння, мкс</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> LOW<span>);</span></span>
+<span>  delayMicroseconds<span>(</span><span style="color:#B35C00">2</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> HIGH<span>);</span></span>
+<span>  delayMicroseconds<span>(</span><span style="color:#B35C00">10</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>TRIG_PIN<span>,</span> LOW<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> pulseIn<span>(</span>ECHO_PIN<span>,</span> HIGH<span>,</span> <span style="color:#B35C00">30000</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>TRIG_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>ECHO_PIN<span>,</span> INPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  dht<span>.</span>begin<span>();</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">2000</span><span>);</span></span>
+<span>  <span style="color:#1C7293">float</span> t <span>=</span> dht<span>.</span>readTemperature<span>();</span></span>
+<span>  <span style="color:#1C7293">long</span> us <span>=</span> echoTime<span>();</span></span>
+<span>  <span style="color:#1C7293">float</span> v <span>=</span> <span style="color:#B35C00">331.3</span> <span>+</span> <span style="color:#B35C00">0.606</span> <span>*</span> t<span>;</span>       <span style="color:#5B6B7C;font-style:italic">// швидкість звуку, м/с</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"T="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>t<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" fixed="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>us <span>*</span> <span style="color:#B35C00">0.0343</span> <span>/</span> <span style="color:#B35C00">2</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// як при 20 °C</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" corrected="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>us <span>*</span> v <span>/</span> <span style="color:#B35C00">20000</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span> <span style="color:#5B6B7C;font-style:italic">// v / 10000 — см/мкс, ділимо на 2</span></span>
+<span><span>}</span></span></code></pre>
+<p>Модель далекоміра в симуляції враховує температуру повітря, перешкода — на відстані 100 см. З постійним коефіцієнтом скетч показав 102,9; 99,3 і 96,7 см за 0; 20 і 35 °C, з поправкою — 99,4 см за будь-якої температури.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Датчик руху PIR — це цифровий вхід, і про початок і кінець руху повідомляють фронти, як для кнопки. HC-SR04 кодує відстань тривалістю відлуння. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code> вимірює її в мікросекундах, а відстань дорівнює t · 0,0343 / 2 см. Тривалість зберігають у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">long</code>, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code> дають тайм-аут, щоб програма не «зависала». DHT22 передає 40 бітів по одному проводу, і читання бере на себе бібліотека за схемою «бібліотека → об’єкт → читання». Якщо прочитати не вдалося, повертається <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NAN</code>, і перевіряє це <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">isnan()</code>. Читати DHT22 треба не частіше ніж раз на 2 с.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Як PIR-датчик повідомляє про рух і як підключається до Arduino?</li>
+<li>Чому тривалість імпульсу ECHO ділять на 2?</li>
+<li>Навіщо функції <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pulseIn()</code> тайм-аут і що вона повертає, якщо імпульсу не було?</li>
+<li>Які кроки схеми «бібліотека → об’єкт → читання» для DHT22?</li>
+<li>Що таке <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NAN</code> і як перевірити, що датчик прочитано успішно?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>PIR-датчик</strong> — датчик руху, що реагує на теплове випромінювання й видає HIGH, поки є рух.</li>
+<li><strong>Ультразвуковий далекомір</strong> — датчик, що вимірює відстань за часом польоту звуку до перешкоди й назад.</li>
+<li><strong>pulseIn()</strong> — функція, що вимірює тривалість імпульсу на вході в мікросекундах.</li>
+<li><strong>Тайм-аут</strong> — найбільший час очікування, після якого функція повертає 0.</li>
+<li><strong>long</strong> — тип для великих цілих чисел, до приблизно 2 мільярдів.</li>
+<li><strong>DHT22</strong> — цифровий датчик температури й вологості з передаванням даних по одному проводу.</li>
+<li><strong>NAN</strong> — значення «не число», яке повертає бібліотека при невдалому читанні.</li>
+<li><strong>isnan()</strong> — функція, що перевіряє, чи значення є NAN.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol start="3" style="counter-reset:list-item 2" type="1">
+<li>Проєктування пристроїв ІоТ з використанням мікроконтролерів AVR та ESP : навч. посіб. / В. М. Теслюк, Ю. В. Опотяк, І. Г. Цмоць та ін. Львів : Вид-во Львів. політехніки, 2024. 216 с. С. 121–155.</li>
+</ol>
+<!-- -->
+<ol start="5" style="counter-reset:list-item 4" type="1">
+<li>Технології Інтернету речей в управлінні пристроями на мікроконтролерах : навч. посіб. / І. Ш. Невлюдов, В. А. Андрусевич, С. П. Новоселов, О. Г. Резніченко. Харків : ХНУРЕ, 2023. 214 с. ISBN 978-966-659-364-4. DOI: https://doi.org/10.30837/978-966-659-364-4. С. 64–67.</li>
+</ol>
+<!-- -->
+<ol start="8" style="counter-reset:list-item 7" type="1">
+<li>Жураковський Б. Ю., Зенів І. О. Технології інтернету речей : навч. посіб. Київ : КПІ ім. Ігоря Сікорського, 2021. 271 с. URL: https://ela.kpi.ua/handle/123456789/42078. С. 61–110.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; wokwi-hc-sr04 Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-hc-sr04; wokwi-dht22 Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-dht22; DHT-sensor-library // GitHub. URL: https://github.com/adafruit/DHT-sensor-library.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-06.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #06</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-07-datchyky-rukhu-vidstani-y-klimatu.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #07. Датчики руху, відстані й клімату</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/138/PMK-07-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #07. Датчики руху, відстані й клімату (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>106 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/139/PMK-07-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #07. Датчики руху, відстані й клімату</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>206 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-07-datchyky-rukhu-vidstani-y-klimatu.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #07. Датчики руху, відстані й клімату</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-07.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #07</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-07.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #07</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #03. Множина Еджворта–Парето — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #03. Множина Еджворта–Парето Мета і завдання лекції Ознайомити студентів із за…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s04" class="hover:text-accent">Тема #03. Множина Еджворта–Парето</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #03. Множина Еджворта–Парето</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/123/TIPR-03-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-03.-множина-еджвортапарето">Тема #03. Множина Еджворта–Парето</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із задачею багатокритеріального вибору, відношенням домінування та множиною Еджворта–Парето як першим кроком будь-якого багатокритеріального аналізу; навчити порівнювати альтернативи за якісними й кількісними критеріями та будувати множину Еджворта–Парето.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття альтернативи, критерію, шкали й напрямку критерію, означення домінуючої, домінованої, непорівнюваних і абсолютно домінуючої альтернатив, властивості відношення домінування й множини Еджворта–Парето, її місце в процесі прийняття рішень; <strong>вміти</strong>: упорядковувати якісні шкали, визначати відношення між парами альтернатив, будувати множину Еджворта–Парето попарним і послідовним алгоритмами, розпізнавати особливі випадки та інтерпретувати результат.</p>
+<hr/>
+<h2 id="вступ-звідки-взялася-множина-еджвортапарето">1. Вступ: звідки взялася множина Еджворта–Парето</h2>
+<p>У попередніх темах мета була одна: мінімізувати вартість перевезень чи максимізувати прибуток. У реальних рішеннях критеріїв майже завжди кілька, і вони суперечать один одному: дешевше житло зазвичай менше або далі від центру, швидший сервер коштує дорожче. Універсально «найкращої» альтернативи тоді може не існувати. Проте завжди можна відкинути ті альтернативи, які <strong>явно гірші</strong> за інші.</p>
+<p>Ця ідея пов’язана з двома іменами. У 1881 році англійський економіст <strong>Ф. Еджворт</strong> запропонував геометричну модель обміну між двома учасниками, яку згодом назвали «ящиком Еджворта»: у ній, по суті, уже використовувалося поняття, відоме тепер як оптимальність за Парето. Італійський економіст і соціолог <strong>В. Парето</strong> (1848–1923) першим звернув увагу, що впорядкування багатокритеріальних альтернатив слід починати з видалення явно гірших, і ввів поняття, яке тепер носить його ім’я. Звідси й назва — <strong>множина Еджворта–Парето</strong>.</p>
+<p>Сьогодні цей підхід — основа багатокритеріальної оптимізації, зокрема в ІТ:</p>
+<ul>
+<li><strong>вибір конфігурації хмарних ресурсів</strong> за ціною й продуктивністю: з десятків тарифів варто розглядати лише ті, що не програють іншому і в ціні, і в продуктивності;</li>
+<li><strong>вибір моделі машинного навчання</strong> за точністю й швидкодією (або розміром): на графіку «точність — затримка» будують фронт Парето моделей і обирають із нього;</li>
+<li><strong>проєктування програмних систем</strong>: компроміси між продуктивністю, надійністю, вартістю й часом розроблення;</li>
+<li><strong>багатокритеріальні еволюційні алгоритми</strong> (наприклад, NSGA-II) шукають саме множину Парето, а не одну «найкращу» точку.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Альтернатива</strong> — один із можливих варіантів вибору (квартира, конфігурація сервера, модель). Множину всіх альтернатив позначають <img alt="\mathcal{A} = \{A_1, A_2, \dots, A_n\}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fcabfb91931.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<p><strong>Критерій</strong> — ознака, за якою оцінюють і порівнюють альтернативи (вартість, розмір, продуктивність). Оцінку альтернативи <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> за критерієм <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> позначають <img alt="f_i(A)" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f2bf1cf4a88.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<p><strong>Шкала критерію</strong> — множина можливих оцінок. <strong>Кількісна</strong> шкала містить числа (ціна, бали); <strong>якісна (порядкова)</strong> — словесні оцінки, які можна впорядкувати від кращої до гіршої («великий», «середній», «малий»).</p>
+<p><strong>Напрямок критерію</strong> — що вважається кращим: більше значення (продуктивність, розмір) чи менше (ціна, час дороги).</p>
+<p><strong>Векторна оцінка</strong> — набір оцінок альтернативи за всіма критеріями: <img alt="f(A) = (f_1(A), f_2(A), \dots, f_k(A))" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f8423f28ee2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<p><strong>Домінуюча альтернатива.</strong> Альтернатива <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> <strong>домінує</strong> альтернативу <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> (позначення <img alt="A \succ B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f7ef5cc88e8.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>), якщо за <strong>всіма</strong> критеріями оцінка <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> не гірша, ніж оцінка <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, а <strong>хоча б за одним</strong> критерієм — краща.</p>
+<p><strong>Домінована альтернатива</strong> — альтернатива <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, для якої існує хоча б одна альтернатива, що її домінує.</p>
+<p><strong>Непорівнювані альтернативи</strong> — альтернативи <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> і <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, для яких за одним критерієм краща <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>, а за іншим — <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>. Позначення: <img alt="A \sim B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f9611e342d2.svg" style="height:1.62ex;vertical-align:0ex;"/>.</p>
+<p><strong>Однакові (рівноцінні) альтернативи</strong> — альтернативи з однаковими оцінками за всіма критеріями. Жодна з них не домінує іншу.</p>
+<p><strong>Абсолютно домінуюча альтернатива</strong> — альтернатива, яка домінує кожну з інших альтернатив.</p>
+<p><strong>Множина Еджворта–Парето</strong> (множина недомінованих, або непокращуваних, рішень) — множина всіх альтернатив, для яких не існує жодної домінуючої альтернативи. Її позначатимемо <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/>.</p>
+<p><strong>Фронт Парето</strong> — зображення множини Еджворта–Парето в просторі критеріїв (наприклад, на графіку «ціна — продуктивність»).</p>
+<h2 id="постановка-задачі-багатокритеріального-вибору">3. Постановка задачі багатокритеріального вибору</h2>
+<h3 id="формалізація-і-шкали">3.1. Формалізація і шкали</h3>
+<p>Задано скінченну множину альтернатив <img alt="\mathcal{A}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fc01a467e93.svg" style="height:1.76ex;vertical-align:-0.113ex;"/> і <img alt="k" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0d0f5e2c9c.svg" style="height:1.595ex;vertical-align:-0.025ex;"/> критеріїв з відомими напрямками. Потрібно знайти множину <img alt="\Pi \subseteq \mathcal{A}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fff873c9b64.svg" style="height:1.959ex;vertical-align:-0.312ex;"/> — усі недоміновані альтернативи.</p>
+<p>Щоб порівнювати альтернативи, кожну шкалу спершу <strong>впорядковують від кращого до гіршого</strong> й кодують числами так, щоб більше число означало кращу оцінку. Тоді домінування записується компактно: <img alt="A \succ B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f7ef5cc88e8.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>, якщо <img alt="f_i(A) \ge f_i(B)" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fff3f304ca0.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> для всіх <img alt="i = \overline{1,k}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f6bb63b009a.svg" style="height:2.726ex;vertical-align:-0.439ex;"/> і <img alt="f_j(A) &gt; f_j(B)" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f094a04528d.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> хоча б для одного <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>.</p>
+<p>Для задачі вибору житла (як у лабораторній роботі #03) упорядкування таке:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Критерій</th>
+<th>Шкала (від кращого до гіршого)</th>
+<th>Код</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>f₁ — вартість</td>
+<td>недорого → дорого</td>
+<td>2, 1</td>
+</tr>
+<tr class="even">
+<td>f₂ — розмір</td>
+<td>великий → середній → малий</td>
+<td>3, 2, 1</td>
+</tr>
+<tr class="odd">
+<td>f₃ — загальний стан</td>
+<td>проведено євроремонт → потребує косметичного ремонту → вимагає капітального ремонту</td>
+<td>3, 2, 1</td>
+</tr>
+<tr class="even">
+<td>f₄ — відстань до центру міста</td>
+<td>в центрі → недалеко → далеко → поза містом</td>
+<td>4, 3, 2, 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Відстань до центру оцінюють за часом дороги на роботу в центрі міста, тому «в центрі» — найкраще. Зверніть увагу: упорядкування шкали — це <strong>рішення про переваги</strong> особи, яка приймає рішення. Для покупця, якому потрібне менше житло, шкала розміру була б іншою.</p>
+<p>Коди потрібні лише для порівняння «краще/гірше» за окремим критерієм. Додавати коди різних критеріїв чи порівнювати їх між собою <strong>не можна</strong>: «3» за розміром і «3» за станом нічого спільного не мають.</p>
+<h3 id="наскрізний-приклад">3.2. Наскрізний приклад</h3>
+<p>Покупець обирає квартиру серед восьми альтернатив:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>Вартість</th>
+<th>Розмір</th>
+<th>Загальний стан</th>
+<th>Відстань до центру</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>недорого</td>
+<td>середній</td>
+<td>потребує косметичного ремонту</td>
+<td>недалеко</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>дорого</td>
+<td>великий</td>
+<td>проведено євроремонт</td>
+<td>в центрі</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>недорого</td>
+<td>малий</td>
+<td>потребує косметичного ремонту</td>
+<td>далеко</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>дорого</td>
+<td>середній</td>
+<td>вимагає капітального ремонту</td>
+<td>недалеко</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>недорого</td>
+<td>великий</td>
+<td>вимагає капітального ремонту</td>
+<td>поза містом</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td>дорого</td>
+<td>великий</td>
+<td>потребує косметичного ремонту</td>
+<td>в центрі</td>
+</tr>
+<tr class="odd">
+<td>A7</td>
+<td>недорого</td>
+<td>середній</td>
+<td>проведено євроремонт</td>
+<td>далеко</td>
+</tr>
+<tr class="even">
+<td>A8</td>
+<td>недорого</td>
+<td>малий</td>
+<td>вимагає капітального ремонту</td>
+<td>поза містом</td>
+</tr>
+</tbody>
+</table></div>
+<p>Після кодування за таблицею розділу 3.1:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Альтернатива</th>
+<th>f₁</th>
+<th>f₂</th>
+<th>f₃</th>
+<th>f₄</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>A7</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>A8</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Властивості відношення домінування.</strong> Домінування <strong>нерефлексивне</strong> (альтернатива не домінує саму себе), <strong>асиметричне</strong> (якщо <img alt="A \succ B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f7ef5cc88e8.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>, то не <img alt="B \succ A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f15d73096e7.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>) і <strong>транзитивне</strong> (якщо <img alt="A \succ B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f7ef5cc88e8.svg" style="height:1.713ex;vertical-align:-0.093ex;"/> і <img alt="B \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f9976a956c4.svg" style="height:1.688ex;vertical-align:-0.093ex;"/>, то <img alt="A \succ C" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa2241796d4.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>). Транзитивність зрозуміла: якщо <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> не гірша за <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> за кожним критерієм, а <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> не гірша за <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, то <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> не гірша за <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, а строга перевага хоча б за одним критерієм зберігається. На практиці це означає, що альтернативу, доміновану будь-якою іншою, можна відкинути одразу: вона не знадобиться для порівняння з рештою, бо все, що домінує вона, домінує й її «переможець».</p>
+<p><strong>2. Множина Еджворта–Парето не порожня.</strong> Для скінченної множини альтернатив завжди є хоча б одна недомінована. Чому: якби кожну альтернативу хтось домінував, можна було б рухатися ланцюжком <img alt="A \prec B \prec C \prec \dots" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f869637e962.svg" style="height:1.713ex;vertical-align:-0.093ex;"/>; альтернатив скінченна кількість, тож ланцюжок повернувся б до вже пройденої, а це суперечить асиметричності й транзитивності.</p>
+<p><strong>3. Склад множини.</strong> Альтернативи множини Еджворта–Парето попарно <strong>непорівнювані або однакові</strong>. Якщо серед альтернатив є абсолютно домінуюча, то множина складається лише з неї.</p>
+<p><strong>4. Оптимальний вибір лежить у множині Еджворта–Парето.</strong> Хоч яким буде остаточне правило вибору, якщо воно «розумне» (покращення оцінки за будь-яким критерієм не погіршує рішення), найкраща альтернатива буде недомінованою. Наприклад, максимум зваженої суми критеріїв з додатними ваговими коефіцієнтами (Тема #05) завжди досягається на альтернативі з множини Еджворта–Парето.</p>
+<p><strong>5. Місце в процесі прийняття рішень.</strong> Побудова множини Еджворта–Парето — <strong>попередній</strong> етап. Вона не обирає одну альтернативу, а лише відкидає явно гірші. Якщо абсолютно домінуючої альтернативи немає, остаточний вибір серед решти роблять іншими методами, які потребують додаткової інформації про переваги: лексикографічним впорядкуванням (Тема #04), зваженою сумою критеріїв (Тема #05), методом аналізу ієрархій (Тема #06).</p>
+<h2 id="побудова-множини-еджвортапарето">5. Побудова множини Еджворта–Парето</h2>
+<h3 id="алгоритм-попарного-порівняння">5.1. Алгоритм попарного порівняння</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Упорядкувати шкали всіх критеріїв від кращого до гіршого й закодувати оцінки (розділ 3.1).</li>
+<li>Для кожної пари альтернатив <img alt="(A_i, A_j)" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f214c10ba16.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> визначити відношення: <img alt="A_i \succ A_j" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f7710bcc690.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>, <img alt="A_i \prec A_j" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f51c8a7f05e.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>, <img alt="A_i \sim A_j" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f2b08a4fc11.svg" style="height:2.286ex;vertical-align:-0.666ex;"/> або «однакові». Для <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> альтернатив пар <img alt="n(n-1)/2" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f39d7d0d6e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: для 8 альтернатив — 28, для 10 — 45.</li>
+<li>Записати результат у <strong>матрицю відношень</strong>: на перетині рядка <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> і стовпця <img alt="A_j" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f8f1a2a591f.svg" style="height:2.286ex;vertical-align:-0.666ex;"/> — знак відношення <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> до <img alt="A_j" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f8f1a2a591f.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>.</li>
+<li>Альтернатива <strong>домінована</strong>, якщо в її рядку є хоча б один знак «<img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/>». Усі доміновані альтернативи вилучити.</li>
+<li>Решта альтернатив утворює множину <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/>. Перевірити, чи є серед них абсолютно домінуюча (у її рядку всі знаки «<img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/>»).</li>
+</ol>
+<h3 id="приклад">5.2. Приклад</h3>
+<p><strong>Приклад.</strong> Порівняємо, наприклад, <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> і <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>: вартість однакова (2 і 2), розмір <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> кращий (2 &gt; 1), стан однаковий (2 і 2), відстань <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> краща (3 &gt; 2). За жодним критерієм <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> не гірша, а за двома краща, тож <img alt="A_1 \succ A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f80dfce8b55.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>. А от <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> і <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>: <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> краща за вартістю (2 &gt; 1), але гірша за розміром (2 &lt; 3), тож <img alt="A_1 \sim A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f55a3741e4c.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>.</p>
+<p>Повна матриця відношень (рядок відносно стовпця):</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>A1</th>
+<th>A2</th>
+<th>A3</th>
+<th>A4</th>
+<th>A5</th>
+<th>A6</th>
+<th>A7</th>
+<th>A8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A1</strong></td>
+<td>—</td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td><strong>A2</strong></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td>—</td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+</tr>
+<tr class="odd">
+<td><strong>A3</strong></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td>—</td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td><strong>A4</strong></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td>—</td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+</tr>
+<tr class="odd">
+<td><strong>A5</strong></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td>—</td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td><strong>A6</strong></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td>—</td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+</tr>
+<tr class="odd">
+<td><strong>A7</strong></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td>—</td>
+<td><img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+</tr>
+<tr class="even">
+<td><strong>A8</strong></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td><img alt="\sim" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f1fc3e13bbc.svg" style="height:0.529ex;vertical-align:0.301ex;"/></td>
+<td><img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Доміновані альтернативи — ті, у рядку яких є «<img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/>»: A3 домінують A1, A7; A4 домінують A1, A2, A6; A6 домінують A2; A8 домінують A1, A3, A5, A7. Вилучивши їх, отримуємо</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\Pi = \{A_1, A_2, A_5, A_7\}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fb216892e06.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></span></p>
+<p>Альтернативи множини попарно непорівнювані: <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — недорога квартира середнього розміру поблизу центру, <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — дорога, але велика, з євроремонтом і в центрі, <img alt="A_5" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f29a2358ca2.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> — недорога й велика, але потребує капітального ремонту й поза містом, <img alt="A_7" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f760d7986ee.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> — недорога з євроремонтом, але далеко. Абсолютно домінуючої альтернативи немає: остаточний вибір залежить від того, що для покупця важливіше. З восьми квартир для подальшого аналізу лишилося чотири.</p>
+<h3 id="послідовний-алгоритм">5.3. Послідовний алгоритм</h3>
+<p>Попарне порівняння всіх пар стає громіздким для великих множин. Послідовний алгоритм використовує транзитивність і порівнює кожну нову альтернативу лише з поточною множиною недомінованих.</p>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Почати з порожньої поточної множини.</li>
+<li>Для чергової альтернативи перевірити, чи домінує її хтось із поточної множини. Якщо так — відкинути її.</li>
+<li>Інакше — додати її до поточної множини й вилучити з неї всі альтернативи, які нова домінує.</li>
+<li>Після перегляду всіх альтернатив поточна множина — це <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/>.</li>
+</ol>
+<p><strong>Приклад.</strong> Для наскрізного прикладу:</p>
+<ol type="1">
+<li>A1 — додаємо (непорівнювана з усіма поточними).</li>
+<li>A2 — додаємо (непорівнювана з усіма поточними).</li>
+<li>A3 — відкидаємо, бо її домінує A1.</li>
+<li>A4 — відкидаємо, бо її домінує A1, A2.</li>
+<li>A5 — додаємо (непорівнювана з усіма поточними).</li>
+<li>A6 — відкидаємо, бо її домінує A2.</li>
+<li>A7 — додаємо (непорівнювана з усіма поточними).</li>
+<li>A8 — відкидаємо, бо її домінує A1, A5, A7.</li>
+</ol>
+<p>Результат той самий: <img alt="\Pi = \{A_1, A_2, A_5, A_7\}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fcb44090de7.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, але порівнянь потрібно менше, бо відкинуті альтернативи далі не беруть участі.</p>
+<h3 id="два-кількісні-критерії-фронт-парето">5.4. Два кількісні критерії: фронт Парето</h3>
+<p>Коли критеріїв два і вони кількісні, множину Еджворта–Парето видно на графіку. Розглянемо вибір конфігурації хмарного сервера за ціною (менше — краще) і продуктивністю (більше — краще):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Конфігурація</th>
+<th>Ціна, у. о./міс.</th>
+<th>Продуктивність, бали</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td>20</td>
+<td>30</td>
+<td><strong>недомінована</strong></td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>35</td>
+<td>55</td>
+<td><strong>недомінована</strong></td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td>40</td>
+<td>50</td>
+<td>домінована V2</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td>55</td>
+<td>80</td>
+<td><strong>недомінована</strong></td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td>60</td>
+<td>70</td>
+<td>домінована V4</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td>80</td>
+<td>90</td>
+<td><strong>недомінована</strong></td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td>90</td>
+<td>85</td>
+<td>домінована V6</td>
+</tr>
+<tr class="even">
+<td>V8</td>
+<td>30</td>
+<td>35</td>
+<td><strong>недомінована</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Фронт Парето для вибору конфігурації хмарного сервера" decoding="async" loading="lazy" src="files/122/fig1.svg" style="width:80.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Фронт Парето для вибору конфігурації хмарного сервера</em></p>
+<p>Кожна точка «забороняє» прямокутну область праворуч і нижче від себе: будь-яка конфігурація там дорожча й повільніша, тобто домінована (на рисунку — область, яку домінує V4). Недоміновані конфігурації V1, V8, V2, V4, V6 утворюють <strong>фронт Парето</strong> — ламану від дешевих і повільних до дорогих і швидких. Рухаючись уздовж фронту, неможливо покращити один критерій, не погіршивши інший. Саме в цьому сенсі рішення з множини Парето «непокращувані».</p>
+<h3 id="перевірка-результату">5.5. Перевірка результату</h3>
+<p>Після побудови множини Еджворта–Парето варто перевірити три умови. Вони ж є змістом розв’язання, яке оцінюють у лабораторній роботі.</p>
+<ol type="1">
+<li><strong>Для кожної вилученої альтернативи вказано домінуючу</strong> — ту, яка не гірша за всіма критеріями й краща хоча б за одним. Вилучення без названої домінуючої альтернативи — помилка.</li>
+<li><strong>Альтернативи множини <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/> попарно непорівнювані або однакові.</strong> Для кожної пари з <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/> має знайтися критерій, за яким краща одна, і критерій, за яким краща інша (або пара однакова за всіма критеріями).</li>
+<li><strong>Перевірено всі пари.</strong> Кількість заповнених клітинок матриці відношень над діагоналлю дорівнює <img alt="n(n-1)/2" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f39d7d0d6e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</li>
+</ol>
+<p>Для наскрізного прикладу: кожна з вилучених <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>, <img alt="A_4" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f25c03bf541.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>, <img alt="A_6" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fd150f8bd53.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>, <img alt="A_8" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f26f19753fa.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> має домінуючу (розділ 5.2), а шість пар усередині <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/> непорівнювані — наприклад, <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> і <img alt="A_5" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f29a2358ca2.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>: <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> краща за станом і відстанню, <img alt="A_5" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f29a2358ca2.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> — за розміром.</p>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Абсолютно домінуюча альтернатива.</strong> Якщо додати до наскрізного прикладу квартиру <img alt="A_9" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fcff1716a51.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> — недорогу, велику, з євроремонтом і в центрі, — вона домінуватиме кожну з восьми, і <img alt="\Pi = \{A_9\}" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f4f45861b21.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Задачу розв’язано повністю, інші методи не потрібні. На практиці це рідкість: якщо така альтернатива є, вибір очевидний і без аналізу.</p>
+<p><strong>6.2. Однакові альтернативи.</strong> Дві альтернативи з однаковими оцінками за всіма критеріями не домінують одна одну: за означенням домінування потрібна строга перевага хоча б за одним критерієм. Якщо вони недоміновані, <strong>обидві</strong> входять до <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/>. У матриці відношень для них ставлять «=». Такі пари трапляються у варіантах лабораторної роботи #03.</p>
+<p><strong>6.3. Усі альтернативи непорівнювані.</strong> Може статися, що жодна альтернатива не домінує іншу. Тоді <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/> збігається з усією множиною: метод нічого не відсіяв, і вся робота з вибору лягає на наступні методи.</p>
+<p><strong>6.4. Критерії з різним напрямком.</strong> Для критерію, який мінімізують (ціна, час), кращим є менше значення. Перед порівнянням його «перевертають»: множать на <img alt="-1" class="lecture-formula" decoding="async" loading="lazy" src="files/122/ff0fb810e14.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> або кодують так, щоб більший код означав кращу оцінку (як «недорого» = 2 у розділі 3.1). Інакше висновки про домінування будуть хибними.</p>
+<p><strong>6.5. Багато критеріїв.</strong> Що більше критеріїв, то рідше одна альтернатива краща за іншу за всіма ними, і то більша частка альтернатив потрапляє до <img alt="\Pi" class="lecture-formula" decoding="async" loading="lazy" src="files/122/fe38872ea88.svg" style="height:1.538ex;vertical-align:0ex;"/>. За десяти й більше критеріїв множина Еджворта–Парето може майже не відрізнятися від вихідної. Тоді кількість критеріїв зменшують або одразу переходять до методів, що враховують їхню важливість.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Неправильний напрямок шкали.</strong> «Дорого» вважають кращим за «недорого» чи «поза містом» — кращим за «в центрі». Шкалу впорядковують від кращого до гіршого <strong>до</strong> порівняння.</li>
+<li><strong>Непорівнювані = рівноцінні.</strong> Непорівнювані альтернативи не однакові: кожна краща за якимось критерієм. Висновок «вони рівноцінні» — хибний.</li>
+<li><strong>Домінування за більшістю критеріїв.</strong> Альтернатива, краща за трьома критеріями з чотирьох, але гірша за четвертим, <strong>не домінує</strong>, а непорівнювана.</li>
+<li><strong>Домінування за рівних оцінок.</strong> Однакові за всіма критеріями альтернативи одна одну не домінують; вилучати одну з них не можна.</li>
+<li><strong>Додавання кодів різних критеріїв.</strong> Сума кодів не має сенсу й не замінює перевірку домінування.</li>
+<li><strong>Очікування єдиного рішення.</strong> Множина Еджворта–Парето зазвичай містить кілька альтернатив; вона лише звужує вибір.</li>
+<li><strong>Пропущені пари.</strong> Для 10 альтернатив треба перевірити всі 45 пар; зручно заповнювати матрицю відношень, у якій нижній трикутник дзеркальний до верхнього (<img alt="\succ" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f79f9d43f09.svg" style="height:1.312ex;vertical-align:-0.093ex;"/> ↔︎ <img alt="\prec" class="lecture-formula" decoding="async" loading="lazy" src="files/122/f87c54de3aa.svg" style="height:1.312ex;vertical-align:-0.093ex;"/>).</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Множина Еджворта–Парето — перший і обов’язковий крок багатокритеріального вибору: вона відкидає альтернативи, гірші за іншу за всіма критеріями, і залишає лише непокращувані, серед яких завжди міститься розумний остаточний вибір. Для побудови потрібні лише впорядковані шкали критеріїв, без ваг і числових оцінок важливості, тому метод об’єктивний, але зазвичай не дає єдиного рішення. У наскрізному прикладі з восьми квартир лишилося чотири непорівнювані, а на фронті Парето хмарних конфігурацій — п’ять із восьми. Остаточний вибір серед них роблять методи наступних тем, що враховують переваги особи, яка приймає рішення.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Сформулюйте означення домінуючої, непорівнюваних і абсолютно домінуючої альтернатив.</li>
+<li>Навіщо перед побудовою множини Еджворта–Парето впорядковувати якісні шкали і чому коди різних критеріїв не можна додавати?</li>
+<li>Чому множина Еджворта–Парето для скінченної множини альтернатив ніколи не буває порожньою і з яких альтернатив вона складається?</li>
+<li>Порівняйте попарний і послідовний алгоритми побудови множини Еджворта–Парето. Яка властивість домінування дозволяє скоротити кількість порівнянь?</li>
+<li>Чому побудову множини Еджворта–Парето вважають попереднім етапом прийняття рішень і що роблять, якщо абсолютно домінуючої альтернативи немає?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Альтернатива</strong> — один із можливих варіантів вибору.</li>
+<li><strong>Критерій</strong> — ознака, за якою оцінюють і порівнюють альтернативи.</li>
+<li><strong>Домінування</strong> — відношення, за якого одна альтернатива не гірша за іншу за всіма критеріями й краща хоча б за одним.</li>
+<li><strong>Непорівнювані альтернативи</strong> — альтернативи, кожна з яких краща за іншу хоча б за одним критерієм.</li>
+<li><strong>Абсолютно домінуюча альтернатива</strong> — альтернатива, що домінує кожну з інших альтернатив.</li>
+<li><strong>Множина Еджворта–Парето</strong> — множина всіх недомінованих альтернатив.</li>
+<li><strong>Фронт Парето</strong> — зображення множини Еджворта–Парето в просторі критеріїв.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Мічківський С. М., Подольський Р. Ю., Талапов Т. К. <a class="autolink" href="files/166/MichkivskyiSM_PodolskyiRYu_TalapovTK-Systemy_ta_metody_pryiniattia_rishen.pdf">Системи та методи прийняття рішень : методичні вказівки</a>. Старобільськ : ЛНАУ, 2020. 80 с. Розд. 1, с. 11–18.</li>
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0. § 1.6.</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. § 4.1.</li>
+<li>Теорія прийняття рішень : підручник / М. П. Бутко, І. М. Бутко, В. П. Мащенко та ін. ; за заг. ред. М. П. Бутка. Київ : Центр учб. л-ри, 2018. 360 с. ISBN 978-611-01-1050-1. С. 161.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-02.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #02</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-03-mnozhyna-edzhvorta-pareto.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #03. Множина Еджворта–Парето</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/123/TIPR-03-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #03. Множина Еджворта–Парето (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>139 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/124/TIPR-03-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #03. Множина Еджворта–Парето</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>735 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-red-50 text-red-600 ring-red-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="https://youtu.be/c3BwzH4jz4c" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           target="_blank" rel="noopener">Відеозапис Zoom (практикум) #03. Множина Еджворта–Парето</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Відео</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-03-mnozhyna-edzhvorta-pareto.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #03. Множина Еджворта–Парето</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-03.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #03</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

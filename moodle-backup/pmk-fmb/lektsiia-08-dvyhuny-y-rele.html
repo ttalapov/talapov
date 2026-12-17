@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #08. Двигуни й реле — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #08. Двигуни й реле Мета і завдання лекції Ознайомити студентів із сервопривод…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s08" class="hover:text-accent">Тема #08. Двигуни й реле</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #08. Двигуни й реле</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/144/PMK-08-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-08.-двигуни-й-реле">Тема #08. Двигуни й реле</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із сервоприводом і бібліотекою Servo, реле, двигуном постійного струму з транзисторним ключем і драйвером L293D, кроковим двигуном із драйвером A4988 та функцією <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>; навчити керувати виконавчими пристроями й виконувати кілька дій одночасно без <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як сигнал керування задає кут сервоприводу; чому двигун не можна живити безпосередньо від виводу Arduino і навіщо транзистор та діод; як L293D змінює напрямок обертання; як кроковий двигун повертається на крок за імпульсом; чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> заважає реагувати на кнопку і як замість нього працює <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>; <strong>вміти</strong>: повертати сервопривід на заданий кут, вмикати навантаження через реле, керувати напрямком і швидкістю двигуна, писати програму з кількома незалежними «таймерами» на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>.</p>
+<hr/>
+<h2 id="вступ-від-світла-до-руху">1. Вступ: від світла до руху</h2>
+<p>Досі плата світила, звучала й показувала. Тепер вона <strong>рухатиме</strong>: шлагбаум на парковці піднімається сервоприводом, вентилятор крутить двигун постійного струму, 3D-принтер точно переміщує сопло кроковими двигунами, а реле вмикає бойлер чи насос, що працюють від 220 В.</p>
+<p>Двигунам потрібен струм, якого вивід Arduino дати не може: до 20 мА на вивід проти сотень міліамперів для двигуна. Тому між платою й двигуном завжди стоїть <strong>посередник</strong>: електроніка всередині сервоприводу, транзистор, драйвер або реле.</p>
+<p>Друга тема лекції — <strong>час</strong>. Поки шлагбаум повільно піднімається, програма має й далі блимати сигнальною лампою та стежити за кнопкою. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> для цього не годиться: програма «спить». Розв’язок — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Сервопривід</strong> — це двигун із редуктором і власною електронікою, що повертає вал на заданий кут (зазвичай 0…180°).</p>
+<p><strong>Сигнал керування сервоприводом</strong> — це імпульси кожні 20 мс, тривалість яких (приблизно від 0,5 до 2,4 мс) задає кут.</p>
+<p><strong>Реле</strong> — це електромеханічний вимикач: струм через котушку замикає контакти, що комутують окреме коло, зокрема 220 В.</p>
+<p><strong>Транзисторний ключ</strong> — це транзистор, що за слабким сигналом із виводу Arduino вмикає сильний струм навантаження.</p>
+<p><strong>H-міст</strong> — це схема з чотирьох ключів, що подає напругу на двигун в одному або іншому напрямку; у мікросхемі L293D їх два.</p>
+<p><strong>Кроковий двигун</strong> — це двигун, що повертається на фіксований кут (найчастіше 1,8°) за кожен імпульс кроку.</p>
+<p><strong>millis()</strong> — це функція, що повертає кількість мілісекунд від запуску програми (тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code>).</p>
+<h2 id="сервопривід-і-бібліотека-servo">3. Сервопривід і бібліотека Servo</h2>
+<h3 id="сигнал-керування">3.1. Сигнал керування</h3>
+<p>Сервопривід має три проводи: живлення (червоний), GND (коричневий або чорний) і сигнал (жовтий або помаранчевий). Кожні 20 мс плата надсилає імпульс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, і його тривалість задає кут (рис. 1). Електроніка сервоприводу сама повертає вал і утримує його на заданому куті.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Сигнал керування сервоприводом у симуляції: імпульси для 0°, 90° і 180°, період 20 мс" decoding="async" loading="lazy" src="files/143/fig1.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Сигнал керування сервоприводом у симуляції: імпульси для 0°, 90° і 180°, період 20 мс</em></p>
+<h3 id="бібліотека-servo">3.2. Бібліотека Servo</h3>
+<p>Імпульси формує бібліотека <strong>Servo</strong>. Вона вбудована і в Tinkercad, і в Wokwi, як і в Arduino IDE. Схема та сама, що для клавіатури й датчиків: бібліотека → об’єкт → дія.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Сервопривід: три положення по черзі</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Servo.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SERVO_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span></span>
+<span>Servo servo<span>;</span>                         <span style="color:#5B6B7C;font-style:italic">// об’єкт сервоприводу</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  servo<span>.</span>attach<span>(</span>SERVO_PIN<span>);</span>           <span style="color:#5B6B7C;font-style:italic">// сигнал керування — на вивід 9</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  servo<span>.</span>write<span>(</span><span style="color:#B35C00">0</span><span>);</span>                    <span style="color:#5B6B7C;font-style:italic">// кут, градуси</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>  servo<span>.</span>write<span>(</span><span style="color:#B35C00">90</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>  servo<span>.</span>write<span>(</span><span style="color:#B35C00">180</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">servo.attach(9)</code> прив’язує об’єкт до виводу, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">servo.write(кут)</code> задає кут у градусах. У симуляції для 0°, 90° і 180° тривалість імпульсів була 544; 1471 і 2400 мкс, період — 20 мс.</p>
+<p>Кут зручно задавати потенціометром: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> перераховує 0…1023 у 0…180 (Тема #06).</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Потенціометр задає кут сервоприводу</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Servo.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> POT_PIN <span>=</span> A0<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SERVO_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span></span>
+<span>Servo servo<span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  servo<span>.</span>attach<span>(</span>SERVO_PIN<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>POT_PIN<span>);</span></span>
+<span>  <span style="color:#1C7293">int</span> angle <span>=</span> map<span>(</span>n<span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1023</span><span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">180</span><span>);</span></span>
+<span>  servo<span>.</span>write<span>(</span>angle<span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">15</span><span>);</span>                         <span style="color:#5B6B7C;font-style:italic">// сервоприводу треба час, щоб повернутися</span></span>
+<span><span>}</span></span></code></pre>
+<p>Для 0; 2,5 і 5 В на вході сервопривід став на 0; 90 і 180°.</p>
+<h2 id="millis-кілька-дій-без-delay">4. millis(): кілька дій без delay()</h2>
+<p>Поки триває <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(1000)</code>, програма нічого іншого не робить: не читає кнопку, не перемикає світлодіод. Для одного світлодіода це прийнятно, для пристрою з кількома завданнями — ні.</p>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> повертає кількість мілісекунд від запуску програми. Ідея — <strong>не чекати, а перевіряти</strong>: на кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> порівнювати, скільки минуло від останньої дії, і діяти, лише коли настав час. Скільки таких «таймерів», стільки й змінних із часом останньої дії.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Два світлодіоди з різними періодами — без delay()</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED1_PIN <span>=</span> <span style="color:#B35C00">12</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED2_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> PERIOD1 <span>=</span> <span style="color:#B35C00">500</span><span>;</span>   <span style="color:#5B6B7C;font-style:italic">// мс між перемиканнями</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> PERIOD2 <span>=</span> <span style="color:#B35C00">130</span><span>;</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> last1 <span>=</span> <span style="color:#B35C00">0</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// коли востаннє перемикали</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> last2 <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> on1 <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> on2 <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED1_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LED2_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> now <span>=</span> millis<span>();</span>      <span style="color:#5B6B7C;font-style:italic">// мс від запуску програми</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>now <span>-</span> last1 <span>&gt;=</span> PERIOD1<span>)</span> <span>{</span>      <span style="color:#5B6B7C;font-style:italic">// минуло PERIOD1 — час перемкнути</span></span>
+<span>    last1 <span>=</span> now<span>;</span></span>
+<span>    on1 <span>=</span> <span>!</span>on1<span>;</span></span>
+<span>    digitalWrite<span>(</span>LED1_PIN<span>,</span> on1<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>now <span>-</span> last2 <span>&gt;=</span> PERIOD2<span>)</span> <span>{</span>      <span style="color:#5B6B7C;font-style:italic">// другий «таймер» незалежний від першого</span></span>
+<span>    last2 <span>=</span> now<span>;</span></span>
+<span>    on2 <span>=</span> <span>!</span>on2<span>;</span></span>
+<span>    digitalWrite<span>(</span>LED2_PIN<span>,</span> on2<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Змінні для часу мають тип <strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code></strong> — як і значення <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> (розділ 9 лекції). Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">now - last1 &gt;= PERIOD1</code> читається як «від останнього перемикання минуло щонайменше PERIOD1». У симуляції за 2 с світлодіоди перемикалися незалежно: перший — кожні 500 мс, другий — кожні 130 мс. Через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> таке робити незручно: з двома затримками періоди заважали б один одному.</p>
+<h2 id="шлагбаум">5. Шлагбаум</h2>
+<p>Наскрізний приклад теми — <strong>шлагбаум</strong>. Натискання кнопки відкриває його (90°), а через 3 с після останнього натискання він закривається (0°). Рух плавний — 1° кожні 10 мс. Поки шлагбаум не закритий, блимає червоний світлодіод. Усі дії — на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>, тож кнопку програма бачить у будь-який момент, навіть під час руху.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Шлагбаум: кнопка відкриває, через OPEN_MS закривається; рух плавний, без delay()</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Servo.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SERVO_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">12</span><span>;</span>              <span style="color:#5B6B7C;font-style:italic">// червоний: шлагбаум не закритий</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> CLOSED <span>=</span> <span style="color:#B35C00">0</span><span>;</span>                <span style="color:#5B6B7C;font-style:italic">// кути, градуси</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> OPENED <span>=</span> <span style="color:#B35C00">90</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> OPEN_MS <span>=</span> <span style="color:#B35C00">3000</span><span>;</span>  <span style="color:#5B6B7C;font-style:italic">// скільки тримати відкритим</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> STEP_MS <span>=</span> <span style="color:#B35C00">10</span><span>;</span>    <span style="color:#5B6B7C;font-style:italic">// 1° кожні 10 мс</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> BLINK_MS <span>=</span> <span style="color:#B35C00">250</span><span>;</span></span>
+<span>Servo servo<span>;</span></span>
+<span><span style="color:#1C7293">int</span> angle <span>=</span> CLOSED<span>;</span>                  <span style="color:#5B6B7C;font-style:italic">// поточний кут</span></span>
+<span><span style="color:#1C7293">int</span> target <span>=</span> CLOSED<span>;</span>                 <span style="color:#5B6B7C;font-style:italic">// куди рухаємося</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> pressedAt <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> lastStep <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> lastBlink <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> ledOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  servo<span>.</span>attach<span>(</span>SERVO_PIN<span>);</span></span>
+<span>  servo<span>.</span>write<span>(</span>angle<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> now <span>=</span> millis<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// кнопку натиснуто — відкрити</span></span>
+<span>    target <span>=</span> OPENED<span>;</span></span>
+<span>    pressedAt <span>=</span> now<span>;</span>                      <span style="color:#5B6B7C;font-style:italic">// відлік OPEN_MS — від останнього натискання</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>target <span>==</span> OPENED <span>&amp;&amp;</span> now <span>-</span> pressedAt <span>&gt;=</span> OPEN_MS<span>)</span> <span>{</span></span>
+<span>    target <span>=</span> CLOSED<span>;</span>                      <span style="color:#5B6B7C;font-style:italic">// час минув — закрити</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>angle <span>!=</span> target <span>&amp;&amp;</span> now <span>-</span> lastStep <span>&gt;=</span> STEP_MS<span>)</span> <span>{</span></span>
+<span>    lastStep <span>=</span> now<span>;</span>                       <span style="color:#5B6B7C;font-style:italic">// плавний рух: один градус за крок</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>target <span>&gt;</span> angle<span>)</span> <span>{</span></span>
+<span>      angle<span>++;</span></span>
+<span>    <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>      angle<span>--;</span></span>
+<span>    <span>}</span></span>
+<span>    servo<span>.</span>write<span>(</span>angle<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>angle <span>!=</span> CLOSED<span>)</span> <span>{</span>                  <span style="color:#5B6B7C;font-style:italic">// не закрито — блимати</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>now <span>-</span> lastBlink <span>&gt;=</span> BLINK_MS<span>)</span> <span>{</span></span>
+<span>      lastBlink <span>=</span> now<span>;</span></span>
+<span>      ledOn <span>=</span> <span>!</span>ledOn<span>;</span></span>
+<span>      digitalWrite<span>(</span>LED_PIN<span>,</span> ledOn<span>);</span></span>
+<span>    <span>}</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    ledOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>    digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Змінна <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">target</code> — куди рухатися, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">angle</code> — де шлагбаум зараз. На кожному кроці кут наближається до цілі на 1°. Перевірка в симуляції: натискання на 0,5-й секунді, а повторне — на 4-й, коли шлагбаум уже закривався (рис. 2). Шлагбаум відкрився повністю за 0,9 с, почав закриватися на 3,6-й секунді. Від повторного натискання він знову піднявся з 50° і остаточно закрився на 8,0-й секунді. Червоний світлодіод блимав із періодом 500 мс.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Кут шлагбаума в симуляції: на millis() (угорі) і на delay() (унизу); стрілки — натискання кнопки" decoding="async" loading="lazy" src="files/143/fig2.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Кут шлагбаума в симуляції: на millis() (угорі) і на delay() (унизу); стрілки — натискання кнопки</em></p>
+<p>Той самий шлагбаум, написаний на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>, друге натискання пропустив: у цей час програма «спала» у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(3000)</code>. Він закрився на 5,3-й секунді й більше не відкривався.</p>
+<h2 id="реле">6. Реле</h2>
+<p><strong>Реле</strong> вмикає навантаження, з яким Arduino не може мати прямого зв’язку: лампу 220 В, насос, бойлер, двигун 12 В. Модуль реле має вхід IN, живлення VCC і GND, а з боку навантаження — три контакти. COM — спільний. NO (normally open) замикається з COM, коли реле ввімкнено. NC (normally closed) замкнений із COM, коли реле вимкнено. Котушці реле потрібно близько 70 мА, тож на модулі вже є транзистор і діод.</p>
+<p>Деякі модулі вмикаються рівнем <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>. У Wokwi модуль реле за замовчуванням вмикається рівнем <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, а атрибутом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">transistor</code> (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">npn</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pnp</code>) це можна змінити. Тож спершу варто перевірити, від якого рівня клацає реле.</p>
+<p>Приклад — <strong>світло на сходах</strong>: кнопка вмикає світло на 5 с від останнього натискання.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Світло на сходах: кнопка вмикає реле на LIGHT_MS від останнього натискання</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> RELAY_PIN <span>=</span> <span style="color:#B35C00">7</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// вхід IN модуля реле</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> LIGHT_MS <span>=</span> <span style="color:#B35C00">5000</span><span>;</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> pressedAt <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">bool</span> lightOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>RELAY_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span></span>
+<span>    pressedAt <span>=</span> millis<span>();</span></span>
+<span>    lightOn <span>=</span> <span style="color:#0B2545;font-weight:bold">true</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>lightOn <span>&amp;&amp;</span> millis<span>()</span> <span>-</span> pressedAt <span>&gt;=</span> LIGHT_MS<span>)</span> <span>{</span></span>
+<span>    lightOn <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  digitalWrite<span>(</span>RELAY_PIN<span>,</span> lightOn<span>);</span>  <span style="color:#5B6B7C;font-style:italic">// HIGH — реле замикає COM і NO</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції кнопку натиснули на 0,2-й і на 3-й секунді. Реле ввімкнулося на 200-й мілісекунді, а вимкнулося на 8100-й: друге натискання продовжило час. Напругу 220 В на макетах не використовують — у навчальних схемах навантаженням є світлодіод або лампа низької напруги.</p>
+<h2 id="двигуни-постійного-струму-й-крокові">7. Двигуни постійного струму й крокові</h2>
+<h3 id="транзисторний-ключ">7.1. Транзисторний ключ</h3>
+<p>Двигун постійного струму обертається, поки на нього подано напругу. Швидкість залежить від середньої напруги, тож її регулюють ШІМ (Тема #02). Вивід Arduino дає до 20 мА, а двигуну потрібні сотні, тому двигун вмикає <strong>транзистор</strong> (рис. 3). Вивід через резистор 1 кОм керує базою (або затвором MOSFET), двигун стоїть між зовнішнім джерелом і колектором. <strong>Діод</strong> паралельно двигуну гасить сплеск напруги, який виникає при вимкненні обмотки. Без діода цей сплеск може пробити транзистор.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 3. Транзисторний ключ для двигуна: ШІМ керує швидкістю, діод захищає транзистор, GND — спільний" decoding="async" loading="lazy" src="files/143/fig3.svg" style="width:58.0%;max-width:100%;height:auto;"/><br/><em>Рис. 3. Транзисторний ключ для двигуна: ШІМ керує швидкістю, діод захищає транзистор, GND — спільний</em></p>
+<h3 id="драйвер-l293d-tinkercad">7.2. Драйвер L293D (Tinkercad)</h3>
+<p>Щоб двигун крутився в обидва боки, потрібен <strong>H-міст</strong>. Мікросхема <strong>L293D</strong> містить два таких мости — для двох двигунів. Для одного двигуна вивід ENABLE 1,2 задає швидкість (ШІМ), INPUT 1 і INPUT 2 — напрямок: 1 і 0 — уперед, 0 і 1 — назад, однакові — стоп. Двигун живиться від окремого входу VCC2 (до 36 В). Двигун і L293D у курсі — у Tinkercad.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Двигун постійного струму через L293D (Tinkercad): напрямок і швидкість</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> EN_PIN <span>=</span> <span style="color:#B35C00">5</span><span>;</span>                <span style="color:#5B6B7C;font-style:italic">// ENABLE 1,2 — ШІМ, швидкість</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> IN1_PIN <span>=</span> <span style="color:#B35C00">7</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// INPUT 1 і INPUT 2 — напрямок</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> IN2_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> motor<span>(</span><span style="color:#1C7293">int</span> speed<span>)</span> <span>{</span>              <span style="color:#5B6B7C;font-style:italic">// −255…255: знак — напрямок, модуль — швидкість</span></span>
+<span>  digitalWrite<span>(</span>IN1_PIN<span>,</span> speed <span>&gt;</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>IN2_PIN<span>,</span> speed <span>&lt;</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  analogWrite<span>(</span>EN_PIN<span>,</span> abs<span>(</span>speed<span>));</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>EN_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>IN1_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>IN2_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  motor<span>(</span><span style="color:#B35C00">150</span><span>);</span>                        <span style="color:#5B6B7C;font-style:italic">// уперед, ~60% швидкості</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">2000</span><span>);</span></span>
+<span>  motor<span>(</span><span style="color:#B35C00">0</span><span>);</span>                          <span style="color:#5B6B7C;font-style:italic">// стоп</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>  motor<span>(-</span><span style="color:#B35C00">255</span><span>);</span>                       <span style="color:#5B6B7C;font-style:italic">// назад, повна швидкість</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">2000</span><span>);</span></span>
+<span>  motor<span>(</span><span style="color:#B35C00">0</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">motor(speed)</code> ховає три виводи за одним числом: знак — напрямок, модуль (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">abs()</code>) — швидкість. Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">speed &gt; 0</code> дає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">true</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">false</code>, тобто <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>. У симуляції чотири фази дали на (INPUT 1, INPUT 2) і ENABLE: (1, 0) і 59%; (0, 0) і 0%; (0, 1) і 100%; (0, 0) і 0%.</p>
+<h3 id="кроковий-двигун-і-a4988-wokwi">7.3. Кроковий двигун і A4988 (Wokwi)</h3>
+<p><strong>Кроковий двигун</strong> повертається на 1,8° за кожен імпульс, тобто 200 кроків — повний оберт. Він точно знає своє положення без датчика, тому стоїть у 3D-принтерах і верстатах із ЧПК. Драйвер <strong>A4988</strong> (у Wokwi) спрощує керування до двох виводів: DIR — напрямок, STEP — один крок на кожен імпульс. Швидкість задає частота імпульсів.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Кроковий двигун через драйвер A4988 (Wokwi): оберт уперед, пів оберту назад</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DIR_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// напрямок</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEP_PIN <span>=</span> <span style="color:#B35C00">3</span><span>;</span>              <span style="color:#5B6B7C;font-style:italic">// імпульс — один крок (1,8°)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEPS_PER_REV <span>=</span> <span style="color:#B35C00">200</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> steps<span>(</span><span style="color:#1C7293">int</span> count<span>,</span> <span style="color:#1C7293">int</span> us<span>)</span> <span>{</span>      <span style="color:#5B6B7C;font-style:italic">// count кроків, us — мкс на пів кроку</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> count<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    digitalWrite<span>(</span>STEP_PIN<span>,</span> HIGH<span>);</span></span>
+<span>    delayMicroseconds<span>(</span>us<span>);</span></span>
+<span>    digitalWrite<span>(</span>STEP_PIN<span>,</span> LOW<span>);</span></span>
+<span>    delayMicroseconds<span>(</span>us<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>DIR_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>STEP_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  digitalWrite<span>(</span>DIR_PIN<span>,</span> HIGH<span>);</span>       <span style="color:#5B6B7C;font-style:italic">// за годинниковою стрілкою</span></span>
+<span>  steps<span>(</span>STEPS_PER_REV<span>,</span> <span style="color:#B35C00">1000</span><span>);</span>        <span style="color:#5B6B7C;font-style:italic">// оберт за 0,4 с</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span>  digitalWrite<span>(</span>DIR_PIN<span>,</span> LOW<span>);</span>        <span style="color:#5B6B7C;font-style:italic">// проти</span></span>
+<span>  steps<span>(</span>STEPS_PER_REV <span>/</span> <span style="color:#B35C00">2</span><span>,</span> <span style="color:#B35C00">2000</span><span>);</span>    <span style="color:#5B6B7C;font-style:italic">// пів оберту повільніше</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції за годинниковою стрілкою пройшло 200 кроків за 404 мс, проти — 100 кроків за 403 мс. Для крокових двигунів без драйвера STEP/DIR (наприклад, через L293D) є вбудована бібліотека <strong>Stepper</strong>.</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>Servo займає Timer1.</strong> Від Timer1 працює ШІМ на D9 і D10. У симуляції після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">servo.attach()</code> команда <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(10, 128)</code> дала 0% заповнення, а на D6 — 50%. Із сервоприводом для ШІМ беруть D3, D5, D6 або D11.</li>
+<li><strong>Живлення двигунів.</strong> Сервопривід під навантаженням бере сотні міліамперів. Від виводу 5 В плати ще можна живити один маленький SG90, а більше — від окремого джерела, з’єднавши його GND із GND плати. Інакше плата перезапускається, а сервопривід тремтить.</li>
+<li><strong>Сервопривід 360°</strong> (безперервного обертання) не тримає кут: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">write(90)</code> — стоп, менше — в один бік, більше — в інший.</li>
+<li><strong>Реле, що вмикається <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>.</strong> Логіка обернена: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(RELAY_PIN, LOW)</code> вмикає. Щоб таке реле не клацнуло під час запуску, у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> спершу пишуть <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(RELAY_PIN, HIGH)</code>, а вже потім <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(RELAY_PIN, OUTPUT)</code>.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> переповнюється</strong> приблизно через 49,7 доби й починає з нуля. Порівняння <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">now - last &gt;= PERIOD</code> працює правильно й тоді (розділ 10 лекції).</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> для часу.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> вміщує до 32 767 мс. У симуляції світлодіод із <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int last1</code> блимав кожні 500 мс, а приблизно з 33-ї секунди почав перемикатися кожні 8 мкс — фактично світив наполовину. Для часу потрібен <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code>.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> у пристрої з кількома завданнями.</strong> Шлагбаум на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> пропустив натискання (розділ 5 лекції).</li>
+<li><strong>Двигун безпосередньо на виводі.</strong> Вивід не дасть потрібного струму й може вийти з ладу. Між ними потрібні транзистор або драйвер і діод.</li>
+<li><strong>Немає спільного GND</strong> із зовнішнім джерелом живлення. Сигнал керування «не бачить» опорної точки, і двигун поводиться хаотично.</li>
+<li><strong>ШІМ на D9 або D10 разом із Servo.</strong> Яскравість чи швидкість не змінюються (розділ 8 лекції).</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">servo.write()</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> без паузи</strong> з потенціометром. Сервопривід смикається від шуму АЦП. Допомагають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(15)</code> або усереднення (Тема #06).</li>
+</ul>
+<h2 id="для-допитливих-переповнення-millis">10. Для допитливих: переповнення millis()</h2>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> повертає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code> — від 0 до 4 294 967 295 мс, тобто приблизно 49,7 доби. Потім лічильник починає з нуля. Віднімання беззнакових чисел «проходить через нуль» правильно, а додавання — ні:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: millis() переповнюється через 49,7 доби — як порівнювати час</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> INTERVAL <span>=</span> <span style="color:#B35C00">1000</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> check<span>(</span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> last<span>,</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> now<span>)</span> <span>{</span></span>
+<span>  Serial<span>.</span>print<span>(</span>now <span>-</span> last<span>);</span>                  <span style="color:#5B6B7C;font-style:italic">// скільки минуло, мс</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" "</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>now <span>-</span> last <span>&gt;=</span> INTERVAL<span>);</span>      <span style="color:#5B6B7C;font-style:italic">// правильно</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" "</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>now <span>&gt;=</span> last <span>+</span> INTERVAL<span>);</span>    <span style="color:#5B6B7C;font-style:italic">// неправильно: сума переповнюється</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  check<span>(</span><span style="color:#B35C00">4294967000</span><span>UL</span><span>,</span> <span style="color:#B35C00">4294967100</span><span>UL</span><span>);</span>         <span style="color:#5B6B7C;font-style:italic">// минуло 100 мс, до переповнення</span></span>
+<span>  check<span>(</span><span style="color:#B35C00">4294967000</span><span>UL</span><span>,</span> <span style="color:#B35C00">704</span><span>UL</span><span>);</span>                <span style="color:#5B6B7C;font-style:italic">// минуло 1000 мс, після переповнення</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span><span>}</span></span></code></pre>
+<p>Монітор порту показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">100 0 1</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">1000 1 1</code>. У першому рядку минуло лише 100 мс, але <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">now &gt;= last + INTERVAL</code> помилково дав 1: сума <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">last + INTERVAL</code> переповнилася. Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">now - last &gt;= INTERVAL</code> правильний в обох випадках, тож у лекції час порівнюють саме так.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Сервопривід повертається на кут, який задає тривалість імпульсів кожні 20 мс. Бібліотека Servo формує їх сама, але займає Timer1. Двигунам і реле потрібен посередник: транзистор із діодом, драйвер L293D (напрямок і швидкість) або A4988 (кроки), модуль реле. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> зупиняє програму, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> дозволяє робити кілька справ одночасно. Час останньої дії зберігають в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code> і перевіряють <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">now - last &gt;= PERIOD</code>. У симуляції шлагбаум на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> відреагував на кнопку під час руху, а на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> — ні.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Як сигнал керування задає кут сервоприводу?</li>
+<li>Навіщо двигуну постійного струму транзистор і діод?</li>
+<li>Як L293D змінює напрямок обертання двигуна?</li>
+<li>Чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> заважає пристрою з кількома завданнями і як працює <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>?</li>
+<li>Чому час зберігають у змінній <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code>, а не <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code>?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Сервопривід</strong> — двигун із власною електронікою, що повертає вал на заданий кут.</li>
+<li><strong>Servo</strong> — бібліотека, що формує імпульси керування сервоприводом.</li>
+<li><strong>Реле</strong> — електромеханічний вимикач для окремого кола, зокрема 220 В.</li>
+<li><strong>Транзисторний ключ</strong> — транзистор, що за слабким сигналом вмикає сильний струм.</li>
+<li><strong>L293D</strong> — мікросхема з двома H-мостами для керування напрямком і швидкістю двигунів.</li>
+<li><strong>Кроковий двигун</strong> — двигун, що повертається на фіксований кут за імпульс кроку.</li>
+<li><strong>millis()</strong> — кількість мілісекунд від запуску програми.</li>
+<li><strong>unsigned long</strong> — беззнаковий тип до 4 294 967 295 для зберігання часу.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 85–87, 113–115, 181–199.</li>
+</ol>
+<!-- -->
+<ol start="5" style="counter-reset:list-item 4" type="1">
+<li>Технології Інтернету речей в управлінні пристроями на мікроконтролерах : навч. посіб. / І. Ш. Невлюдов, В. А. Андрусевич, С. П. Новоселов, О. Г. Резніченко. Харків : ХНУРЕ, 2023. 214 с. ISBN 978-966-659-364-4. DOI: https://doi.org/10.30837/978-966-659-364-4. С. 39–43, 107–112.</li>
+</ol>
+<!-- -->
+<ol start="10" style="counter-reset:list-item 9" type="1">
+<li>Проектування мікропроцесорних систем керування : навч. посіб. / І. Р. Козбур, П. О. Марущак, В. Р. Медвідь та ін. Тернопіль : Вид-во ТНТУ ім. І. Пулюя, 2022. 324 с. ISBN 978-966-305-120-8. URL: http://elartu.tntu.edu.ua/handle/lib/39189. С. 171–224.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; Servo // GitHub. URL: https://github.com/arduino-libraries/Servo; Relay Module Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-relay-module; wokwi-a4988 Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-a4988.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-07.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #07</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-08-dvyhuny-y-rele.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #08. Двигуни й реле</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/144/PMK-08-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #08. Двигуни й реле (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>118 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/145/PMK-08-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #08. Двигуни й реле</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>245 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-08-dvyhuny-y-rele.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #08. Двигуни й реле</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-08.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #08</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-08.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #08</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

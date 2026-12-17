@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #08. Ризики проєкту й метод Монте-Карло — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #08. Ризики проєкту й метод Монте-Карло Мета і завдання лекції Ознайомити студ…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s09" class="hover:text-accent">Тема #08. Ризики проєкту й метод Монте-Карло</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #08. Ризики проєкту й метод Монте-Карло</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811333/EPV-08-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-08.-ризики-проєкту-й-метод-монте-карло">Тема #08. Ризики проєкту й метод Монте-Карло</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів з управлінням ризиками ІТ-проєкту та імітаційним моделюванням методом Монте-Карло; навчити складати реєстр ризиків, оцінювати ризики за ймовірністю й впливом, розраховувати очікувану вартість ризиків, обирати стратегію реагування, моделювати тривалість проєкту методом Монте-Карло в MS Excel і на основі розподілу результатів обґрунтовувати строк і резерв, які варто обіцяти замовникові.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття ризику, ймовірності й впливу, реєстру ризиків, матриці «ймовірність — вплив», очікуваної грошової вартості (EMV), стратегій реагування, імітаційного моделювання, методу Монте-Карло, процентиля й резерву на непередбачені обставини; формули EMV і параметрів бета-розподілу PERT; <strong>вміти</strong>: складати й ранжувати реєстр ризиків, розраховувати EMV у днях і грошах, будувати модель Монте-Карло мережевого графіка в MS Excel, визначати ймовірність дотримати строк і строк із заданою надійністю, порівнювати результат із класичним PERT і формулювати рекомендацію.</p>
+<hr/>
+<h2 id="вступ-одна-оцінка-ще-не-прогноз">1. Вступ: одна оцінка — ще не прогноз</h2>
+<p>У Темі #07 метод PERT дав для Telegram-бота очікувану тривалість 17,67 дня й імовірність 61,5% здати проєкт за 18 робочих днів. Але розрахунок ураховував лише критичний шлях, а другий шлях A–C–D–G–H–I коротший лише на 0,7 дня. Крім того, у проєкті можуть статися події, яких немає в жодній оцінці тривалості: замовник змінить дизайн, захворіє розробник, сторонній сервіс змінить API. У Темі #03 на такі випадки заклали резерв 701 $ — але чи вистачить його?</p>
+<p>Відповісти на ці питання допомагає <strong>метод Монте-Карло</strong>: проєкт «програють» тисячі разів із випадковими тривалостями й подіями й дивляться, як часто він укладається в строк. Метод запропонували математики Станіслав Улам і Джон фон Нейман у Лос-Аламосі в середині 1940-х років для розрахунків, які не мали аналітичного розв’язку; назву на честь казино Монте-Карло дали за асоціацію з рулеткою, а перша публікація — стаття Ніколаса Метрополіса й Улама 1949 року. Сьогодні метод вбудовано в програми керування проєктами й фінансового аналізу, а простий варіант будують у MS Excel.</p>
+<p>Фахівцеві з комп’ютерної інженерії оцінка ризиків потрібна в типових задачах: обіцяти строк розгортання мережі чи впровадження системи, оцінити, чи вистачить резерву в кошторисі за договором Fixed Price, вирішити, чи варто платити за резервне обладнання або страховку. Тема завершує курс: вона поєднує кошторис (Тема #03), NPV (Тема #05) і мережевий графік (Тема #07) з невизначеністю реального світу.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Ризик</strong> — це невизначена подія чи умова, яка в разі настання впливає на цілі проєкту: строк, вартість, якість.</p>
+<p><strong>Імовірність ризику</strong> <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> — це шанс, що подія станеться протягом проєкту. <strong>Вплив</strong> — це наслідки події для строку (дні) чи бюджету (гроші).</p>
+<p><strong>Реєстр ризиків</strong> — це таблиця всіх виявлених ризиків з оцінками ймовірності й впливу, власником і заходами реагування.</p>
+<p><strong>Матриця «ймовірність — вплив»</strong> — це таблиця, яка розподіляє ризики за рівнем імовірності й впливу, щоб визначити пріоритети.</p>
+<p><strong>Очікувана грошова вартість</strong> <img alt="EMV" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fbf64267fe5.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> (expected monetary value) — це добуток імовірності ризику на його вплив: середні втрати від ризику, якщо проєкт повторювати багато разів.</p>
+<p><strong>Стратегії реагування</strong> — це способи дій щодо ризику: уникнення, передача, зменшення, прийняття.</p>
+<p><strong>Імітаційне моделювання</strong> — це багаторазовий розрахунок моделі з випадковими значеннями вхідних даних, щоб отримати розподіл результату.</p>
+<p><strong>Метод Монте-Карло</strong> — це імітаційне моделювання, у якому випадкові значення генерують за заданими розподілами ймовірностей.</p>
+<p><strong>Процентиль</strong> <img alt="P_{80}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f23154f915f.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> — це значення, яке результат не перевищує у 80% ітерацій: строк із надійністю 80%.</p>
+<p><strong>Резерв на непередбачені обставини</strong> (contingency reserve) — це запас часу чи грошей на відомі ризики, закладений у строк чи кошторис.</p>
+<h2 id="модель-ризиків-проєкту">3. Модель ризиків проєкту</h2>
+<h3 id="реєстр-ризиків">3.1. Реєстр ризиків</h3>
+<p>Реєстр ризиків містить для кожного ризику: код і назву; роботу чи статтю витрат, на яку він впливає; імовірність; вплив на строк і витрати; очікувану вартість; власника (хто стежить за ризиком) і заходи реагування. Реєстр — живий документ: його переглядають на кожній нараді, бо ймовірності змінюються, а нові ризики з’являються.</p>
+<h3 id="модель-монте-карло">3.2. Модель Монте-Карло</h3>
+<p>Модель має три частини:</p>
+<ul>
+<li><strong>входи</strong> — розподіли тривалості кожної роботи (у прикладі — бета-розподіл PERT із трьох оцінок <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/>, <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>) і ризикові події (настає з імовірністю <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> і додає затримку);</li>
+<li><strong>логіка</strong> — мережевий графік: тривалість проєкту дорівнює найдовшому шляху (Тема #07);</li>
+<li><strong>виходи</strong> — тривалість проєкту в кожній ітерації, а за всіма ітераціями — середнє, імовірність дотримати строк і процентилі.</li>
+</ul>
+<h3 id="порядок-аналізу">3.3. Порядок аналізу</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Виявити ризики й записати їх у реєстр: опис, робота, імовірність, вплив на строк і витрати (розділ 5).</li>
+<li>Розмістити ризики на матриці «ймовірність — вплив» і обрати стратегії реагування.</li>
+<li>Розрахувати EMV кожного ризику в днях і грошах; урахувати резерв часу роботи (розділ 6).</li>
+<li>Побудувати модель Монте-Карло: випадкові тривалості робіт, ризикові події, тривалість проєкту як максимум шляхів (розділи 7 і 9).</li>
+<li>Виконати тисячі ітерацій, розрахувати середню тривалість, імовірність дотримати строк, процентилі <img alt="P_{80}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f23154f915f.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> і <img alt="P_{90}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f1f8b70fcfc.svg" style="height:1.92ex;vertical-align:-0.375ex;"/>, побудувати гістограму (розділ 8).</li>
+<li>Обґрунтувати строк і резерв, порівняти з класичним PERT, сформулювати рекомендацію.</li>
+</ol>
+<h3 id="наскрізний-приклад">3.4. Наскрізний приклад</h3>
+<p>Проєкт Telegram-бота з адмінкою з Тем #03 і #07: дев’ять робіт A–I з трьома оцінками тривалості, директивний строк 18 робочих днів, ціна за договором Fixed Price — 9 440 $, резерв у кошторисі — 701 $. Команда виявила п’ять ризиків R1–R5. Імовірності й впливи — навчальні припущення.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<ol type="1">
+<li><strong>Ризик — це не лише загроза, а й невизначеність.</strong> Тривалість кожної роботи — випадкова величина, навіть якщо жодна «подія» не станеться.</li>
+<li><strong>Вплив на строк має лише затримка, більша за резерв роботи.</strong> Ризик на некритичній роботі з великим резервом може не затримати проєкт.</li>
+<li><strong>Шляхи, що зливаються, зміщують строк угору.</strong> Проєкт закінчується тоді, коли завершено найдовший з кількох шляхів, тож майже критичні шляхи зменшують імовірність дотримати строк.</li>
+<li><strong>Середнє — не обіцянка.</strong> Строк, що дорівнює середній тривалості, проєкт перевищує приблизно в половині випадків; обіцяють процентиль.</li>
+<li><strong>Точність методу Монте-Карло зростає з кількістю ітерацій</strong>, а не з точністю окремої ітерації.</li>
+<li><strong>Модель не краща за вхідні оцінки.</strong> Імовірності й впливи ризиків — експертні оцінки, їх уточнюють протягом проєкту.</li>
+</ol>
+<h2 id="ідентифікація-й-якісна-оцінка-ризиків">5. Ідентифікація й якісна оцінка ризиків</h2>
+<h3 id="джерела-ризиків-іт-проєкту">5.1. Джерела ризиків ІТ-проєкту</h3>
+<ul>
+<li><strong>Вимоги:</strong> нечіткі чи змінні вимоги, нові побажання замовника.</li>
+<li><strong>Технології:</strong> сторонні сервіси й API, нові бібліотеки, інтеграції з чужими системами.</li>
+<li><strong>Люди:</strong> хвороба чи звільнення ключового фахівця, брак досвіду.</li>
+<li><strong>Організація:</strong> затримки погоджень, доступів, постачання обладнання.</li>
+<li><strong>Зовнішнє середовище:</strong> відключення електроенергії, зміни законодавства, курс валют.</li>
+</ul>
+<p>Ризики виявляють мозковим штурмом команди, за досвідом попередніх проєктів і за чек-листами. Корисне правило формулювання: «через причину може статися подія, що призведе до наслідку» — тоді ризик легко оцінити й призначити йому заходи.</p>
+<h3 id="матриця-ймовірність-вплив">5.2. Матриця «ймовірність — вплив»</h3>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Матриця «ймовірність — вплив» ризиків проєкту бота (вплив — затримка проєкту з урахуванням резерву роботи)" decoding="async" loading="lazy" src="files/811332/fig3.svg" style="width:78.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Матриця «ймовірність — вплив» ризиків проєкту бота (вплив — затримка проєкту з урахуванням резерву роботи)</em></p>
+<p>Ризики в правому верхньому куті матриці (висока ймовірність і великий вплив) — першочергові: для них планують заходи й призначають власника. Ризики в лівому нижньому куті достатньо відстежувати.</p>
+<h3 id="стратегії-реагування">5.3. Стратегії реагування</h3>
+<ul>
+<li><strong>Уникнення</strong> — змінити план так, щоб ризик не міг статися: отримати доступ до сервера на старті.</li>
+<li><strong>Передача</strong> — перекласти наслідки на іншу сторону: договір, страховка, гарантія постачальника.</li>
+<li><strong>Зменшення</strong> — знизити ймовірність або вплив: підписаний макет, ранні тести, дублювання знань у команді.</li>
+<li><strong>Прийняття</strong> — нічого не змінювати, але закласти резерв часу чи грошей.</li>
+</ul>
+<p>Заходи для ризиків прикладу:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Ризик</th>
+<th>Реагування</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>Зміна API платіжного сервісу</td>
+<td>передача: умова в договорі про оплату змін стороннього сервісу</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>Замовник змінює дизайн адмінки після погодження</td>
+<td>зменшення: підписаний макет і процес Change Request</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>Хвороба frontend-розробника</td>
+<td>прийняття: резерв часу в строку</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>Помилки інтеграції адмінки з API на тестуванні</td>
+<td>зменшення: ранні інтеграційні тести</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>Затримка доступу до сервера замовника</td>
+<td>уникнення: отримати доступ на старті проєкту</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="кількісна-оцінка-очікувана-вартість-ризиків">6. Кількісна оцінка: очікувана вартість ризиків</h2>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="EMV = p \cdot I" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fa98ad7bc0e.svg" style="height:1.984ex;vertical-align:-0.439ex;"/></span></p>
+<p>де <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> — імовірність ризику, <img alt="I" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f1de08c6cce.svg" style="height:1.545ex;vertical-align:0ex;"/> — вплив (у днях або грошах). Для строку вплив зменшують на повний резерв роботи (Тема #07): затримка роботи E на 2 дні проєкт не затримає, бо її резерв — 6,5 дня.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Ризик</th>
+<th>Робота</th>
+<th style="text-align: right;">Імовірність</th>
+<th style="text-align: right;">Затримка, дн.</th>
+<th style="text-align: right;">Резерв роботи, дн.</th>
+<th style="text-align: right;">EMV строку, дн.</th>
+<th style="text-align: right;">Витрати, $</th>
+<th style="text-align: right;">EMV витрат, $</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>Зміна API платіжного сервісу</td>
+<td>E</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">2,0</td>
+<td style="text-align: right;">6,5</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>Замовник змінює дизайн адмінки після погодження</td>
+<td>B</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">2,0</td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">0,60</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>Хвороба frontend-розробника</td>
+<td>F</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">3,0</td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">0,30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>Помилки інтеграції адмінки з API на тестуванні</td>
+<td>H</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">0,60</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">138</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>Затримка доступу до сервера замовника</td>
+<td>I</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">0,25</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Разом</strong></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>1,75</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>304</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Сума очікуваних затримок ризиків на критичних роботах — 1,75 дня (без урахування резерву робіт вийшло б 2,15). Очікувані додаткові витрати — 304 $: резерву 701 $ у середньому вистачає. EMV — середнє значення: окремий проєкт або не втратить нічого, або втратить повну суму впливу. Тому EMV придатна для ранжування ризиків і розрахунку резерву, а для рішення «вкладемося чи ні» потрібен розподіл результату — його дає метод Монте-Карло.</p>
+<h2 id="метод-монте-карло">7. Метод Монте-Карло</h2>
+<h3 id="ідея-методу">7.1. Ідея методу</h3>
+<p>Якщо результат залежить від багатьох випадкових величин, його розподіл важко отримати формулою, але легко — експериментом: згенерувати випадкові значення входів, розрахувати результат і повторити тисячі разів. За законом великих чисел частка ітерацій, у яких проєкт уклався в строк, наближається до справжньої ймовірності.</p>
+<h3 id="розподіл-тривалості-роботи">7.2. Розподіл тривалості роботи</h3>
+<p>Для трьох оцінок <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/>, <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> використовують <strong>бета-розподіл PERT</strong> з параметрами</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\alpha = 1 + 4 \cdot \frac{m - o}{p - o}, \qquad \beta = 1 + 4 \cdot \frac{p - m}{p - o}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/faa87125d5f.svg" style="height:4.839ex;vertical-align:-1.991ex;"/></span></p>
+<p>Його середнє дорівнює <img alt="t_e = (o + 4m + p) / 6" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fa4348c6ec0.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — тій самій очікуваній тривалості, що в Темі #07. Для роботи A (<img alt="o = 1{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f6c453ff481.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>, <img alt="m = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f09d7a2d669.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>, <img alt="p = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fb0e0a075d3.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>): <img alt="\alpha = 1{,}8" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f93708eda0d.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>, <img alt="\beta = 4{,}2" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f3d1db4d94c.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, середнє — 2,25 дня. Розподіл асиметричний: довгий «хвіст» праворуч відображає ризик затримок. Простішу альтернативу — трикутний розподіл — використовують, коли немає даних, але він дає більше значень у «хвостах».</p>
+<h3 id="одна-ітерація">7.3. Одна ітерація</h3>
+<p>В одній ітерації для кожної роботи генерують випадкове число від 0 до 1 і перетворюють його на тривалість за оберненою функцією розподілу (у MS Excel — <code>BETA.INV</code>):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Робота</th>
+<th>Назва</th>
+<th style="text-align: right;">o</th>
+<th style="text-align: right;">m</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">RAND()</th>
+<th style="text-align: right;">Тривалість</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог і технічне завдання</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0,903</td>
+<td style="text-align: right;">2,87</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн адмінки</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0,068</td>
+<td style="text-align: right;">2,38</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєктування бази даних і API</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3,5</td>
+<td style="text-align: right;">0,673</td>
+<td style="text-align: right;">2,31</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Логіка бота й база даних</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0,473</td>
+<td style="text-align: right;">5,32</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція платіжного сервісу</td>
+<td style="text-align: right;">1,25</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4,25</td>
+<td style="text-align: right;">0,677</td>
+<td style="text-align: right;">2,48</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Верстка адмінки</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0,040</td>
+<td style="text-align: right;">4,29</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення адмінки до API</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0,051</td>
+<td style="text-align: right;">2,15</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й виправлення помилок</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,177</td>
+<td style="text-align: right;">2,63</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Розгортання й приймання замовником</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0,979</td>
+<td style="text-align: right;">1,67</td>
+</tr>
+</tbody>
+</table></div>
+<p>Шляхи: A–B–F–G–H–I — 15,99 дня, A–C–D–G–H–I — 16,95, A–C–E–H–I — 11,95. Тривалість проєкту в цій ітерації — 16,95 дня: проєкт вкладається в строк. Одна ітерація нічого не доводить; висновок робимо за тисячами.</p>
+<h3 id="скільки-ітерацій-потрібно">7.4. Скільки ітерацій потрібно</h3>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Кількість ітерацій</th>
+<th style="text-align: right;">Середня тривалість, дн.</th>
+<th style="text-align: right;">P(T ≤ 18)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">17,68</td>
+<td style="text-align: right;">62,0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1 000</td>
+<td style="text-align: right;">17,89</td>
+<td style="text-align: right;">54,7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10 000</td>
+<td style="text-align: right;">17,90</td>
+<td style="text-align: right;">54,6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Зі 100 ітерацій імовірність помітно «стрибає»; 1 000 ітерацій досить для навчальних розрахунків, 10 000 — для рішень. Похибка частоти зменшується пропорційно <img alt="1 / \sqrt{n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f92efec699d.svg" style="height:2.473ex;vertical-align:-0.566ex;"/>: щоб удвічі підвищити точність, ітерацій потрібно вчетверо більше.</p>
+<h2 id="результати-моделювання-проєкту-бота">8. Результати моделювання проєкту бота</h2>
+<h3 id="без-ризикових-подій">8.1. Без ризикових подій</h3>
+<p>За 100 000 ітерацій середня тривалість проєкту — 17,90 дня (стандартне відхилення 1,21), а ймовірність здати бота за 18 днів — лише 55%, а не 61,5%, як за класичним PERT. Причина — майже критичний шлях A–C–D–G–H–I: в окремих ітераціях саме він виявляється найдовшим. Строк із надійністю 80% — 18,9 дня, з надійністю 90% — 19,5 дня.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Розподіл тривалості проєкту бота за 100 000 ітерацій" decoding="async" loading="lazy" src="files/811332/fig1.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Розподіл тривалості проєкту бота за 100 000 ітерацій</em></p>
+<h3 id="з-ризиковими-подіями">8.2. З ризиковими подіями</h3>
+<p>Додавши в модель ризики R1–R5, отримуємо середню тривалість 19,58 дня — на 1,7 дня більше, майже стільки, скільки сума EMV ризиків на критичних роботах. Імовірність здати бота за 18 днів падає до 21%, строк із надійністю 80% — 21,1 дня, 90% — 22,1 дня. Розподіл став ширшим і довшим праворуч (рис. 2 і 3).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 3. Імовірність завершити проєкт не пізніше заданого строку (S-крива)" decoding="async" loading="lazy" src="files/811332/fig2.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 3. Імовірність завершити проєкт не пізніше заданого строку (S-крива)</em></p>
+<h3 id="що-обіцяти-замовникові">8.3. Що обіцяти замовникові</h3>
+<ul>
+<li><strong>Строк.</strong> 18 днів реальні лише з імовірністю 21%. Обіцяти варто 22 робочих днів (<img alt="P_{80}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f23154f915f.svg" style="height:1.92ex;vertical-align:-0.375ex;"/>) або зменшити ризики: підписаний макет (R2) і ранні інтеграційні тести (R4) зсувають S-криву ліворуч.</li>
+<li><strong>Гроші.</strong> Очікувані додаткові витрати — 305 $, у 90% ітерацій — не більше 688 $; резерв 701 $ перевищують лише 8% ітерацій. Резерв у кошторисі достатній, а ризик полягає саме в строку.</li>
+</ul>
+<h2 id="монте-карло-в-ms-excel">9. Монте-Карло в MS Excel</h2>
+<ol type="1">
+<li><strong>Вхідні дані.</strong> На аркуші «Роботи» — таблиця з кодами робіт, оцінками <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/>, <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> і стовпцями <img alt="\alpha" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f4b48300e40.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> та <img alt="\beta" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fceef820749.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>: <code>=1+4*(m-o)/(p-o)</code>, <code>=1+4*(p-m)/(p-o)</code>.</li>
+<li><strong>Ітерація.</strong> На аркуші «Модель» рядок — одна ітерація, стовпці B–J — тривалості робіт A–I: <code>=BETA.INV(RAND();Роботи!$F$2;Роботи!$G$2;Роботи!$B$2;Роботи!$D$2)</code> (α, β, o, p роботи A). Ризикова подія — окремий стовпець: <code>=IF(RAND()&lt;0,3;2;0)</code> (R2: з імовірністю 30% додає 2 дні), який додають до тривалості роботи B.</li>
+<li><strong>Тривалість проєкту.</strong> Стовпець «T» — максимум шляхів: <code>=MAX(B3+C3+G3+H3+I3+J3;B3+D3+E3+H3+I3+J3;B3+D3+F3+I3+J3)</code>. Для мережі з багатьма шляхами замість переліку шляхів рахують ранні строки, як у Темі #07.</li>
+<li><strong>Тисячі ітерацій.</strong> Скопіювати рядок формул на 1 000 (або 10 000) рядків. Кожне натискання F9 перераховує всі випадкові числа.</li>
+<li><strong>Результати.</strong> Середнє <code>=AVERAGE(K3:K1002)</code>, стандартне відхилення <code>=STDEV.S(K3:K1002)</code>, імовірність строку <code>=COUNTIF(K3:K1002;"&lt;=18")/1000</code>, процентилі <code>=PERCENTILE.INC(K3:K1002;0,8)</code> і <code>=PERCENTILE.INC(K3:K1002;0,9)</code>.</li>
+<li><strong>Гістограма.</strong> «Вставлення → Діаграми → Гістограма» або таблиця частот функцією <code>COUNTIFS</code> за інтервалами по 0,5 дня; S-крива — накопичені частоти, точкова діаграма.</li>
+</ol>
+<p><strong>Відтворюваність.</strong> Функція <code>RAND()</code> змінюється під час кожного перерахунку, тому у звіті фіксують результати: скопіювати стовпець і вставити як значення («Спеціальне вставлення → Значення»). Результати двох студентів з однаковими даними відрізнятимуться в межах похибки методу, а не збігатимуться до цифри.</p>
+<h2 id="особливі-випадки">10. Особливі випадки</h2>
+<p><strong>Ризик на некритичній роботі.</strong> Затримка, менша за резерв роботи, не впливає на строк (R1 у прикладі). Але якщо затримка перевищує резерв, некритична робота стає критичною.</p>
+<p><strong>Кілька майже критичних шляхів.</strong> Що більше шляхів однакової довжини зливаються перед фінішем, то нижча ймовірність дотримати строк порівняно з класичним PERT. Якби шляхи бота були незалежні, ймовірність обох уміститися в строк була б добутком імовірностей — 48,3%; спільні роботи A, G, H, I роблять шляхи залежними, і Монте-Карло дає 55%.</p>
+<p><strong>Корельовані ризики.</strong> Якщо зміна дизайну (R2) підвищує ймовірність помилок інтеграції (R4), моделювати їх незалежно не можна: у модель додають умову <code>=IF(R2_сталося;ймовірність_вища;ймовірність_звичайна)</code>.</p>
+<p><strong>Рідкісні катастрофічні ризики.</strong> Подія з імовірністю 1% і впливом 30 днів має EMV лише 0,3 дня, але може зруйнувати проєкт. Для таких ризиків обирають уникнення чи передачу, а не резерв.</p>
+<p><strong>Вироджені оцінки.</strong> Якщо <img alt="o = m" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f40cac94a73.svg" style="height:1.505ex;vertical-align:-0.186ex;"/> або <img alt="m = p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f34fe884ba7.svg" style="height:1.758ex;vertical-align:-0.439ex;"/>, бета-розподіл стає однобічним; якщо <img alt="o = p" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/fd38ecb7411.svg" style="height:1.758ex;vertical-align:-0.439ex;"/>, тривалість стала й випадкове число не потрібне.</p>
+<h2 id="типові-помилки">11. Типові помилки</h2>
+<ul>
+<li><strong>Обіцяють середню тривалість.</strong> Її перевищують приблизно в половині ітерацій; обіцяють <img alt="P_{80}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f23154f915f.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> чи <img alt="P_{90}" class="lecture-formula" decoding="async" loading="lazy" src="files/811332/f1f8b70fcfc.svg" style="height:1.92ex;vertical-align:-0.375ex;"/>.</li>
+<li><strong>Беруть для ризиків на некритичних роботах повну затримку.</strong> EMV строку переоцінено: віднімайте резерв роботи.</li>
+<li><strong>Роблять 50–100 ітерацій.</strong> Результат «стрибає» від перерахунку до перерахунку; потрібно щонайменше 1 000.</li>
+<li><strong>Плутають <code>RAND()</code> з <code>RANDBETWEEN</code>.</strong> <code>RANDBETWEEN</code> дає цілі числа; для <code>BETA.INV</code> потрібне число від 0 до 1.</li>
+<li><strong>Складають тривалості всіх робіт.</strong> Тривалість проєкту — максимум шляхів, а не сума робіт.</li>
+<li><strong>Не фіксують результати.</strong> Після перерахунку числа у звіті не збігаються з таблицею; вставляйте значення.</li>
+<li><strong>Вважають реєстр ризиків разовим документом.</strong> Його переглядають протягом усього проєкту.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Управління ризиками поєднує якісну оцінку (реєстр, матриця «ймовірність — вплив», стратегії реагування) з кількісною: очікуваною вартістю ризиків і методом Монте-Карло. Для бота класичний PERT обіцяв 61,5% дотримати строк 18 днів, моделювання з урахуванням майже критичного шляху дало 55%, а з ризиковими подіями — лише 21%; строк із надійністю 80% — 21,1 дня. Резерву 701 $ у кошторисі в середньому вистачає, тож головний ризик проєкту — строк, і його зменшують підписаним макетом і ранніми інтеграційними тестами. Метод Монте-Карло реалізують у MS Excel функціями <code>RAND</code>, <code>BETA.INV</code>, <code>MAX</code>, <code>COUNTIF</code> і <code>PERCENTILE.INC</code>.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чим відрізняються якісна й кількісна оцінка ризиків і навіщо потрібні обидві?</li>
+<li>Чому ризик на некритичній роботі може не вплинути на строк проєкту і за якої умови він на нього вплине?</li>
+<li>Чому метод Монте-Карло дає нижчу ймовірність дотримати строк, ніж класичний PERT, навіть без ризикових подій?</li>
+<li>Чому замовникові обіцяють процентиль P80 або P90, а не середню тривалість проєкту?</li>
+<li>Як кількість ітерацій впливає на точність результату методу Монте-Карло і скільки ітерацій потрібно на практиці?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Ризик</strong> — невизначена подія чи умова, яка в разі настання впливає на цілі проєкту: строк, вартість, якість.</li>
+<li><strong>Реєстр ризиків</strong> — таблиця всіх виявлених ризиків з оцінками ймовірності й впливу, власником і заходами реагування.</li>
+<li><strong>Матриця «ймовірність — вплив»</strong> — таблиця, яка розподіляє ризики за рівнем імовірності й впливу, щоб визначити пріоритети.</li>
+<li><strong>Очікувана грошова вартість (EMV)</strong> — добуток імовірності ризику на його вплив.</li>
+<li><strong>Стратегії реагування на ризик</strong> — уникнення, передача, зменшення або прийняття ризику.</li>
+<li><strong>Метод Монте-Карло</strong> — імітаційне моделювання, у якому випадкові значення вхідних даних генерують за заданими розподілами й багаторазово розраховують результат.</li>
+<li><strong>Процентиль</strong> — значення, яке результат не перевищує в заданій частці ітерацій.</li>
+<li><strong>Резерв на непередбачені обставини</strong> — запас часу чи грошей на відомі ризики, закладений у строк чи кошторис.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Азаренкова Г. М. Аналіз, моделювання і управління ризиком (в схемах та прикладах) : навч. посіб. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 240 с. ISBN 978-966-418-132-4.</li>
+<li>Катренко А. В. Управління ІТ-проектами. Кн. 1. Стандарти, моделі та методи управління проектами : підручник / за наук. ред. В. В. Пасічника. 2-ге вид. Львів : Новий Світ-2000, 2026. 550 с. ISBN 978-966-418-148-5.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-praktychnoi-roboty-07.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до практичної роботи #07</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-08-imitatsiina-otsinka-ryzykiv-proiektu.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #08. Імітаційна оцінка ризиків проєкту</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811333/EPV-08-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #08. Ризики проєкту й метод Монте-Карло (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>183 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811334/EPV-08-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #08. Ризики проєкту й метод Монте-Карло</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>310 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-08-imitatsiina-otsinka-ryzykiv-proiektu.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #08. Імітаційна оцінка ризиків проєкту</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-08.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #08</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-green-50 text-green-700 ring-green-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25v13.5A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V5.25zM3 9h18M3 15h18M9 3v18"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/990008/EPV-08-dani-variantiv.xlsx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Дані варіантів до практичної роботи #08</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Таблиця Excel</span><span aria-hidden="true">·</span><span>79 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

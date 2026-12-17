@@ -1,0 +1,7729 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варіанти до лабораторної роботи #04 — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="Варіанти індивідуальних завдань — Тема #04. Метод лексикографічного впорядкування Упорядкувати список 15 учасників науково-практичної конференції методом л…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s05" class="hover:text-accent">Тема #04. Метод лексикографічного впорядкування</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg> Варіанти</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Варіанти до лабораторної роботи #04</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><h3>Варіанти індивідуальних завдань — Тема #04. Метод лексикографічного впорядкування</h3>
+<p>Упорядкувати список 15 учасників науково-практичної конференції методом лексикографічного впорядкування за пріоритетом: посада → звання і ступінь → вік → стаж на посаді → стаж науково-педагогічної діяльності.</p>
+<p>Ієрархія посад: ректор &gt; проректор &gt; декан &gt; завідувач кафедри &gt; професор &gt; доцент &gt; старший викладач &gt; асистент &gt; аспірант &gt; студент. Ієрархія звань/ступенів: (академік, доктор наук) &gt; (професор, доктор наук) &gt; (професор, кандидат наук) &gt; (доцент, кандидат наук) &gt; (доцент, без ступеня) &gt; (без звання, кандидат наук) &gt; (без звання, без ступеня).</p>
+<h4>Варіант 1</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 2</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>проректор</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 3</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 4</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0,1</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>4</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 5</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>зав. кафедри</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>зав. кафедри</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 6</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 7</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>зав. кафедри</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 8</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>ст. викладач</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>декан</td>
+<td>(академік, доктор наук)</td>
+<td>70</td>
+<td>15</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 9</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>55</td>
+<td>1</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>43</td>
+<td>18</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>ст. викладач</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>декан</td>
+<td>(академік, доктор наук)</td>
+<td>70</td>
+<td>15</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 10</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>декан</td>
+<td>(академік, доктор наук)</td>
+<td>70</td>
+<td>15</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>33</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>55</td>
+<td>1</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 11</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>зав. кафедри</td>
+<td>(доцент, без ступеня)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>зав. кафедрою</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 12</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>зав. кафедри</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>декан</td>
+<td>(академік, доктор наук)</td>
+<td>70</td>
+<td>15</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(академік, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(академік, доктор наук)</td>
+<td>70</td>
+<td>15</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>55</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>35</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>1</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 13</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов А. А.</td>
+<td>С1</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Алабанов А. Б.</td>
+<td>С2</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Андерс А. В.</td>
+<td>С3</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Б. Б.</td>
+<td>С4</td>
+<td>ст. викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>27</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. А.</td>
+<td>С5</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Дозоров Е. А.</td>
+<td>С6</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>Зубов М. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Лобов Л. Б.</td>
+<td>С8</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Молох М. А.</td>
+<td>С9</td>
+<td>зав. кафедри</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Б.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>30</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Петров П. П.</td>
+<td>С11</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Семенов С. А.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ю. Ю.</td>
+<td>С13</td>
+<td>зав. кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>7</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Якимов Я. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов Я. Я.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 14</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вітров Е. Ш.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Данилов З. Х.</td>
+<td>С2</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>54</td>
+<td>6</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Данилов Ч. Л.</td>
+<td>С3</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Данилов Ж. О.</td>
+<td>С4</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>65</td>
+<td>13</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Богданов Ш. Ш.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>57</td>
+<td>10</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Романюк Ж. Л.</td>
+<td>С6</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>48</td>
+<td>6</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Лобов Ж. Б.</td>
+<td>С7</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>44</td>
+<td>10</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Єрмаков Ч. О.</td>
+<td>С8</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якосов М. Д.</td>
+<td>С9</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>59</td>
+<td>4</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Юкос Ф. Л.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>38</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Харченко Ж. У.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>50</td>
+<td>0</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Добров П. Ч.</td>
+<td>С12</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>42</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Романюк К. З.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>58</td>
+<td>13</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Зубов В. К.</td>
+<td>С14</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>36</td>
+<td>9</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Онищенко І. С.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>51</td>
+<td>6</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 15</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Дозоров С. З.</td>
+<td>С1</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>30</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Харченко Ш. Ш.</td>
+<td>С2</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>52</td>
+<td>1</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Добров Ж. Х.</td>
+<td>С3</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Вітров У. Ш.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>47</td>
+<td>4</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Богданов Ф. Т.</td>
+<td>С5</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Дозоров Т. Ч.</td>
+<td>С6</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Б. Г.</td>
+<td>С7</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Якосов Е. Р.</td>
+<td>С8</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>57</td>
+<td>14</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Юкос У. П.</td>
+<td>С9</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>41</td>
+<td>5</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Юкос Ж. Е.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>28</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Лисенко А. З.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Жуков П. Т.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>55</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Гринько Л. Т.</td>
+<td>С13</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>42</td>
+<td>3</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Андерс Д. Е.</td>
+<td>С14</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>54</td>
+<td>8</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Дозоров М. П.</td>
+<td>С15</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>48</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 16</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Павленко Г. Г.</td>
+<td>С1</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>39</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Лисенко О. А.</td>
+<td>С2</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>35</td>
+<td>5</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко У. Д.</td>
+<td>С3</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>55</td>
+<td>3</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Мельник Ч. І.</td>
+<td>С4</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>42</td>
+<td>0</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Богданов Ж. Н.</td>
+<td>С5</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Харченко З. Т.</td>
+<td>С6</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>50</td>
+<td>14</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Богданов Н. Н.</td>
+<td>С7</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>60</td>
+<td>7</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Соловйов М. З.</td>
+<td>С8</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>47</td>
+<td>9</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Якосов Х. Т.</td>
+<td>С9</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>6</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Якимов С. Д.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Гринько З. П.</td>
+<td>С11</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Онищенко К. Е.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>29</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Павленко Ш. Д.</td>
+<td>С13</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>64</td>
+<td>10</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Павленко В. У.</td>
+<td>С14</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>44</td>
+<td>6</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Ж. Ч.</td>
+<td>С15</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>32</td>
+<td>7</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 17</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Богданов У. І.</td>
+<td>С1</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>63</td>
+<td>3</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Павленко У. З.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>65</td>
+<td>4</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Мельник Н. Ц.</td>
+<td>С3</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>13</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Ковальов Ч. Л.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Добров У. І.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>51</td>
+<td>4</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Якимов Ш. Т.</td>
+<td>С6</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>36</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Молох А. Х.</td>
+<td>С7</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Алабанов Р. Д.</td>
+<td>С8</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>57</td>
+<td>11</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Вітров Ц. У.</td>
+<td>С9</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>46</td>
+<td>5</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Ковальов Р. Х.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>51</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Гринько Ш. Т.</td>
+<td>С11</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>39</td>
+<td>14</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Петров Ф. А.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>58</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Павленко Ц. Ш.</td>
+<td>С13</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>60</td>
+<td>14</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Гринько С. Ц.</td>
+<td>С14</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>60</td>
+<td>9</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Носков У. Б.</td>
+<td>С15</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>43</td>
+<td>9</td>
+<td>19</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 18</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Петров І. Л.</td>
+<td>С1</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>64</td>
+<td>8</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Семенов Д. Б.</td>
+<td>С2</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>48</td>
+<td>10</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Дозоров К. П.</td>
+<td>С3</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Ковальов І. Н.</td>
+<td>С4</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>51</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Семенов А. П.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>43</td>
+<td>3</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Ткаченко Ф. П.</td>
+<td>С6</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>54</td>
+<td>14</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Добров Г. С.</td>
+<td>С7</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>53</td>
+<td>15</td>
+<td>29</td>
+</tr>
+<tr class="even">
+<td>Онищенко З. Б.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>45</td>
+<td>3</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Ковальов Т. М.</td>
+<td>С9</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>60</td>
+<td>15</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Ковальов О. Ш.</td>
+<td>С10</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>35</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко С. Ч.</td>
+<td>С11</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>37</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Романюк А. І.</td>
+<td>С12</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>55</td>
+<td>5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Лобов С. І.</td>
+<td>С13</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>46</td>
+<td>8</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Андерс С. М.</td>
+<td>С14</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Романюк А. У.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 19</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Лисенко Д. М.</td>
+<td>С1</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>7</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>Якосов Б. Д.</td>
+<td>С2</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>32</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Якосов В. Ш.</td>
+<td>С3</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>45</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Ковальов П. Ж.</td>
+<td>С4</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>58</td>
+<td>13</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Павленко Х. О.</td>
+<td>С5</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Мельник Ч. Д.</td>
+<td>С6</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>4</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Абрамов Ч. Ш.</td>
+<td>С7</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>58</td>
+<td>7</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Якимов Н. Ц.</td>
+<td>С8</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>57</td>
+<td>14</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Онищенко І. Т.</td>
+<td>С9</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>48</td>
+<td>3</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Лисенко М. В.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>35</td>
+<td>9</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Добров С. Д.</td>
+<td>С11</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>53</td>
+<td>14</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>Онищенко П. Р.</td>
+<td>С12</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>43</td>
+<td>5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Жуков О. А.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Носков Ш. Е.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Ковальов П. М.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 20</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов Ф. Ж.</td>
+<td>С1</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>46</td>
+<td>14</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Гринько В. Д.</td>
+<td>С2</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>47</td>
+<td>8</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Онищенко Л. В.</td>
+<td>С3</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>47</td>
+<td>1</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Лисенко Р. Ц.</td>
+<td>С4</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>38</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Юкос Д. Т.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>48</td>
+<td>10</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Дозоров П. З.</td>
+<td>С6</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>33</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Алабанов О. К.</td>
+<td>С7</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>46</td>
+<td>3</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Добров Х. Ж.</td>
+<td>С8</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>48</td>
+<td>3</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Абрамов Ш. Г.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Зубов Р. Ж.</td>
+<td>С10</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>12</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Абрамов В. Ш.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Данилов Ж. П.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>54</td>
+<td>3</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Ц. Ц.</td>
+<td>С13</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>43</td>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Ткаченко М. Ж.</td>
+<td>С14</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>47</td>
+<td>5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Соловйов А. К.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>60</td>
+<td>10</td>
+<td>23</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 21</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Федоров Ж. Б.</td>
+<td>С1</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>51</td>
+<td>10</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Жуков Ж. Х.</td>
+<td>С2</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>47</td>
+<td>7</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Молох Р. С.</td>
+<td>С3</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>46</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Ковальов О. Л.</td>
+<td>С4</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>32</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Петров Ц. Ч.</td>
+<td>С5</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Вітров З. А.</td>
+<td>С6</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>52</td>
+<td>11</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Алабанов Н. Е.</td>
+<td>С7</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>42</td>
+<td>7</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Харченко Ш. І.</td>
+<td>С8</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>45</td>
+<td>15</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Якимов О. М.</td>
+<td>С9</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Вітров Б. Ж.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Вітров Е. У.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Богданов Р. Ч.</td>
+<td>С12</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>54</td>
+<td>12</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Павленко С. Б.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Алабанов В. Л.</td>
+<td>С14</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>46</td>
+<td>13</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Павленко Х. В.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>61</td>
+<td>1</td>
+<td>29</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 22</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вітров Р. П.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>57</td>
+<td>4</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Павленко Н. Е.</td>
+<td>С2</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>40</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Носков С. К.</td>
+<td>С3</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>56</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Федоров У. Ф.</td>
+<td>С4</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>28</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Д. М.</td>
+<td>С5</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>29</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Мельник С. Ж.</td>
+<td>С6</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Зубов З. Р.</td>
+<td>С7</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>48</td>
+<td>12</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Мельник Б. Ц.</td>
+<td>С8</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>52</td>
+<td>5</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Якимов Ф. Р.</td>
+<td>С9</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>31</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Дозоров Ф. У.</td>
+<td>С10</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Якимов Ж. Е.</td>
+<td>С11</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>2</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Мельник Т. Л.</td>
+<td>С12</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>53</td>
+<td>3</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Носков Р. В.</td>
+<td>С13</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>59</td>
+<td>2</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Павленко Ц. П.</td>
+<td>С14</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>31</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Якосов Ф. М.</td>
+<td>С15</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>28</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 23</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Андерс Б. М.</td>
+<td>С1</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>34</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Харченко В. Ш.</td>
+<td>С2</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>0</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Алабанов Ж. У.</td>
+<td>С3</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>28</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Вітров Г. Ц.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Лобов П. О.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>47</td>
+<td>1</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Романюк Г. П.</td>
+<td>С6</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>50</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Зубов В. М.</td>
+<td>С7</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>57</td>
+<td>0</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>Онищенко Г. П.</td>
+<td>С8</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>46</td>
+<td>11</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Якимов І. М.</td>
+<td>С9</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>54</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Романюк Ш. Ц.</td>
+<td>С10</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>61</td>
+<td>8</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Якосов Ч. Ч.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Лобов Ц. Е.</td>
+<td>С12</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>45</td>
+<td>9</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Юкос В. Г.</td>
+<td>С13</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>30</td>
+<td>6</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Федоров Ф. Н.</td>
+<td>С14</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Лобов П. Б.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>56</td>
+<td>13</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 24</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Романюк М. О.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Харченко Г. Ш.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>50</td>
+<td>6</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Лобов Л. М.</td>
+<td>С3</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>39</td>
+<td>15</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Лобов М. М.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>59</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Семенов Ж. З.</td>
+<td>С5</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>49</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Вітров Т. Ч.</td>
+<td>С6</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>29</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Мельник А. Р.</td>
+<td>С7</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>47</td>
+<td>1</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Семенов Ч. К.</td>
+<td>С8</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>39</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Ковальов Ж. Ч.</td>
+<td>С9</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>65</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Жуков Г. В.</td>
+<td>С10</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>65</td>
+<td>10</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Соловйов Ш. П.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>54</td>
+<td>4</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Якимов Ф. Б.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>63</td>
+<td>10</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Петров Ц. А.</td>
+<td>С13</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>34</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Якимов Г. С.</td>
+<td>С14</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>31</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Харченко В. З.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>32</td>
+<td>10</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 25</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Андерс У. Г.</td>
+<td>С1</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>47</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Гринько Р. Ф.</td>
+<td>С2</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>60</td>
+<td>3</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Семенов А. З.</td>
+<td>С3</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>47</td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Молох Ц. Х.</td>
+<td>С4</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>33</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Петров Ж. Ц.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>61</td>
+<td>3</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Андерс С. Р.</td>
+<td>С6</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>30</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Якосов І. Ф.</td>
+<td>С7</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>50</td>
+<td>13</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Харченко С. Е.</td>
+<td>С8</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>59</td>
+<td>4</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Жуков Р. П.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Федоров І. Б.</td>
+<td>С10</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>40</td>
+<td>13</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Семенов Т. Н.</td>
+<td>С11</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>48</td>
+<td>12</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Павленко І. М.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>43</td>
+<td>9</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Ж. Ф.</td>
+<td>С13</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>55</td>
+<td>4</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Богданов Ц. З.</td>
+<td>С14</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>52</td>
+<td>12</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Мельник Х. К.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>55</td>
+<td>8</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 26</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Петров Ж. З.</td>
+<td>С1</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>41</td>
+<td>6</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Лисенко Т. М.</td>
+<td>С2</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>32</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков Х. П.</td>
+<td>С3</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>64</td>
+<td>8</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Богданов Г. Н.</td>
+<td>С4</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>51</td>
+<td>13</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Лобов Л. Л.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>62</td>
+<td>6</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Вітров Д. Д.</td>
+<td>С6</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>49</td>
+<td>7</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Молох Б. Х.</td>
+<td>С7</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>42</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Алабанов Т. П.</td>
+<td>С8</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>34</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Абрамов А. Ч.</td>
+<td>С9</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>48</td>
+<td>5</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Єрмаков К. А.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков Ц. Т.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>48</td>
+<td>13</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Федоров Р. Г.</td>
+<td>С12</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>35</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Ковальов Т. Т.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>56</td>
+<td>0</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>Богданов Ж. Д.</td>
+<td>С14</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>31</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Федоров Д. Н.</td>
+<td>С15</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>56</td>
+<td>11</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 27</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ткаченко Ф. Т.</td>
+<td>С1</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>37</td>
+<td>5</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Богданов Ж. Д.</td>
+<td>С2</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>60</td>
+<td>14</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ш. К.</td>
+<td>С3</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>63</td>
+<td>14</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Лобов С. М.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>63</td>
+<td>3</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Носков Т. У.</td>
+<td>С5</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>62</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Харченко Г. Г.</td>
+<td>С6</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Гринько З. Е.</td>
+<td>С7</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>55</td>
+<td>4</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Мельник М. З.</td>
+<td>С8</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Дозоров У. Т.</td>
+<td>С9</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>65</td>
+<td>13</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Дозоров В. Б.</td>
+<td>С10</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>36</td>
+<td>13</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Носков Ф. Ж.</td>
+<td>С11</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>31</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Федоров Х. О.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>54</td>
+<td>3</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Романюк К. Г.</td>
+<td>С13</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Лисенко Е. У.</td>
+<td>С14</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>34</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Романюк Н. У.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>64</td>
+<td>7</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 28</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Федоров Ш. О.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Семенов Н. Л.</td>
+<td>С2</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>33</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Абрамов Ц. У.</td>
+<td>С3</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>32</td>
+<td>3</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Алабанов Т. П.</td>
+<td>С4</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>46</td>
+<td>14</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Мельник Л. З.</td>
+<td>С5</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>32</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Єрмаков П. Б.</td>
+<td>С6</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>8</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Мельник А. Ц.</td>
+<td>С7</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>33</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Жуков Л. К.</td>
+<td>С8</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>62</td>
+<td>12</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>Носков Г. О.</td>
+<td>С9</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>34</td>
+<td>2</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Вітров С. Р.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>46</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Жуков Х. С.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Онищенко К. Р.</td>
+<td>С12</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>59</td>
+<td>1</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>Богданов Л. Х.</td>
+<td>С13</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>61</td>
+<td>6</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>Ковальов Ц. М.</td>
+<td>С14</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>51</td>
+<td>0</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Вітров О. А.</td>
+<td>С15</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>7</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 29</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Гринько Н. Л.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>51</td>
+<td>7</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Федоров А. Х.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>39</td>
+<td>5</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Ф. Ш.</td>
+<td>С3</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>52</td>
+<td>15</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>Ковальов Д. О.</td>
+<td>С4</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>49</td>
+<td>10</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Федоров С. Л.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>31</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Молох Р. Н.</td>
+<td>С6</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков Ц. Д.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Якимов Ж. Т.</td>
+<td>С8</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Алабанов Ч. Т.</td>
+<td>С9</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>36</td>
+<td>11</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Федоров О. Т.</td>
+<td>С10</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Алабанов У. Б.</td>
+<td>С11</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>43</td>
+<td>2</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Павленко Ф. В.</td>
+<td>С12</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>3</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Якосов І. Ш.</td>
+<td>С13</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>47</td>
+<td>15</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Ковальов Л. Т.</td>
+<td>С14</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>52</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Молох В. П.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>60</td>
+<td>5</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 30</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Богданов К. Н.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Лисенко Е. Д.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>30</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Павленко Т. Ц.</td>
+<td>С3</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Богданов Ж. В.</td>
+<td>С4</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>52</td>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко П. Л.</td>
+<td>С5</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>56</td>
+<td>9</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Абрамов Ф. Д.</td>
+<td>С6</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>63</td>
+<td>6</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Харченко Ф. У.</td>
+<td>С7</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>42</td>
+<td>0</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Андерс Ш. Р.</td>
+<td>С8</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>58</td>
+<td>14</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Ц. П.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Ткаченко Г. Т.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>53</td>
+<td>7</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Харченко В. Р.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Юкос Н. Ж.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>49</td>
+<td>12</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Харченко П. Д.</td>
+<td>С13</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>52</td>
+<td>11</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Харченко Г. М.</td>
+<td>С14</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>59</td>
+<td>4</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Павленко Е. М.</td>
+<td>С15</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 31</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Добров Б. П.</td>
+<td>С1</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>31</td>
+<td>7</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Вітров Н. У.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>44</td>
+<td>5</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Зубов Ш. С.</td>
+<td>С3</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>58</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Молох Ц. О.</td>
+<td>С4</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>35</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Добров Г. К.</td>
+<td>С5</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>58</td>
+<td>1</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Федоров М. О.</td>
+<td>С6</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>50</td>
+<td>8</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Молох Ж. Д.</td>
+<td>С7</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>34</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Лобов З. Ф.</td>
+<td>С8</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>62</td>
+<td>8</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Федоров Е. Р.</td>
+<td>С9</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Жуков Л. В.</td>
+<td>С10</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>52</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Молох Ш. І.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Ковальов У. Ч.</td>
+<td>С12</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Харченко В. Ф.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>57</td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Ковальов У. А.</td>
+<td>С14</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>7</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Гринько Н. Ц.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>45</td>
+<td>10</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 32</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Добров Б. Х.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Петров П. К.</td>
+<td>С2</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>57</td>
+<td>13</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Павленко Б. З.</td>
+<td>С3</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>37</td>
+<td>10</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Якосов Н. Л.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>61</td>
+<td>2</td>
+<td>29</td>
+</tr>
+<tr class="odd">
+<td>Соловйов Ж. З.</td>
+<td>С5</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>43</td>
+<td>11</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Федоров З. Ж.</td>
+<td>С6</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>50</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Соловйов Ц. П.</td>
+<td>С7</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>33</td>
+<td>7</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Добров Ц. У.</td>
+<td>С8</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>53</td>
+<td>8</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Соловйов Х. Н.</td>
+<td>С9</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>54</td>
+<td>10</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Федоров Н. Е.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>59</td>
+<td>15</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Зубов Б. Д.</td>
+<td>С11</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Абрамов М. С.</td>
+<td>С12</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Лисенко Л. В.</td>
+<td>С13</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>42</td>
+<td>7</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Богданов Р. В.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Лобов Д. Е.</td>
+<td>С15</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>46</td>
+<td>3</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 33</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Богданов Р. Е.</td>
+<td>С1</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>29</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Зубов Б. А.</td>
+<td>С2</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>39</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Гринько Б. Ц.</td>
+<td>С3</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>43</td>
+<td>10</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Єрмаков Г. Ж.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Якимов Т. О.</td>
+<td>С5</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>33</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Алабанов М. С.</td>
+<td>С6</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>61</td>
+<td>4</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Алабанов Ж. Ж.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Жуков Е. Л.</td>
+<td>С8</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>11</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Жуков Т. У.</td>
+<td>С9</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>31</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Богданов Е. М.</td>
+<td>С10</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>48</td>
+<td>0</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Петров Н. О.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>55</td>
+<td>4</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Мельник Г. З.</td>
+<td>С12</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>34</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Ковальов Е. Т.</td>
+<td>С13</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>44</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Дозоров Ц. Т.</td>
+<td>С14</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>37</td>
+<td>14</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Алабанов М. О.</td>
+<td>С15</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 34</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Молох П. П.</td>
+<td>С1</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>50</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Лобов З. В.</td>
+<td>С2</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>64</td>
+<td>13</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Павленко Ч. Т.</td>
+<td>С3</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>42</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Богданов Т. К.</td>
+<td>С4</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>37</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Якимов Д. З.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>54</td>
+<td>13</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Федоров О. С.</td>
+<td>С6</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>47</td>
+<td>1</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Харченко Х. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Добров Ц. С.</td>
+<td>С8</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>44</td>
+<td>11</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Богданов Х. І.</td>
+<td>С9</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>9</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Жуков Ж. С.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Носков П. З.</td>
+<td>С11</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>48</td>
+<td>7</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Алабанов Х. Д.</td>
+<td>С12</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>37</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Лобов К. Б.</td>
+<td>С13</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Носков Н. Д.</td>
+<td>С14</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Юкос К. Е.</td>
+<td>С15</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>31</td>
+<td>1</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 35</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Гринько Ф. Л.</td>
+<td>С1</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>60</td>
+<td>9</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Андерс Ш. Т.</td>
+<td>С2</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>36</td>
+<td>8</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Д. Х.</td>
+<td>С3</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>62</td>
+<td>7</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Носков К. М.</td>
+<td>С4</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>54</td>
+<td>6</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Якосов Б. А.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>10</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Данилов З. Е.</td>
+<td>С6</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>56</td>
+<td>15</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Мельник В. Х.</td>
+<td>С7</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>46</td>
+<td>7</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Добров З. В.</td>
+<td>С8</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Добров Д. Б.</td>
+<td>С9</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>34</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Вітров М. О.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>29</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Онищенко Ж. Л.</td>
+<td>С11</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>28</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Лисенко Ц. Г.</td>
+<td>С12</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>60</td>
+<td>0</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Данилов А. Р.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>31</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Петров Ц. К.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Юкос З. Ф.</td>
+<td>С15</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 36</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Якимов А. М.</td>
+<td>С1</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>37</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Онищенко Г. В.</td>
+<td>С2</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>50</td>
+<td>12</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Молох М. Л.</td>
+<td>С3</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>48</td>
+<td>11</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Соловйов Ш. З.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>4</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Молох З. Ж.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>65</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Данилов І. Р.</td>
+<td>С6</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>59</td>
+<td>9</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Зубов Л. Х.</td>
+<td>С7</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>30</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Носков Т. Ц.</td>
+<td>С8</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>45</td>
+<td>6</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Юкос Д. Р.</td>
+<td>С9</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>60</td>
+<td>1</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Молох Д. Р.</td>
+<td>С10</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>49</td>
+<td>10</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Богданов Ц. С.</td>
+<td>С11</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>36</td>
+<td>5</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Петров Ф. Х.</td>
+<td>С12</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>47</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Павленко З. Х.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Романюк Л. Ш.</td>
+<td>С14</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Юкос І. Е.</td>
+<td>С15</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>46</td>
+<td>7</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 37</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Добров Е. П.</td>
+<td>С1</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>30</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Дозоров Т. Т.</td>
+<td>С2</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>49</td>
+<td>6</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Алабанов У. Х.</td>
+<td>С3</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>64</td>
+<td>15</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Мельник І. І.</td>
+<td>С4</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>56</td>
+<td>13</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Лисенко І. Ш.</td>
+<td>С5</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>46</td>
+<td>12</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Соловйов Х. Е.</td>
+<td>С6</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Л. З.</td>
+<td>С7</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>39</td>
+<td>12</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Данилов З. К.</td>
+<td>С8</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>65</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Н. М.</td>
+<td>С9</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>61</td>
+<td>12</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Носков Р. Д.</td>
+<td>С10</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>54</td>
+<td>14</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Лисенко Х. Б.</td>
+<td>С11</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>40</td>
+<td>8</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Лобов І. Ц.</td>
+<td>С12</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>48</td>
+<td>10</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Онищенко Р. Г.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Носков Ц. Ч.</td>
+<td>С14</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>46</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Данилов Д. У.</td>
+<td>С15</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>35</td>
+<td>4</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 38</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Абрамов З. Х.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Єрмаков Б. Н.</td>
+<td>С2</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>55</td>
+<td>4</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Федоров Т. Ж.</td>
+<td>С3</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>56</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Павленко Ц. У.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>61</td>
+<td>13</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Андерс О. П.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>41</td>
+<td>4</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Романюк І. А.</td>
+<td>С6</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>58</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Петров Т. Р.</td>
+<td>С7</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>50</td>
+<td>15</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Зубов Л. В.</td>
+<td>С8</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Гринько Ч. Ж.</td>
+<td>С9</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>52</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Лобов З. Л.</td>
+<td>С10</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>27</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Ц. З.</td>
+<td>С11</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>46</td>
+<td>9</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Павленко Г. Н.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>60</td>
+<td>8</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Богданов Т. Ф.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>48</td>
+<td>7</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Романюк Г. Б.</td>
+<td>С14</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>49</td>
+<td>7</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Юкос С. В.</td>
+<td>С15</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>3</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 39</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Данилов І. З.</td>
+<td>С1</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>35</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Богданов В. Н.</td>
+<td>С2</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Якосов К. Ф.</td>
+<td>С3</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>33</td>
+<td>9</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Федоров Ф. Т.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Соловйов Л. К.</td>
+<td>С5</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>47</td>
+<td>6</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Єрмаков Г. З.</td>
+<td>С6</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Носков У. А.</td>
+<td>С7</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Жуков З. Е.</td>
+<td>С8</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>52</td>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Павленко Е. Ч.</td>
+<td>С9</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>43</td>
+<td>7</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Якосов Д. У.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>31</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Харченко Ц. Б.</td>
+<td>С11</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>33</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Петров М. Ф.</td>
+<td>С12</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Лисенко І. Д.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>51</td>
+<td>4</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Гринько Р. Ц.</td>
+<td>С14</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>60</td>
+<td>11</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков В. В.</td>
+<td>С15</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>40</td>
+<td>5</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 40</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Якосов Х. Ф.</td>
+<td>С1</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Якосов Н. Х.</td>
+<td>С2</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Якимов Ч. Ш.</td>
+<td>С3</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>32</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Ткаченко Ц. Ж.</td>
+<td>С4</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>51</td>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Вітров Ч. Т.</td>
+<td>С5</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>39</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Соловйов А. Ч.</td>
+<td>С6</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Ковальов Ж. Т.</td>
+<td>С7</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>45</td>
+<td>6</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Ткаченко Р. Л.</td>
+<td>С8</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>1</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Ц. Л.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Онищенко Ш. С.</td>
+<td>С10</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>54</td>
+<td>13</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Данилов Ф. С.</td>
+<td>С11</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>57</td>
+<td>5</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Жуков О. У.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>31</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Молох С. Е.</td>
+<td>С13</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>64</td>
+<td>3</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Єрмаков Ц. Ч.</td>
+<td>С14</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>58</td>
+<td>7</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко І. Р.</td>
+<td>С15</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>38</td>
+<td>11</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 41</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Зубов Ш. Л.</td>
+<td>С1</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Добров Ц. Н.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>45</td>
+<td>12</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Данилов Г. Т.</td>
+<td>С3</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Богданов Ц. І.</td>
+<td>С4</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Лисенко К. Е.</td>
+<td>С5</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>38</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Абрамов Б. Ф.</td>
+<td>С6</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>46</td>
+<td>6</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Лобов С. Ц.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>20</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Романюк Ц. Н.</td>
+<td>С8</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>54</td>
+<td>10</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Гринько Ж. Б.</td>
+<td>С9</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>49</td>
+<td>10</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Соловйов Г. Д.</td>
+<td>С10</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>56</td>
+<td>4</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Ковальов Х. М.</td>
+<td>С11</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>59</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Вітров Ц. І.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>13</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко Б. Ж.</td>
+<td>С13</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>6</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Єрмаков Т. Ф.</td>
+<td>С14</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>44</td>
+<td>6</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Молох Ц. Ф.</td>
+<td>С15</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>51</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 42</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Дозоров Н. Т.</td>
+<td>С1</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>57</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Лисенко С. О.</td>
+<td>С2</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>47</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Вітров Ц. Х.</td>
+<td>С3</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>42</td>
+<td>3</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Романюк Г. Д.</td>
+<td>С4</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>39</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Федоров Н. Н.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>63</td>
+<td>15</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Юкос П. Ф.</td>
+<td>С6</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>25</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Петров Л. Р.</td>
+<td>С7</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>50</td>
+<td>3</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Соловйов В. Д.</td>
+<td>С8</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>49</td>
+<td>9</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Андерс О. Б.</td>
+<td>С9</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>44</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Романюк А. К.</td>
+<td>С10</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>58</td>
+<td>0</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Гринько Т. С.</td>
+<td>С11</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Абрамов Ш. А.</td>
+<td>С12</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>6</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Добров Н. А.</td>
+<td>С13</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Молох Т. Б.</td>
+<td>С14</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Андерс З. О.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>43</td>
+<td>2</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 43</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Єрмаков Г. П.</td>
+<td>С1</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>64</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Вітров Ч. В.</td>
+<td>С2</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>58</td>
+<td>12</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Жуков Х. К.</td>
+<td>С3</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>45</td>
+<td>11</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Семенов У. З.</td>
+<td>С4</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>42</td>
+<td>5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Романюк П. Г.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>54</td>
+<td>7</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Вітров Б. Ч.</td>
+<td>С6</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>47</td>
+<td>15</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Богданов С. З.</td>
+<td>С7</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>58</td>
+<td>8</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Добров Р. Д.</td>
+<td>С8</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>59</td>
+<td>6</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Лисенко Р. І.</td>
+<td>С9</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Соловйов О. Г.</td>
+<td>С10</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>51</td>
+<td>9</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Петров О. Д.</td>
+<td>С11</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>54</td>
+<td>9</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Богданов Д. П.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>32</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Петров Х. К.</td>
+<td>С13</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>36</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Юкос З. Ш.</td>
+<td>С14</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>48</td>
+<td>0</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Зубов Т. Г.</td>
+<td>С15</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>18</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 44</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Соловйов Ц. Ф.</td>
+<td>С1</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>55</td>
+<td>9</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Добров Ш. О.</td>
+<td>С2</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>39</td>
+<td>13</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Якимов А. К.</td>
+<td>С3</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>49</td>
+<td>12</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Єрмаков С. З.</td>
+<td>С4</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>50</td>
+<td>15</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Добров К. Х.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>46</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Ковальов І. З.</td>
+<td>С6</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>49</td>
+<td>15</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Добров І. З.</td>
+<td>С7</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>49</td>
+<td>4</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Харченко М. І.</td>
+<td>С8</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>32</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Семенов Х. Ж.</td>
+<td>С9</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>50</td>
+<td>5</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Носков Т. Б.</td>
+<td>С10</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>52</td>
+<td>2</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Вітров Н. Ф.</td>
+<td>С11</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>34</td>
+<td>2</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Мельник Г. Р.</td>
+<td>С12</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>50</td>
+<td>0</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Гринько І. Г.</td>
+<td>С13</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>58</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Павленко Ч. З.</td>
+<td>С14</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>53</td>
+<td>7</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>Харченко Д. В.</td>
+<td>С15</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 45</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Харченко Х. Ш.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>47</td>
+<td>13</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Данилов Г. Е.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>34</td>
+<td>9</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Андерс Р. Е.</td>
+<td>С3</td>
+<td>асистент</td>
+<td>(без звання, кандидат наук)</td>
+<td>47</td>
+<td>13</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Гринько Ч. К.</td>
+<td>С4</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>57</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков Т. М.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>64</td>
+<td>8</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>Якосов Е. Ш.</td>
+<td>С6</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>56</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков В. Ф.</td>
+<td>С7</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>59</td>
+<td>7</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Вітров З. Е.</td>
+<td>С8</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>58</td>
+<td>10</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Алабанов К. Д.</td>
+<td>С9</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>54</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Юкос Г. Х.</td>
+<td>С10</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>36</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Гринько С. У.</td>
+<td>С11</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>56</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Алабанов К. І.</td>
+<td>С12</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>59</td>
+<td>8</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Добров М. Ш.</td>
+<td>С13</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>54</td>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Добров Т. Д.</td>
+<td>С14</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>58</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Богданов Б. Ж.</td>
+<td>С15</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 46</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Гринько С. М.</td>
+<td>С1</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>58</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Романюк А. Д.</td>
+<td>С2</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>50</td>
+<td>8</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Вітров К. Ф.</td>
+<td>С3</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Якосов К. Ц.</td>
+<td>С4</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>4</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Богданов Г. Д.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>5</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Ткаченко Т. Р.</td>
+<td>С6</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>50</td>
+<td>5</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Павленко Л. Г.</td>
+<td>С7</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>55</td>
+<td>3</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>Петров Р. Ш.</td>
+<td>С8</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>59</td>
+<td>12</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ч. Р.</td>
+<td>С9</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>37</td>
+<td>8</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Богданов Х. Б.</td>
+<td>С10</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>47</td>
+<td>10</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Лобов У. П.</td>
+<td>С11</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Якимов Е. Д.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>54</td>
+<td>14</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Семенов Х. Е.</td>
+<td>С13</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>38</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Гринько Е. Б.</td>
+<td>С14</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>53</td>
+<td>0</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Алабанов Б. Т.</td>
+<td>С15</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>51</td>
+<td>13</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 47</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Дозоров Б. О.</td>
+<td>С1</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>40</td>
+<td>15</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Єрмаков У. Ч.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>58</td>
+<td>13</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков Е. Е.</td>
+<td>С3</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>32</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Семенов Е. З.</td>
+<td>С4</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>23</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Якимов Ш. Ж.</td>
+<td>С5</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>59</td>
+<td>9</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Мельник Ж. М.</td>
+<td>С6</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Петров Ф. Т.</td>
+<td>С7</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>28</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Харченко Ч. Т.</td>
+<td>С8</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>24</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Якимов Ф. А.</td>
+<td>С9</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>59</td>
+<td>14</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Якосов С. Ф.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>10</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Абрамов К. С.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>65</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Семенов Л. Г.</td>
+<td>С12</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>53</td>
+<td>2</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Петров Б. Н.</td>
+<td>С13</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>58</td>
+<td>4</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Ткаченко О. Л.</td>
+<td>С14</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>30</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Андерс У. О.</td>
+<td>С15</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>57</td>
+<td>15</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 48</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Андерс Д. Х.</td>
+<td>С1</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>32</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Петров Р. П.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>50</td>
+<td>6</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Романюк Х. М.</td>
+<td>С3</td>
+<td>завідувач кафедри</td>
+<td>(професор, кандидат наук)</td>
+<td>32</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Ткаченко Б. Р.</td>
+<td>С4</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>46</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Якосов Ч. Г.</td>
+<td>С5</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>7</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Романюк С. А.</td>
+<td>С6</td>
+<td>ректор</td>
+<td>(професор, доктор наук)</td>
+<td>54</td>
+<td>11</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Носков К. Б.</td>
+<td>С7</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>36</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Соловйов А. Ц.</td>
+<td>С8</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>54</td>
+<td>15</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>Федоров В. Ч.</td>
+<td>С9</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>65</td>
+<td>2</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Онищенко Г. У.</td>
+<td>С10</td>
+<td>ректор</td>
+<td>(академік, доктор наук)</td>
+<td>49</td>
+<td>15</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Юкос Л. У.</td>
+<td>С11</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>36</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Андерс Р. Г.</td>
+<td>С12</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>47</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Гринько Ш. В.</td>
+<td>С13</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>39</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Федоров Е. Н.</td>
+<td>С14</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>28</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Носков Л. У.</td>
+<td>С15</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>1</td>
+<td>22</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 49</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Данилов Т. К.</td>
+<td>С1</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>52</td>
+<td>1</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Мельник Б. П.</td>
+<td>С2</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>3</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Зубов Е. А.</td>
+<td>С3</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Андерс В. Б.</td>
+<td>С4</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>56</td>
+<td>14</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>Соловйов П. Ч.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>55</td>
+<td>4</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Ковальов Х. Ч.</td>
+<td>С6</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>56</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Дозоров Х. А.</td>
+<td>С7</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>22</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Богданов У. Ж.</td>
+<td>С8</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>35</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Жуков Б. І.</td>
+<td>С9</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Богданов І. Н.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>37</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Носков Х. І.</td>
+<td>С11</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>62</td>
+<td>3</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Андерс Г. Ч.</td>
+<td>С12</td>
+<td>асистент</td>
+<td>(без звання, без ступеня)</td>
+<td>45</td>
+<td>6</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Юкос О. Ш.</td>
+<td>С13</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>57</td>
+<td>10</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Павленко Г. С.</td>
+<td>С14</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>60</td>
+<td>12</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Молох К. І.</td>
+<td>С15</td>
+<td>старший викладач</td>
+<td>(без звання, кандидат наук)</td>
+<td>53</td>
+<td>9</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Варіант 50</h4>
+<div class="table-wrap"><table style="width:100%;">
+<thead>
+<tr class="header">
+<th>ПІБ</th>
+<th>Код</th>
+<th>посада</th>
+<th>звання і ступінь</th>
+<th>вік</th>
+<th>стаж посади</th>
+<th>стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Юкос І. М.</td>
+<td>С1</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>63</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Лисенко С. Т.</td>
+<td>С2</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>37</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Ткаченко В. Ц.</td>
+<td>С3</td>
+<td>завідувач кафедри</td>
+<td>(доцент, кандидат наук)</td>
+<td>41</td>
+<td>8</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Носков У. У.</td>
+<td>С4</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>30</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Алабанов І. В.</td>
+<td>С5</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>46</td>
+<td>8</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Мельник М. Г.</td>
+<td>С6</td>
+<td>проректор</td>
+<td>(професор, кандидат наук)</td>
+<td>53</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Харченко І. Ш.</td>
+<td>С7</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>51</td>
+<td>6</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Данилов Р. Н.</td>
+<td>С8</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>58</td>
+<td>0</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Юкос Ф. Ф.</td>
+<td>С9</td>
+<td>декан</td>
+<td>(доцент, кандидат наук)</td>
+<td>51</td>
+<td>4</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Павленко Н. А.</td>
+<td>С10</td>
+<td>професор</td>
+<td>(професор, доктор наук)</td>
+<td>38</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Єрмаков Ф. У.</td>
+<td>С11</td>
+<td>старший викладач</td>
+<td>(без звання, без ступеня)</td>
+<td>60</td>
+<td>15</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Алабанов О. І.</td>
+<td>С12</td>
+<td>проректор</td>
+<td>(професор, доктор наук)</td>
+<td>57</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Лисенко Г. Р.</td>
+<td>С13</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>49</td>
+<td>5</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Алабанов У. Ш.</td>
+<td>С14</td>
+<td>доцент</td>
+<td>(доцент, без ступеня)</td>
+<td>29</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Алабанов О. У.</td>
+<td>С15</td>
+<td>професор</td>
+<td>(професор, кандидат наук)</td>
+<td>55</td>
+<td>15</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="laboratorna-robota-04-metod-leksykohrafichnoho-vporiadkuvannia.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #04. Метод лексикографічного впорядкування</span>
+        </a>
+        
+        
+        <a href="lektsiia-05-metod-variiuvannia-zvazhenoi-sumy-kryteriiv-liniina.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лекція #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-indigo-50 text-indigo-600 ring-indigo-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="lektsiia-04-metod-leksykohrafichnoho-vporiadkuvannia.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #04. Метод лексикографічного впорядкування</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Лекція</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/129/TIPR-04-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #04. Метод лексикографічного впорядкування (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>95 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/130/TIPR-04-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #04. Метод лексикографічного впорядкування</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>590 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-04-metod-leksykohrafichnoho-vporiadkuvannia.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #04. Метод лексикографічного впорядкування</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

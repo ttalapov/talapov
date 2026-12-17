@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #01. Світлодіод: цифровий вихід — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #01. Світлодіод: цифровий вихід Мета і завдання лекції Ознайомити студентів із…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s01" class="hover:text-accent">Тема #01. Світлодіод: цифровий вихід</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #01. Світлодіод: цифровий вихід</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/102/PMK-01-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-01.-світлодіод-цифровий-вихід">Тема #01. Світлодіод: цифровий вихід</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із мікроконтролером і платформою Arduino Uno, цифровими виходами й підключенням світлодіода; навчити складати й запускати перший скетч у симуляторах Tinkercad Circuits і Wokwi.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: що таке мікроконтролер, скетч і цифровий вихід; навіщо світлодіоду резистор і як його розрахувати; призначення функцій <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>; правила азбуки Морзе для світлового сигналу; <strong>вміти</strong>: зібрати схему зі світлодіодом і резистором у симуляторі, написати скетч із константами, задати тривалості спалахів і пауз, знайти й виправити типові помилки компіляції.</p>
+<hr/>
+<h2 id="вступ-компютер-в-одній-мікросхемі">1. Вступ: комп’ютер в одній мікросхемі</h2>
+<p>Пральна машина, мікрохвильова піч, пульт від телевізора, фітнес-браслет, датчик у розумному будинку — у кожному з цих пристроїв працює <strong>мікроконтролер</strong>. Це маленький комп’ютер в одній мікросхемі: процесор, пам’ять для програми, оперативна пам’ять і виводи, через які він «бачить» кнопки й датчики та керує світлодіодами, двигунами, дисплеями.</p>
+<p>Програмувати мікроконтролер «з нуля» складно: потрібні програматор, документація на сотні сторінок і знання регістрів. Тому 2005 року в Інституті дизайну взаємодії в Івреї (Італія) Массімо Банці, Давид Куартьєльєс і їхні колеги створили <strong>Arduino</strong> — плату з мікроконтролером і просте середовище програмування для студентів-дизайнерів. Ідея прижилася: сьогодні Arduino — найпоширеніша навчальна платформа для вбудованих систем.</p>
+<p>У цьому курсі працюємо з платою <strong>Arduino Uno</strong>. На ній мікроконтролер ATmega328P: тактова частота 16 МГц, 32 КБ флеш-пам’яті для програми (з них 0,5 КБ займає завантажувач), 2 КБ оперативної пам’яті. Плата має 14 цифрових виводів D0…D13 і 6 аналогових входів A0…A5, живлення — 5 В.</p>
+<p>Для інженера програмного забезпечення мікроконтролери — це Інтернет речей, розумні пристрої, автоматизація, тестові стенди для обладнання. Мова програмування Arduino — C++, тож усе, що ви знаєте про змінні, умови й цикли з JavaScript і Python, тут знадобиться. Працюємо в симуляторах <strong>Tinkercad Circuits</strong> і <strong>Wokwi</strong>: схема й програма живуть у браузері, а результат видно так само, як на справжній платі.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Мікроконтролер</strong> — це мікросхема, що містить процесор, пам’ять програми, оперативну пам’ять і порти введення-виведення та виконує одну програму, записану у її флеш-пам’ять.</p>
+<p><strong>Arduino Uno</strong> — це навчальна плата з мікроконтролером ATmega328P, роз’ємом USB і виводами для підключення компонентів.</p>
+<p><strong>Скетч</strong> — це програма для Arduino мовою C++; файл скетча має розширення <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">.ino</code>.</p>
+<p><strong>Вивід</strong> (англ. pin) — це контакт плати, позначений D0…D13 (цифрові) або A0…A5 (аналогові), до якого підключають компоненти.</p>
+<p><strong>Цифровий вихід</strong> — це вивід, на якому програма встановлює один із двох рівнів: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> (5 В) або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> (0 В).</p>
+<p><strong>Світлодіод</strong> — це напівпровідниковий прилад, що світиться, коли струм тече від анода (довша ніжка, «+») до катода (коротша ніжка, «−»).</p>
+<p><strong>Резистор</strong> — це компонент, що обмежує струм у колі; його опір вимірюють в омах (Ом).</p>
+<p><strong>Константа</strong> — це іменоване значення, яке програма не може змінити; у C++ її оголошують зі словом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">const</code>.</p>
+<p><strong>Симулятор</strong> — це програма, яка моделює плату, компоненти й виконання скетча, щоб перевірити схему без справжнього обладнання.</p>
+<h2 id="світлодіод-і-резистор">3. Світлодіод і резистор</h2>
+<h3 id="як-підключити-світлодіод">3.1. Як підключити світлодіод</h3>
+<p>Світлодіод має полярність. Анод (довша ніжка) підключають до виводу плати через резистор, катод (коротша ніжка, на корпусі з боку зрізу) — до GND (загального проводу, «мінуса»). Якщо переплутати ніжки, світлодіод не світиться, але й не ламається.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Схема підключення світлодіода до виводу D13" decoding="async" loading="lazy" src="files/101/fig1.svg" style="width:80.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Схема підключення світлодіода до виводу D13</em></p>
+<p>Без резистора світлодіод підключати не можна: його опір майже нульовий, струм зростає, доки не перегорить світлодіод або вихід мікроконтролера. Для виводу ATmega328P рекомендований струм — до 20 мА, гранично допустимий — 40 мА.</p>
+<p>На платі Arduino Uno вже є світлодіод із резистором, підключений до виводу D13 (на платі — позначка L). Тому перший скетч працює навіть без зовнішньої схеми.</p>
+<h3 id="розрахунок-резистора">3.2. Розрахунок резистора</h3>
+<p>Коли світлодіод світиться, на ньому падає майже стала напруга — <strong>пряма напруга</strong> <em>U</em><sub>F</sub>. Решта напруги з виводу (5 В) припадає на резистор, тож за законом Ома:</p>
+<p style="text-align:center;font-size:1.15em;">
+<i>R</i> = (<i>U</i> − <i>U</i><sub>F</sub>) / <i>I</i>
+</p>
+<p>де <em>U</em> = 5 В — напруга на виводі в стані <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, <em>I</em> — бажаний струм. Типові значення прямої напруги:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Колір світлодіода</th>
+<th>Пряма напруга <em>U</em><sub>F</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>червоний, помаранчевий</td>
+<td>2,0 В</td>
+</tr>
+<tr class="even">
+<td>жовтий</td>
+<td>2,1 В</td>
+</tr>
+<tr class="odd">
+<td>зелений</td>
+<td>2,2 В</td>
+</tr>
+<tr class="even">
+<td>синій, білий</td>
+<td>3,0 В</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Приклад.</strong> Червоний світлодіод, бажаний струм 15 мА: <em>R</em> = (5 − 2,0) / 0,015 = 200 Ом. Резистори випускають рядом стандартних номіналів E12: 100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820 Ом і їхні кратні. Беремо найближчий <strong>більший</strong> номінал — 220 Ом, щоб струм не перевищив бажаного. Справжній струм: (5 − 2,0) / 220 = 13,6 мА — світлодіод світиться яскраво, а вивід працює із запасом.</p>
+<h2 id="перший-скетч-структура-програми">4. Перший скетч: структура програми</h2>
+<h3 id="функції-setup-і-loop">4.1. Функції setup() і loop()</h3>
+<p>Кожен скетч має дві обов’язкові функції. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> виконується один раз після ввімкнення живлення або натискання кнопки скидання. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> виконується знову й знову, доки є живлення. Мікроконтролер не має операційної системи: програма ніколи не «завершується».</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Arduino (C++)</th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">void setup() { … }</code></td>
+<td>код перед циклом</td>
+<td>код перед циклом</td>
+</tr>
+<tr class="even">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">void loop() { … }</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">while True:</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">while (true) { … }</code></td>
+</tr>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(500);</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">time.sleep(0.5)</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">await sleep(500)</code> (власна функція з <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setTimeout</code>)</td>
+</tr>
+<tr class="even">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">const int LED_PIN = 13;</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LED_PIN = 13</code> (лише домовленість)</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">const LED_PIN = 13;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Скетч «Блимання» — перша програма, яку запускають на будь-якій платі:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Блимання: світлодіод на виводі D13 вмикається й вимикається</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// вивід, до якого підключено світлодіод</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span>    <span style="color:#5B6B7C;font-style:italic">// вивід D13 працює як вихід</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> <span style="color:#5B6B7C;font-style:italic">// увімкнути: на виводі 5 В</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span>                  <span style="color:#5B6B7C;font-style:italic">// чекати 500 мс</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  <span style="color:#5B6B7C;font-style:italic">// вимкнути: на виводі 0 В</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span>                  <span style="color:#5B6B7C;font-style:italic">// чекати 500 мс</span></span>
+<span><span>}</span></span></code></pre>
+<p>Три функції Arduino, які він використовує:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Функція</th>
+<th>Що робить</th>
+<th>Приклад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(вивід, режим)</code></td>
+<td>задає режим виводу: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">OUTPUT</code> — вихід</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(13, OUTPUT);</code></td>
+</tr>
+<tr class="even">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(вивід, рівень)</code></td>
+<td>встановлює на виході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> (5 В) або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> (0 В)</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(13, HIGH);</code></td>
+</tr>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(мс)</code></td>
+<td>зупиняє програму на задану кількість мілісекунд</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay(500);</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Симуляція підтверджує: світлодіод світиться 500 мс і 500 мс не світиться, період — 1000 мс. Після компіляції скетч займає 924 байтів флеш-пам’яті з 32 256 доступних і 9 байтів оперативної пам’яті.</p>
+<h3 id="константи-замість-магічних-чисел">4.2. Константи замість «магічних чисел»</h3>
+<p>Номер виводу записано один раз — у константі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LED_PIN</code>. Якщо світлодіод перенести на інший вивід, досить змінити одне число вгорі скетча. Число 13, розкидане по програмі, довелося б шукати й міняти в кількох місцях.</p>
+<p>Правила для констант:</p>
+<ul>
+<li>оголошують на початку скетча, до <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code>: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">const int ІМ’Я = значення;</code>;</li>
+<li>ім’я пишуть великими латинськими літерами з підкресленням: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LED_PIN</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">ON_MS</code>;</li>
+<li><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> — тип «ціле число»; для номерів виводів і пауз до 32 767 мс його досить;</li>
+<li>спроба змінити константу в програмі — помилка компіляції (розділ 8 лекції).</li>
+</ul>
+<h3 id="як-читати-скетч">4.3. Як читати скетч</h3>
+<p>C++ чутливий до регістру: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Delay</code> — різні імена. Кожна інструкція закінчується крапкою з комою, тіло функції береться у фігурні дужки <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">{ }</code>. Коментар починається з <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">//</code> і триває до кінця рядка — компілятор його пропускає, а людині він пояснює, що робить рядок.</p>
+<h2 id="перший-проєкт-у-симуляторі">5. Перший проєкт у симуляторі</h2>
+<h3 id="tinkercad-circuits">5.1. Tinkercad Circuits</h3>
+<p>Tinkercad — безкоштовний симулятор від Autodesk, працює в браузері; назви кнопок нижче — з англомовного інтерфейсу.</p>
+<ol type="1">
+<li>Увійти на tinkercad.com, відкрити <strong>Circuits</strong> і натиснути <strong>Create</strong> → <strong>Circuit</strong>.</li>
+<li>У панелі <strong>Components</strong> знайти й перетягнути на поле <strong>Arduino Uno R3</strong>, <strong>LED</strong> і <strong>Resistor</strong>.</li>
+<li>Виділити резистор і в його властивостях задати опір 220 Ω.</li>
+<li>З’єднати проводами: вивід 13 → резистор → анод світлодіода (зігнута ніжка на зображенні), катод → GND. Колір проводу задають у властивостях — зручно робити «+» червоним, GND — чорним.</li>
+<li>Натиснути <strong>Code</strong>, у списку обрати <strong>Text</strong> (з блоків перейти на текст), вставити скетч.</li>
+<li>Натиснути <strong>Start Simulation</strong>. Світлодіод має блимати. Якщо струм завеликий, Tinkercad показує на світлодіоді знак оклику.</li>
+<li>Для звіту — <strong>Share</strong> → доступ за посиланням; посилання й знімок схеми додають у звіт.</li>
+</ol>
+<h3 id="wokwi">5.2. Wokwi</h3>
+<p>Wokwi (wokwi.com) — симулятор із ширшим набором компонентів і бібліотек; він знадобиться в наступних темах.</p>
+<ol type="1">
+<li>Відкрити wokwi.com і в розділі Arduino обрати <strong>Arduino Uno</strong> — відкриється новий проєкт із файлами <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sketch.ino</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">diagram.json</code>.</li>
+<li>Кнопкою <strong>+</strong> над схемою додати <strong>LED</strong> і <strong>Resistor</strong>; у властивостях резистора задати 220 Ω.</li>
+<li>Клацнути вивід і протягнути провід до іншого виводу. Схема зберігається у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">diagram.json</code> — це текстовий опис компонентів і з’єднань.</li>
+<li>Вставити скетч у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sketch.ino</code> і натиснути зелену кнопку запуску симуляції (трикутник угорі над схемою).</li>
+<li>Для звіту — <strong>Save</strong>, потім <strong>Share</strong>: посилання відкриває проєкт без реєстрації.</li>
+</ol>
+<h2 id="наскрізний-приклад-від-маячка-до-сигналу-sos">6. Наскрізний приклад: від маячка до сигналу SOS</h2>
+<h3 id="маячок">6.1. Маячок</h3>
+<p>Маячок на щоглі не блимає рівномірно: короткий спалах і довга пауза. Підключимо червоний світлодіод із резистором 220 Ом до виводу D8 і винесемо всі параметри в константи:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Маячок: короткий спалах і довга пауза</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// світлодіод — на виводі D8</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ON_MS <span>=</span> <span style="color:#B35C00">200</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// тривалість спалаху, мс</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> OFF_MS <span>=</span> <span style="color:#B35C00">1300</span><span>;</span>       <span style="color:#5B6B7C;font-style:italic">// пауза між спалахами, мс</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> <span style="color:#5B6B7C;font-style:italic">// спалах</span></span>
+<span>  delay<span>(</span>ON_MS<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  <span style="color:#5B6B7C;font-style:italic">// пауза</span></span>
+<span>  delay<span>(</span>OFF_MS<span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції спалах триває 200 мс, пауза — 1300 мс, період — 1500 мс, тобто 40 спалахів на хвилину (рис. 2). Щоб змінити ритм маячка, досить змінити дві константи.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Маячок: стан виводу D8 у симуляції" decoding="async" loading="lazy" src="files/101/fig2.svg" style="width:88.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Маячок: стан виводу D8 у симуляції</em></p>
+<h3 id="азбука-морзе-й-сигнал-sos">6.2. Азбука Морзе й сигнал SOS</h3>
+<p>Азбука Морзе кодує літери короткими й довгими сигналами — крапками й тире. Сигнал лиха SOS: три крапки, три тире, три крапки. Тривалості в азбуці Морзе задають через одну <strong>одиницю часу</strong>:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Елемент</th>
+<th>Тривалість</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>крапка</td>
+<td>1 одиниця</td>
+</tr>
+<tr class="even">
+<td>тире</td>
+<td>3 одиниці</td>
+</tr>
+<tr class="odd">
+<td>пауза між знаками однієї літери</td>
+<td>1 одиниця</td>
+</tr>
+<tr class="even">
+<td>пауза між літерами</td>
+<td>3 одиниці</td>
+</tr>
+<tr class="odd">
+<td>пауза між словами (перед повтором)</td>
+<td>7 одиниць</td>
+</tr>
+</tbody>
+</table></div>
+<p>Фрагмент таблиці азбуки Морзе (латиниця):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Літера</th>
+<th>Код</th>
+<th>Літера</th>
+<th>Код</th>
+<th>Літера</th>
+<th>Код</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>· —</td>
+<td>J</td>
+<td>· — — —</td>
+<td>S</td>
+<td>· · ·</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>— · · ·</td>
+<td>K</td>
+<td>— · —</td>
+<td>T</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>— · — ·</td>
+<td>L</td>
+<td>· — · ·</td>
+<td>U</td>
+<td>· · —</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>— · ·</td>
+<td>M</td>
+<td>— —</td>
+<td>V</td>
+<td>· · · —</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>·</td>
+<td>N</td>
+<td>— ·</td>
+<td>W</td>
+<td>· — —</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>· · — ·</td>
+<td>O</td>
+<td>— — —</td>
+<td>X</td>
+<td>— · · —</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>— — ·</td>
+<td>P</td>
+<td>· — — ·</td>
+<td>Y</td>
+<td>— · — —</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>· · · ·</td>
+<td>Q</td>
+<td>— — · —</td>
+<td>Z</td>
+<td>— — · ·</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>· ·</td>
+<td>R</td>
+<td>· — ·</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Усі тривалості — константи, виражені через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">UNIT</code>. Тоді темп сигналу змінюють одним числом. Кожен рядок скетча вмикає або вимикає світлодіод і одразу чекає (дві інструкції в одному рядку — для наочності):</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Сигнал SOS азбукою Морзе: · · ·  — — —  · · ·</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// світлодіод — на виводі D8</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> UNIT <span>=</span> <span style="color:#B35C00">200</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// одиниця часу, мс</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DOT <span>=</span> UNIT<span>;</span>             <span style="color:#5B6B7C;font-style:italic">// крапка — 1 одиниця</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DASH <span>=</span> <span style="color:#B35C00">3</span> <span>*</span> UNIT<span>;</span>        <span style="color:#5B6B7C;font-style:italic">// тире — 3 одиниці</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> GAP <span>=</span> UNIT<span>;</span>             <span style="color:#5B6B7C;font-style:italic">// пауза між знаками літери — 1</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LETTER_GAP <span>=</span> <span style="color:#B35C00">3</span> <span>*</span> UNIT<span>;</span>  <span style="color:#5B6B7C;font-style:italic">// пауза між літерами — 3</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> WORD_GAP <span>=</span> <span style="color:#B35C00">7</span> <span>*</span> UNIT<span>;</span>    <span style="color:#5B6B7C;font-style:italic">// пауза між словами — 7</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#5B6B7C;font-style:italic">// Літера S: три крапки</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DOT<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>GAP<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DOT<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>GAP<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DOT<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>LETTER_GAP<span>);</span></span>
+<span>  <span style="color:#5B6B7C;font-style:italic">// Літера O: три тире</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DASH<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>GAP<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DASH<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>GAP<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DASH<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>LETTER_GAP<span>);</span></span>
+<span>  <span style="color:#5B6B7C;font-style:italic">// Літера S: три крапки</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DOT<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>GAP<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DOT<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>GAP<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span> delay<span>(</span>DOT<span>);</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span>  delay<span>(</span>WORD_GAP<span>);</span>  <span style="color:#5B6B7C;font-style:italic">// кінець слова</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції одне слово SOS разом із паузою після нього триває 6800 мс — це 34 одиниці по 200 мс (рис. 3): 9 спалахів (3 + 9 + 3 = 15 одиниць), 6 пауз усередині літер (6 одиниць), 2 паузи між літерами (6 одиниць) і пауза між словами (7 одиниць).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 3. Сигнал SOS: стан виводу D8 протягом одного слова" decoding="async" loading="lazy" src="files/101/fig3.svg" style="width:94.0%;max-width:100%;height:auto;"/><br/><em>Рис. 3. Сигнал SOS: стан виводу D8 протягом одного слова</em></p>
+<p>Зверніть увагу на останній знак кожної літери: після нього стоїть не <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">GAP</code>, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LETTER_GAP</code> (або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">WORD_GAP</code> у кінці слова). Саме ці паузи відокремлюють літери, інакше SOS перетворився б на 9 знаків без розділення.</p>
+<h2 id="особливі-випадки">7. Особливі випадки</h2>
+<ul>
+<li><strong>Вивід D13.</strong> На ньому вже є вбудований світлодіод L. Якщо зовнішній світлодіод підключено до D13, блиматимуть обидва — це нормально.</li>
+<li><strong>Виводи D0 і D1.</strong> Через них плата обмінюється даними з комп’ютером (монітор порту). Світлодіод на цих виводах заважатиме завантаженню програми, тому їх не використовують.</li>
+<li><strong>Спалах довший за паузу.</strong> У маячку зазвичай спалах коротший, але бувають ритми, де навпаки. Програма та сама — змінюються лише значення констант.</li>
+<li><strong>Літери лише з тире або лише з крапок</strong> (O, M, T, S, I, H). Між однаковими знаками все одно стоїть пауза в 1 одиницю, інакше три тире зіллються в один довгий спалах.</li>
+<li><strong>Однакові літери поспіль</strong> (наприклад, слово з двох однакових літер). Між ними — пауза між літерами, 3 одиниці.</li>
+<li><strong>Резистор більшого номіналу.</strong> Світлодіод світить трохи тьмяніше, але безпечно; меншого за розрахунок номіналу беруть лише тоді, коли струм не перевищує 20 мА.</li>
+</ul>
+<h2 id="типові-помилки">8. Типові помилки</h2>
+<ul>
+<li><strong>Пропущена крапка з комою.</strong> Компілятор показує помилку на наступному рядку: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e1_semicolon.ino:5:1: error: expected ';' before '}' token</code>. Шукати пропуск треба в рядку перед указаним.</li>
+<li><strong>Неправильний регістр.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e2_case.ino:9:3: error: 'Delay' was not declared in this scope</code> — у C++ <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Delay</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay</code> різні імена. Те саме з <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalwrite</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Output</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">high</code>.</li>
+<li><strong>Спроба змінити константу.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e3_const.ino:10:13: error: assignment of read-only variable 'LED_PIN'</code> — константу задають один раз; якщо значення має змінюватися, константа не підходить (змінні — у наступних темах).</li>
+<li><strong>Забули <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(…, OUTPUT)</code>.</strong> Програма компілюється, але вивід лишається входом: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(HIGH)</code> лише вмикає вбудований підтягувальний резистор 20–50 кОм, і світлодіод ледь жевріє. У симуляції вивід D8 у стані <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> не дає 5 В, а переходить у режим входу з підтягуванням.</li>
+<li><strong>Забули останній <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</strong> Після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(LOW)</code> функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> одразу починається знову й вмикає світлодіод. У симуляції стан <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> триває лише 3,6 мкс проти 500 мс світіння — око бачить світлодіод, що світиться постійно.</li>
+<li><strong>Світлодіод підключено навпаки.</strong> Схема працює, програма правильна, а світла немає — перевірити, що анод (довша ніжка) з’єднано з резистором і виводом, катод — з GND.</li>
+<li><strong>Немає резистора.</strong> Tinkercad позначає світлодіод знаком оклику (струм завеликий); на справжній платі світлодіод або вивід вийде з ладу.</li>
+</ul>
+<h2 id="для-допитливих-що-робить-digitalwrite-усередині">9. Для допитливих: що робить digitalWrite() усередині</h2>
+<p>Виводи ATmega328P об’єднано в порти по 8 біт: D0…D7 — порт D, D8…D13 — порт B, A0…A5 — порт C. Кожним портом керують регістри: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DDRx</code> (напрям: 1 — вихід), <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">PORTx</code> (рівень на виході). Вивід D13 — це біт 5 порту B, тому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(13, OUTPUT)</code> записує 1 у біт 5 регістра <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DDRB</code>, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(13, HIGH)</code> — 1 у біт 5 регістра <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">PORTB</code>.</p>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite()</code> зручна, але повільна: вона за номером виводу шукає порт і біт у таблицях, вимикає ШІМ на цьому виводі й лише потім змінює біт. Порівняємо в симуляції два скетчі, що безперервно перемикають D13:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Те саме через регістри порту B (D13 — біт 5)</span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  DDRB <span>|=</span> <span>(</span><span style="color:#B35C00">1</span> <span>&lt;&lt;</span> DDB5<span>);</span>       <span style="color:#5B6B7C;font-style:italic">// біт 5 регістра DDRB = 1: вивід D13 — вихід</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  PORTB <span>|=</span> <span>(</span><span style="color:#B35C00">1</span> <span>&lt;&lt;</span> PORTB5<span>);</span>    <span style="color:#5B6B7C;font-style:italic">// D13 = HIGH</span></span>
+<span>  PORTB <span>&amp;=</span> <span>~(</span><span style="color:#B35C00">1</span> <span>&lt;&lt;</span> PORTB5<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// D13 = LOW</span></span>
+<span><span>}</span></span></code></pre>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Спосіб</th>
+<th>Тривалість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code></th>
+<th>Період перемикання</th>
+<th>Розмір програми</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite()</code></td>
+<td>3,187 мкс</td>
+<td>6,75 мкс</td>
+<td>734 байтів</td>
+</tr>
+<tr class="even">
+<td>регістр <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">PORTB</code></td>
+<td>0,125 мкс</td>
+<td>0,438 мкс</td>
+<td>450 байтів</td>
+</tr>
+</tbody>
+</table></div>
+<p>Через регістр вивід перемикається приблизно в 25 разів швидше. Для світлодіода різниця непомітна, тому в курсі використовуємо <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite()</code>: код зрозуміліший і переноситься на інші плати. Регістри знадобляться там, де важать мікросекунди.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Мікроконтролер виконує одну програму-скетч: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> один раз налаштовує виводи, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> повторює дії, доки є живлення. Світлодіод підключають до цифрового виходу через резистор, розрахований за законом Ома: для червоного світлодіода й струму 15 мА — 220 Ом. Константи роблять скетч гнучким: ритм маячка й темп азбуки Морзе змінюють одним числом. Симуляція підтвердила, що слово SOS із паузою займає 34 одиниці часу — 6800 мс при одиниці 200 мс.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чим мікроконтролер відрізняється від процесора звичайного комп’ютера і чому програма мікроконтролера ніколи не завершується?</li>
+<li>Чому світлодіод не можна підключати до виводу без резистора і чому номінал резистора округлюють угору?</li>
+<li>Порівняйте функції <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>: що з того, що робить скетч «Маячок», можна перенести з однієї в іншу і що від цього зміниться?</li>
+<li>Чому тривалості в скетчі SOS задано константами через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">UNIT</code>, а не числами 200, 600 і 1400 у кожному рядку?</li>
+<li>Світлодіод у симуляції світиться постійно, хоча в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> є <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite(LED_PIN, LOW)</code>. Які дві причини це можуть пояснити і як їх перевірити?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Мікроконтролер</strong> — мікросхема з процесором, пам’яттю й портами введення-виведення, що виконує одну програму.</li>
+<li><strong>Скетч</strong> — програма для Arduino мовою C++ у файлі з розширенням .ino.</li>
+<li><strong>Вивід</strong> — контакт плати, до якого підключають компоненти.</li>
+<li><strong>Цифровий вихід</strong> — вивід, на якому програма встановлює рівень HIGH (5 В) або LOW (0 В).</li>
+<li><strong>Світлодіод</strong> — напівпровідниковий прилад, що світиться, коли струм тече від анода до катода.</li>
+<li><strong>Резистор</strong> — компонент, що обмежує струм у колі.</li>
+<li><strong>Константа</strong> — іменоване значення, яке програма не може змінити.</li>
+<li><strong>Симулятор</strong> — програма, що моделює плату, компоненти й виконання скетча.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 7–36, 81–95.</li>
+</ol>
+<!-- -->
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 9–61, 68–82.</li>
+</ol>
+<!-- -->
+<ol start="5" style="counter-reset:list-item 4" type="1">
+<li>Технології Інтернету речей в управлінні пристроями на мікроконтролерах : навч. посіб. / І. Ш. Невлюдов, В. А. Андрусевич, С. П. Новоселов, О. Г. Резніченко. Харків : ХНУРЕ, 2023. 214 с. ISBN 978-966-659-364-4. DOI: https://doi.org/10.30837/978-966-659-364-4. С. 17–38.</li>
+</ol>
+<!-- -->
+<ol start="6" style="counter-reset:list-item 5" type="1">
+<li>Бучма І. М. Проєктування та програмування мікропроцесорних пристроїв автоматики : навч. посіб. Львів : Видавець Марченко Т. В., 2026. 161 с. ISBN 978-617-8682-05-7. С. 83–97.</li>
+</ol>
+<!-- -->
+<ol start="9" style="counter-reset:list-item 8" type="1">
+<li>Крамар С. С. Arduino для вчителя інформатики: віртуальне моделювання та програмування в TinkerCad : практ. посіб. Київ : ІЦО НАПН України, 2025. 71 с. ISBN 978-617-8330-51-4. URL: https://lib.iitta.gov.ua/id/eprint/745320/. С. 15–24, 40–44, 57–58.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; Circuits // Tinkercad. URL: https://www.tinkercad.com/circuits; Wokwi Docs. URL: https://docs.wokwi.com/.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        <span></span>
+        
+        <a href="laboratorna-robota-01-svitlodiod-tsyfrovyi-vykhid.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #01. Світлодіод: цифровий вихід</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/102/PMK-01-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #01. Світлодіод: цифровий вихід (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>113 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/103/PMK-01-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #01. Світлодіод: цифровий вихід</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>204 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-01-svitlodiod-tsyfrovyi-vykhid.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #01. Світлодіод: цифровий вихід</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-01.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #01</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-01.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #01</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

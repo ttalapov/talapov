@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #06. Повна вартість володіння (TCO) ІТ-інфраструктурою — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #06. Повна вартість володіння (TCO) ІТ-інфраструктурою Мета і завдання лекції …">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s07" class="hover:text-accent">Тема #06. Повна вартість володіння (TCO) ІТ-інфраструктурою</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #06. Повна вартість володіння (TCO) ІТ-інфраструктурою</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811319/EPV-06-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-06.-повна-вартість-володіння-tco-іт-інфраструктурою">Тема #06. Повна вартість володіння (TCO) ІТ-інфраструктурою</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із поняттям повної вартості володіння (TCO) як способом порівнювати ІТ-рішення за всіма витратами, а не лише за ціною покупки; навчити розрізняти капітальні й операційні, прямі й приховані витрати, оцінювати витрати на електроенергію, адміністрування й простої, розраховувати амортизацію обладнання, TCO без дисконтування і за приведеною вартістю, знаходити масштаб, за якого рішення змінюється, і виконувати ці розрахунки в MS Excel.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття TCO, капітальних і операційних, прямих і прихованих витрат, коефіцієнта PUE, доступності, амортизації, первісної й ліквідаційної вартості; формули витрат на електроенергію, втрат від простоїв, прямолінійної амортизації й точки рівноваги масштабу; <strong>вміти</strong>: складати повний перелік статей TCO для власного сервера й хмари, розраховувати TCO без дисконтування і за приведеною вартістю, визначати частку прихованих витрат, знаходити кількість клієнтів, за якої варіанти рівноцінні, і обґрунтовувати рекомендацію з урахуванням нефінансових факторів.</p>
+<hr/>
+<h2 id="вступ-звідки-взялося-поняття-tco">1. Вступ: звідки взялося поняття TCO</h2>
+<p>У Темі #05 студія, що розробляє бот запису до салонів краси, обирала інфраструктуру на 4 роки і порівняла лише ціну сервера та оренди. Власний сервер коштував 6 000 $ плюс приблизно 1 000 $ на рік на «обслуговування», хмара — 2 800 $ на рік. За ставки 15% приведена вартість вийшла 8 855 $ для сервера і 7 994 $ для хмари: різниця лише 861 $. Але сервер треба живити, охолоджувати, налаштовувати, оновлювати, резервувати й ремонтувати, а коли він зупиняється, бізнес втрачає гроші. Жодної з цих витрат немає в рахунку постачальника.</p>
+<p>Поняття <strong>повної вартості володіння</strong> (TCO, Total Cost of Ownership) поширилося наприкінці 1980-х років завдяки аналітичній компанії Gartner. Її дослідження показали, що утримання персонального комп’ютера в компанії за кілька років обходиться в рази дорожче за його ціну: підтримка, навчання, простої й адміністрування переважують покупку. Відтоді TCO — стандартний спосіб порівнювати ІТ-рішення.</p>
+<p>Фахівцеві з комп’ютерної інженерії TCO потрібна в типових задачах:</p>
+<ul>
+<li><strong>власний сервер чи хмара</strong> для вебзастосунку, бази даних, резервних копій;</li>
+<li><strong>оновлення парку комп’ютерів</strong>: купити нові, продовжити строк служби старих чи взяти в оренду;</li>
+<li><strong>вибір мережевого обладнання</strong>: дешевий комутатор із частими збоями чи дорожчий із гарантією й віддаленим керуванням;</li>
+<li><strong>ліцензійне чи відкрите програмне забезпечення</strong>: ліцензії проти витрат на налаштування й підтримку.</li>
+</ul>
+<p>Тема продовжує Тему #05: там ми навчилися дисконтувати грошові потоки, тут застосуємо дисконтування до витрат. А точка рівноваги масштабу в розділі 8 використовує ту саму логіку, що й точка беззбитковості з Теми #04.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Повна вартість володіння</strong> (TCO, Total Cost of Ownership) — це сума всіх витрат на ІТ-рішення за весь строк його використання: від покупки й налаштування до продажу чи утилізації.</p>
+<p><strong>Капітальні витрати</strong> (CapEx, capital expenditure) — це разові вкладення на старті: обладнання, ліцензії, встановлення, міграція.</p>
+<p><strong>Операційні витрати</strong> (OpEx, operating expenditure) — це регулярні платежі протягом усього строку: електроенергія, оренда, зарплата, підписки, зв’язок.</p>
+<p><strong>Прямі витрати</strong> — це витрати, які видно в рахунках: покупка, оренда, тариф. <strong>Приховані (непрямі) витрати</strong> — це витрати, які не мають окремого рахунку, але реальні: час адміністратора, простої, навчання персоналу.</p>
+<p><strong>Коефіцієнт ефективності використання енергії</strong> (PUE, Power Usage Effectiveness) — це відношення загального енергоспоживання серверного приміщення до споживання самого ІТ-обладнання. PUE = 1,5 означає, що на кожну кіловат-годину сервера ще 0,5 кВт·год витрачають охолодження й джерела безперебійного живлення.</p>
+<p><strong>Доступність</strong> <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> — це частка часу, коли система працює й доступна користувачам. Її задають у відсотках («дев’ятками»): 99,5%, 99,9%, 99,95%.</p>
+<p><strong>Амортизація</strong> — це розподіл вартості обладнання між роками його корисного використання в бухгалтерському обліку.</p>
+<p><strong>Первісна вартість</strong> — це ціна обладнання разом із доставкою, встановленням і налаштуванням. <strong>Ліквідаційна (залишкова) вартість</strong> — це сума, за яку обладнання можна продати наприкінці строку використання.</p>
+<p><strong>Строк корисного використання</strong> <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — це кількість років, протягом яких обладнання планують використовувати.</p>
+<p><strong>Точка рівноваги масштабу</strong> <img alt="N^*" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f1b4595b99d.svg" style="height:1.565ex;vertical-align:0ex;"/> — це кількість клієнтів (обсяг навантаження), за якої два варіанти інфраструктури коштують однаково.</p>
+<h2 id="модель-tco-і-наскрізний-приклад">3. Модель TCO і наскрізний приклад</h2>
+<h3 id="структура-витрат">3.1. Структура витрат</h3>
+<p>Витрати групують за двома ознаками: за часом (капітальні чи операційні) і за видимістю (прямі чи приховані). Для двох варіантів інфраструктури статті такі:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Група</th>
+<th>А: власний сервер</th>
+<th>Б: хмара</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Капітальні</td>
+<td>сервер, встановлення й налаштування</td>
+<td>міграція (перенесення системи)</td>
+</tr>
+<tr class="even">
+<td>Прямі операційні</td>
+<td>електроенергія, інтернет зі статичною IP-адресою, ремонт і запчастини</td>
+<td>оренда, трафік</td>
+</tr>
+<tr class="odd">
+<td>Приховані</td>
+<td>адміністрування, резервне копіювання, простої</td>
+<td>адміністрування, резервне копіювання, простої</td>
+</tr>
+<tr class="even">
+<td>Кінець строку</td>
+<td>продаж або утилізація (ліквідаційна вартість)</td>
+<td>перенесення даних до іншого постачальника</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="формула-tco">3.2. Формула TCO</h3>
+<p>Без дисконтування TCO — це капітальні витрати плюс операційні витрати всіх років мінус ліквідаційна вартість:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="TCO = C_0 + \sum_{t=1}^{n} O_t - S" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f0beb05e298.svg" style="height:6.354ex;vertical-align:-2.819ex;"/></span></p>
+<p>де <img alt="C_0" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f8a30a41703.svg" style="height:1.97ex;vertical-align:-0.375ex;"/> — капітальні витрати, <img alt="O_t" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fd7e6fbc4bb.svg" style="height:1.95ex;vertical-align:-0.357ex;"/> — операційні витрати року <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/>, <img alt="S" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f3f7d7ab548.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> — ліквідаційна вартість наприкінці строку <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>.</p>
+<p>Щоб порівняти варіанти з різним розподілом витрат у часі, кожну суму дисконтують за ставкою <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, як у розрахунку NPV (Тема #05):</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="TCO_{PV} = C_0 + \sum_{t=1}^{n} \frac{O_t}{(1+r)^t} - \frac{S}{(1+r)^n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f4fff88e95e.svg" style="height:6.354ex;vertical-align:-2.819ex;"/></span></p>
+<p>Якщо операційні витрати щороку однакові (<img alt="O_t = O" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f3ebcccd62b.svg" style="height:1.95ex;vertical-align:-0.357ex;"/>), суму зручно рахувати через <strong>коефіцієнт ануїтету</strong> <img alt="a_n = \sum_{t=1}^{n} (1+r)^{-t}" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fb8f68b737f.svg" style="height:2.6ex;vertical-align:-0.777ex;"/>: тоді <img alt="TCO_{PV} = C_0 + O \cdot a_n - S \cdot (1+r)^{-n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fbe86667f31.svg" style="height:2.32ex;vertical-align:-0.566ex;"/>.</p>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Скласти перелік статей витрат обох варіантів: капітальні, прямі й приховані операційні, ліквідаційна вартість.</li>
+<li>Оцінити річні приховані витрати за формулами розділу 5 і підсумувати річні витрати кожного варіанта.</li>
+<li>Розрахувати TCO без дисконтування і приведену вартість за однаковий строк <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>.</li>
+<li>Розрахувати середньорічні витрати й точку рівноваги масштабу (розділ 8).</li>
+<li>Сформулювати рекомендацію з урахуванням нефінансових факторів (розділ 10).</li>
+</ol>
+<h3 id="наскрізний-приклад-інфраструктура-для-бота-запису">3.3. Наскрізний приклад: інфраструктура для бота запису</h3>
+<p>Студія має 200 клієнтів-салонів і обирає інфраструктуру на <img alt="n = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f570dfa09e8.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> роки за ставки дисконтування <img alt="r = 15%" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f11a453d810.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>.</p>
+<ul>
+<li><strong>Варіант А — власний сервер в офісі:</strong> ціна 6 000 $, встановлення й налаштування 400 $, через 4 роки його можна продати за 600 $. Сервер витримує до 800 клієнтів.</li>
+<li><strong>Варіант Б — хмара:</strong> оренда 1 000 $ на рік плюс 9 $ за кожного клієнта (за 200 клієнтів — 2 800 $ на рік), міграція 200 $.</li>
+</ul>
+<p>Тарифи й ставки в прикладі — навчальні припущення; для реального розрахунку їх беруть із договорів і статистики компанії. Потрібно з’ясувати, який варіант дешевший за повною вартістю і за якого масштабу рішення зміниться.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<ol type="1">
+<li><strong>Ціна покупки — лише видима частина витрат.</strong> Для обладнання, яке працює кілька років, експлуатаційні витрати зазвичай перевищують ціну покупки.</li>
+<li><strong>Приховані витрати оцінюють, а не ігнорують.</strong> Відсутність рахунку не означає нульових витрат: години праці множать на ставку, години простою — на втрати бізнесу.</li>
+<li><strong>Варіанти порівнюють за однаковий строк і за приведеною вартістю.</strong> Гроші, сплачені на старті, дорожчі за ті самі гроші через чотири роки, тож без дисконтування вигляд мають кращий варіанти з великими капітальними витратами.</li>
+<li><strong>Амортизація — не грошовий потік.</strong> У розрахунку TCO за грошовими потоками покупку записують у рік 0, а ліквідаційну вартість — у рік продажу; амортизацію використовують для порівняння середньорічних витрат.</li>
+<li><strong>Постійні й змінні витрати визначають, як рішення залежить від масштабу.</strong> Витрати власного сервера майже не залежать від кількості клієнтів (у межах його потужності), а оренда хмари зростає з навантаженням.</li>
+<li><strong>TCO не враховує все.</strong> Масштабування, контроль над даними, вимоги закону й компетенції команди впливають на рішення поряд із грошима.</li>
+</ol>
+<h2 id="оцінювання-прихованих-витрат">5. Оцінювання прихованих витрат</h2>
+<h3 id="електроенергія-з-охолодженням">5.1. Електроенергія з охолодженням</h3>
+<p>Річні витрати на електроенергію:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="E = P \cdot 8760 \cdot PUE \cdot T" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f8a86d0f5ba.svg" style="height:1.731ex;vertical-align:-0.186ex;"/></span></p>
+<p>де <img alt="P" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f538dfd185b.svg" style="height:1.545ex;vertical-align:0ex;"/> — середня потужність сервера, кВт; 8 760 — кількість годин у році; <img alt="T" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f93f17c4772.svg" style="height:1.532ex;vertical-align:0ex;"/> — тариф, $/кВт·год.</p>
+<p><strong>Приклад.</strong> Сервер споживає в середньому 400 Вт: <img alt="0{,}4 \cdot 8760 = 3\,504" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f43a64e2786.svg" style="height:1.971ex;vertical-align:-0.439ex;"/> кВт·год на рік. З охолодженням (<img alt="PUE = 1{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f12c95c4f95.svg" style="height:1.984ex;vertical-align:-0.439ex;"/>) — <img alt="5\,256" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f7fe8cf2f38.svg" style="height:1.557ex;vertical-align:-0.05ex;"/> кВт·год. За тарифу 0,15 $/кВт·год:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="E = 0{,}4 \cdot 8760 \cdot 1{,}5 \cdot 0{,}15 \approx 788" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f096e008a0a.svg" style="height:1.977ex;vertical-align:-0.439ex;"/></span></p>
+<p>тобто 788 $ на рік. Хмарний постачальник включає електроенергію в оренду.</p>
+<h3 id="адміністрування">5.2. Адміністрування</h3>
+<p>Власний сервер потребує оновлень, моніторингу, реагування на збої: приблизно 4 години на місяць. За ставки 20 $/год це <img alt="4 \cdot 12 \cdot 20 = 960" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f781d151017.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $ на рік. У хмарі частину роботи виконує постачальник, і досить приблизно 1 години на місяць: 240 $ на рік. Годину власного працівника рахують за повною вартістю: зарплата разом із податками.</p>
+<h3 id="простої">5.3. Простої</h3>
+<p>Річні втрати від простоїв:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="D = (1 - A) \cdot 8760 \cdot c" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f8a7cd516a3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></span></p>
+<p>де <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> — доступність, <img alt="c" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fb5a9af7b13.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — втрати бізнесу за годину простою, $.</p>
+<p><strong>Приклад.</strong> Доступність 99,5% звучить надійно, але означає <img alt="(1 - 0{,}995) \cdot 8760 = 43{,}8" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f456c43711a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> години простою на рік. Хмарний постачальник гарантує 99,95%, тобто 4,4 години. Якщо година простою коштує студії 20 $ (салони не можуть записувати клієнтів, частина клієнтів іде до конкурентів), то простої обходяться в 876 $ на рік для власного сервера і 88 $ для хмари.</p>
+<p>Скільки означають «дев’ятки»:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Доступність</th>
+<th style="text-align: right;">Простій за рік</th>
+<th style="text-align: right;">Простій за місяць</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>99,00%</td>
+<td style="text-align: right;">87,6 год</td>
+<td style="text-align: right;">7,3 год</td>
+</tr>
+<tr class="even">
+<td>99,5%</td>
+<td style="text-align: right;">43,8 год</td>
+<td style="text-align: right;">3,7 год</td>
+</tr>
+<tr class="odd">
+<td>99,9%</td>
+<td style="text-align: right;">8,8 год</td>
+<td style="text-align: right;">44 хв</td>
+</tr>
+<tr class="even">
+<td>99,95%</td>
+<td style="text-align: right;">4,4 год</td>
+<td style="text-align: right;">22 хв</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="резервне-копіювання-звязок-і-ремонт">5.4. Резервне копіювання, зв’язок і ремонт</h3>
+<p>Для власного сервера потрібні окремий диск і копія поза офісом (200 $ на рік), інтернет зі статичною IP-адресою (300 $) і запас на ремонт і запчастини (300 $). У хмарі резервні копії коштують 120 $ на рік, трафік — ще 120 $. Річні витрати обох варіантів:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стаття</th>
+<th style="text-align: right;">А: власний сервер, $ на рік</th>
+<th style="text-align: right;">Б: хмара, $ на рік</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Електроенергія з охолодженням</td>
+<td style="text-align: right;">788</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>Інтернет зі статичною IP-адресою</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>Оренда хмари</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2 800</td>
+</tr>
+<tr class="even">
+<td>Трафік</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td>Адміністрування</td>
+<td style="text-align: right;">960</td>
+<td style="text-align: right;">240</td>
+</tr>
+<tr class="even">
+<td>Резервне копіювання</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td>Простої</td>
+<td style="text-align: right;">876</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr class="even">
+<td>Ремонт і запчастини</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td><strong>Разом за рік</strong></td>
+<td style="text-align: right;"><strong>3 424</strong></td>
+<td style="text-align: right;"><strong>3 368</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="амортизація-обладнання">6. Амортизація обладнання</h2>
+<p>Сервер купують один раз, а використовують кілька років. Тому в обліку його вартість не списують одразу, а розподіляють на весь строк корисного використання. Річна амортизація <strong>прямолінійним методом</strong>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="a = \frac{C_0 - S}{n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f37583e23c0.svg" style="height:4.701ex;vertical-align:-1.577ex;"/></span></p>
+<p>де <img alt="C_0" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f8a30a41703.svg" style="height:1.97ex;vertical-align:-0.375ex;"/> — первісна вартість, <img alt="S" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f3f7d7ab548.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> — ліквідаційна вартість, <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — строк корисного використання, років.</p>
+<p><strong>Приклад.</strong> Первісна вартість сервера: 6 000 $ + 400 $ на встановлення й налаштування = 6 400 $. Через 4 роки його можна продати за 600 $. Річна амортизація:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="a = \frac{ 6\,400 - 600 }{ 4 } = 1\,450" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f2d542bef10.svg" style="height:4.613ex;vertical-align:-1.552ex;"/></span></p>
+<p>тобто 1 450 $ на рік.</p>
+<p>Амортизація — не платіж. Гроші за сервер сплачено на старті, а амортизація лише розподіляє цю суму між роками в обліку й впливає на податок на прибуток. Крім прямолінійного, існують прискорені методи (зменшення залишкової вартості, кумулятивний), які списують більшу частину вартості в перші роки. Для комп’ютерної техніки це логічно: вона швидко застаріває.</p>
+<h2 id="tco-сервера-і-хмари-за-4-роки">7. TCO сервера і хмари за 4 роки</h2>
+<h3 id="зведена-таблиця">7.1. Зведена таблиця</h3>
+<p>Зведемо всі витрати студії з 200 клієнтами за 4 роки:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стаття</th>
+<th style="text-align: right;">А: власний сервер, $</th>
+<th style="text-align: right;">Б: хмара, $</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Покупка сервера / оренда хмари</td>
+<td style="text-align: right;">6 000</td>
+<td style="text-align: right;">11 200</td>
+</tr>
+<tr class="even">
+<td>Встановлення й налаштування / міграція</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="odd">
+<td>Електроенергія з охолодженням</td>
+<td style="text-align: right;">3 152</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>Інтернет зі статичною IP-адресою / трафік</td>
+<td style="text-align: right;">1 200</td>
+<td style="text-align: right;">480</td>
+</tr>
+<tr class="odd">
+<td>Адміністрування</td>
+<td style="text-align: right;">3 840</td>
+<td style="text-align: right;">960</td>
+</tr>
+<tr class="even">
+<td>Резервне копіювання</td>
+<td style="text-align: right;">800</td>
+<td style="text-align: right;">480</td>
+</tr>
+<tr class="odd">
+<td>Простої</td>
+<td style="text-align: right;">3 504</td>
+<td style="text-align: right;">352</td>
+</tr>
+<tr class="even">
+<td>Ремонт і запчастини</td>
+<td style="text-align: right;">1 200</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>Залишкова вартість (продаж через 4 роки)</td>
+<td style="text-align: right;">−600</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td><strong>TCO без дисконтування</strong></td>
+<td style="text-align: right;"><strong>19 496</strong></td>
+<td style="text-align: right;"><strong>13 672</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>TCO, приведена вартість при 15%</strong></td>
+<td style="text-align: right;"><strong>15 832</strong></td>
+<td style="text-align: right;"><strong>9 816</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>TCO без дисконтування: для сервера <img alt="6\,400 + 4 \cdot 3\,424 - 600 = 19\,496" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f4543f5fdb2.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $, для хмари <img alt="200 + 4 \cdot 3\,368 = 13\,672" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f46861f67a1.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $.</p>
+<h3 id="приведена-вартість">7.2. Приведена вартість</h3>
+<p>Щорічні витрати: А — 3 424 $, Б — 3 368 $. Коефіцієнт ануїтету за 4 роки при 15% дорівнює <img alt="a_4 = 2{,}855" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f703d306b57.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>, коефіцієнт дисконтування четвертого року — <img alt="0{,}572" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f079c4583a1.svg" style="height:1.968ex;vertical-align:-0.439ex;"/>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="TCO_{PV}^{A} = 6\,400 + 3\,424 \cdot 2{,}855 - 600 \cdot 0{,}572 \approx 15\,832" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/faf1a6c9a75.svg" style="height:2.681ex;vertical-align:-0.601ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="TCO_{PV}^{B} = 200 + 3\,368 \cdot 2{,}855 \approx 9\,816" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f04e27b16b7.svg" style="height:2.628ex;vertical-align:-0.601ex;"/></span></p>
+<p>Хмара дешевша на 6 016 $ у сьогоднішніх грошах. Без TCO різниця здавалася 861 $.</p>
+<h3 id="айсберг-витрат">7.3. Айсберг витрат</h3>
+<p>Розділимо витрати на видимі (покупка сервера або оренда хмари) і приховані (усе інше, рис. 1).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Видимі та приховані витрати за 4 роки без дисконтування, $" decoding="async" loading="lazy" src="files/811318/fig1.svg" style="width:96.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Видимі та приховані витрати за 4 роки без дисконтування, $</em></p>
+<p>У власного сервера 69% повної вартості не видно в ціні покупки, у хмари — лише 18%. Ціна покупки становить лише 31% TCO сервера. Щорічні витрати сервера в Темі #05 оцінювали в 1 000 $, а насправді вони в 3,4 раза більші: 3 424 $.</p>
+<h2 id="масштаб-і-точка-рівноваги">8. Масштаб і точка рівноваги</h2>
+<p>Оренда хмари залежить від навантаження: що більше клієнтів, то більше обчислювальних ресурсів і то дорожча оренда. Витрати власного сервера майже не залежать від кількості клієнтів, поки він справляється з навантаженням. Тому варіанти порівнюють за <strong>середньорічними витратами</strong>: амортизація плюс щорічні витрати.</p>
+<ul>
+<li>А: <img alt="1\,450 + 3\,424 = 4\,874" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f091a59d0d0.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $ на рік за будь-якої кількості клієнтів до 800.</li>
+<li>Б: міграція, розподілена на 4 роки (50 $), плюс адміністрування, копіювання, простої й трафік (240 + 120 + 88 + 120 = 618 $), плюс оренда 1 000 + 9N: усього <img alt="1\,618 + 9N" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f0649acc555.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> $ на рік.</li>
+</ul>
+<p>Варіанти коштують однаково, коли <img alt="1\,618 + 9N = 4\,874" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f893169e234.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="N^* = \frac{ 4\,874 - 1\,618 }{ 9 } \approx 361{,}8" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f36d339e199.svg" style="height:4.663ex;vertical-align:-1.602ex;"/></span></p>
+<p>тобто приблизно 362 клієнти (рис. 2). Загальна формула: <img alt="N^* = (C_A - F_B) / v_B" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f088372fa4b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, де <img alt="C_A" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f365def8af0.svg" style="height:1.94ex;vertical-align:-0.345ex;"/> — середньорічні витрати сервера, <img alt="F_B" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fd447991379.svg" style="height:1.878ex;vertical-align:-0.339ex;"/> — постійна частина середньорічних витрат хмари, <img alt="v_B" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdae7743541.svg" style="height:1.342ex;vertical-align:-0.339ex;"/> — плата за одного клієнта. Це та сама логіка, що й у точці беззбитковості (Тема #04): постійні витрати одного варіанта проти змінних витрат іншого.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Середньорічні витрати на інфраструктуру залежно від кількості клієнтів, $" decoding="async" loading="lazy" src="files/811318/fig2.svg" style="width:90.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Середньорічні витрати на інфраструктуру залежно від кількості клієнтів, $</em></p>
+<p><strong>Висновок.</strong> Для студії з 200 клієнтами хмара вигідніша: 3 418 $ на рік проти 4 874 $. Якщо продукт зросте понад 362 клієнти, власний сервер стане дешевшим, і розрахунок варто повторити. Великі компанії зі стабільно високим навантаженням іноді переносять системи з хмари назад на власні сервери саме з цієї причини.</p>
+<h2 id="розрахунок-tco-в-ms-excel">9. Розрахунок TCO в MS Excel</h2>
+<h3 id="аркуш-припущень-і-таблиця-витрат">9.1. Аркуш припущень і таблиця витрат</h3>
+<p>Модель будують так, щоб зміна будь-якого припущення автоматично змінювала результат.</p>
+<ol type="1">
+<li>На аркуші «Припущення» в стовпці B записати всі вихідні дані з підписами в стовпці A: строк <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> (B2), ставку <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> (B3), кількість клієнтів <img alt="N" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f50885f9360.svg" style="height:1.545ex;vertical-align:0ex;"/> (B4), потужність у кВт (B5), PUE (B6), тариф (B7), години адміністрування на місяць для А і Б (B8, B9), ставку (B10), доступність А і Б (B11, B12), вартість години простою (B13) тощо. Відсотки вводять у форматі «Відсотки»: 99,5%, а не 99,5.</li>
+<li>На аркуші «TCO» розрахувати річні статті формулами з посиланнями на припущення: електроенергія <code>=ROUND(Припущення!B5*8760*Припущення!B6*Припущення!B7;0)</code>, адміністрування сервера <code>=Припущення!B8*12*Припущення!B10</code>, простої сервера <code>=ROUND((1-Припущення!B11)*8760*Припущення!B13;0)</code>.</li>
+<li>Підсумувати річні витрати кожного варіанта функцією <code>SUM</code> і розрахувати TCO без дисконтування: капітальні витрати + <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> × річні витрати − ліквідаційна вартість.</li>
+</ol>
+<p>Функція <code>ROUND</code> округлює статті до цілих доларів, як у лекції. Роздільник аргументів у функціях — крапка з комою «;» (для української локалі).</p>
+<h3 id="приведена-вартість-і-точка-рівноваги">9.2. Приведена вартість і точка рівноваги</h3>
+<ol type="1">
+<li>Записати грошові потоки витрат по роках: рік 0 — капітальні витрати, роки 1…<img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — річні витрати, у році <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> відняти ліквідаційну вартість.</li>
+<li>Приведена вартість: <code>=B20+NPV(Припущення!B3;C20:F20)</code>, де B20 — рік 0, C20:F20 — роки 1–4. Функція <code>NPV</code> дисконтує потоки починаючи з першого року, тому рік 0 додають окремо.</li>
+<li>Перевірити через коефіцієнт ануїтету: <code>=PV(Припущення!B3;Припущення!B2;-річні_витрати)</code> дає приведену вартість однакових щорічних витрат.</li>
+<li>Середньорічні витрати сервера: амортизація <code>=(капітальні-ліквідаційна)/n</code> плюс річні витрати. Точка рівноваги: <code>=(C_A-F_B)/v</code>. Те саме можна знайти інструментом «Аналіз «що як»» → «Підбір параметра»: установити в клітинці різниці середньорічних витрат значення 0, змінюючи клітинку з кількістю клієнтів.</li>
+</ol>
+<h3 id="графік">9.3. Графік</h3>
+<ol type="1">
+<li>Побудувати таблицю: у стовпці A — кількість клієнтів від 0 до 800 з кроком 50, у B — середньорічні витрати сервера (стала), у C — хмари (<img alt="1\,618 + 9N" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f0649acc555.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>).</li>
+<li>Вставлення → Діаграми → Точкова з прямими лініями. Точка перетину ліній — <img alt="N^*" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f1b4595b99d.svg" style="height:1.565ex;vertical-align:0ex;"/>.</li>
+<li>Підписати осі й додати назву діаграми, щоб графік читався без пояснень.</li>
+</ol>
+<h2 id="особливі-випадки">10. Особливі випадки</h2>
+<p><strong>Масштаб уже перевищує точку рівноваги.</strong> Якщо поточна кількість клієнтів більша за <img alt="N^*" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f1b4595b99d.svg" style="height:1.565ex;vertical-align:0ex;"/>, власний сервер дешевший уже зараз. Тоді рекомендація протилежна прикладу, але варто перевірити, чи сервер витримає подальше зростання.</p>
+<p><strong>Точка рівноваги за межами потужності сервера.</strong> Якщо <img alt="N^*" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f1b4595b99d.svg" style="height:1.565ex;vertical-align:0ex;"/> більша за кількість клієнтів, яку витримує сервер, то в межах його потужності хмара дешевша завжди: щоб обслужити більше клієнтів, довелося б купити другий сервер, і розрахунок треба повторити з новими капітальними витратами.</p>
+<p><strong>TCO без дисконтування і приведена вартість дають різні висновки.</strong> Власний сервер вимагає більших витрат на старті, а хмара розподіляє їх у часі. Дисконтування зменшує вагу майбутніх витрат, тож за приведеною вартістю хмара виглядає вигідніше, ніж без дисконтування. Рішення ухвалюють за приведеною вартістю.</p>
+<p><strong>Різні строки служби.</strong> Якщо сервер служить 5 років, а договір із хмарою — 3 роки, TCO за різні строки порівнювати не можна. Порівнюють середньорічні витрати або TCO за однаковий горизонт.</p>
+<p><strong>Нульова ліквідаційна вартість.</strong> Якщо обладнання не планують продавати, <img alt="S = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811318/f931595a9af.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>, і вся первісна вартість переходить в амортизацію.</p>
+<p><strong>Нефінансові фактори.</strong> TCO відповідає на питання «скільки коштує», але рішення залежить і від чинників, які важко перевести в гроші:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Фактор</th>
+<th>Що враховують</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Масштабування</td>
+<td>хмару можна розширити за хвилини, новий сервер треба купити, доставити й налаштувати</td>
+</tr>
+<tr class="even">
+<td>Контроль і безпека</td>
+<td>на власному сервері компанія повністю контролює дані, але й сама відповідає за їх захист</td>
+</tr>
+<tr class="odd">
+<td>Вимоги до розміщення даних</td>
+<td>закон або договір із клієнтом може вимагати, щоб дані зберігалися в певній країні</td>
+</tr>
+<tr class="even">
+<td>Залежність від постачальника</td>
+<td>перенести систему з однієї хмари в іншу може бути дорого (vendor lock-in)</td>
+</tr>
+<tr class="odd">
+<td>Компетенції команди</td>
+<td>власний сервер потребує людини, яка вміє його адмініструвати й відновлювати після збою</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="типові-помилки">11. Типові помилки</h2>
+<ul>
+<li><strong>Порівнюють лише ціну покупки й оренди.</strong> У прикладі різниця виходить 861 $ замість 6 016 $. Складайте повний перелік статей TCO.</li>
+<li><strong>Не враховують час власних працівників.</strong> Пропущено 3 840 $ адміністрування сервера за 4 роки. Години праці множать на ставку.</li>
+<li><strong>Вважають простої безкоштовними.</strong> Пропущено 3 504 $ втрат. Доступність переводять у години й гроші.</li>
+<li><strong>Рахують електроенергію без охолодження.</strong> Виходить 526 $ замість 788 $ на рік. Споживання множать на PUE.</li>
+<li><strong>Плутають амортизацію з платежем.</strong> У грошовому потоці покупку «розмазують» по роках. Покупка — у році 0, амортизація — лише для середньорічних витрат.</li>
+<li><strong>Порівнюють TCO за різні строки.</strong> Чотири роки сервера проти трьох років хмари — некоректне порівняння.</li>
+<li><strong>Рахують TCO лише для поточного масштабу.</strong> Не помічають, що понад 362 клієнти вигідніший сервер. Перевіряйте рішення для прогнозного масштабу.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Повна вартість володіння показує, скільки ІТ-рішення коштує насправді: у прикладі ціна сервера становить лише 31% його TCO, а решту дають адміністрування, простої, електроенергія й інші приховані витрати. Приховані витрати оцінюють за простими формулами з годин праці, доступності й тарифів, а варіанти порівнюють за приведеною вартістю за однаковий строк. Для студії з 200 клієнтами хмара дешевша на 6 016 $ у сьогоднішніх грошах, але понад 362 клієнти вигіднішим стає власний сервер, тож рішення перевіряють для прогнозного масштабу. Остаточний вибір ураховує й нефінансові фактори: масштабування, безпеку, вимоги до даних і компетенції команди.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чим повна вартість володіння відрізняється від ціни покупки і чому для власного сервера ця різниця зазвичай більша, ніж для хмари?</li>
+<li>Як оцінити витрати, що не мають окремого рахунку: час адміністратора, простої, охолодження? Наведіть формули й поясніть кожну величину.</li>
+<li>Чому амортизацію не включають у грошовий потік під час розрахунку TCO за приведеною вартістю, але використовують для порівняння середньорічних витрат?</li>
+<li>Чому за приведеною вартістю хмара виглядає вигідніше, ніж за TCO без дисконтування?</li>
+<li>Що показує точка рівноваги масштабу і як зміниться рекомендація, якщо кількість клієнтів зросте понад неї або перевищить потужність сервера?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Повна вартість володіння (TCO)</strong> — сума всіх витрат на ІТ-рішення за весь строк його використання: від покупки й налаштування до продажу чи утилізації.</li>
+<li><strong>Капітальні витрати (CapEx)</strong> — разові вкладення на старті: обладнання, ліцензії, встановлення, міграція.</li>
+<li><strong>Операційні витрати (OpEx)</strong> — регулярні платежі протягом усього строку використання: електроенергія, оренда, зарплата, підписки.</li>
+<li><strong>Приховані витрати</strong> — витрати, що не мають окремого рахунку, але реальні: час адміністратора, простої, навчання персоналу.</li>
+<li><strong>Коефіцієнт PUE</strong> — відношення загального енергоспоживання серверного приміщення до споживання самого ІТ-обладнання.</li>
+<li><strong>Доступність</strong> — частка часу, коли система працює й доступна користувачам.</li>
+<li><strong>Амортизація</strong> — розподіл вартості обладнання між роками його корисного використання в бухгалтерському обліку.</li>
+<li><strong>Точка рівноваги масштабу</strong> — кількість клієнтів, за якої два варіанти інфраструктури мають однакові середньорічні витрати.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Череп А. В., Бугай В. З. Аналіз інвестиційних проектів : практикум. Київ : Кондор, 2025. 260 с. ISBN 978-966-351-369-0.</li>
+<li>Доберчак Н. І., Швець Л. П. Економіка виробництва : навч. посіб. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 258 с. ISBN 978-966-418-126-3.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-praktychnoi-roboty-05.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до практичної роботи #05</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-06-tco-vlasnyi-server-chy-khmara.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #06. TCO: власний сервер чи хмара</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811319/EPV-06-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #06. Повна вартість володіння (TCO) ІТ-інфраструктурою (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>192 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811320/EPV-06-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #06. Повна вартість володіння (TCO) ІТ-інфраструктурою</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>279 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-06-tco-vlasnyi-server-chy-khmara.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #06. TCO: власний сервер чи хмара</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-06.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #06</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-green-50 text-green-700 ring-green-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25v13.5A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V5.25zM3 9h18M3 15h18M9 3v18"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/990006/EPV-06-dani-variantiv.xlsx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Дані варіантів до практичної роботи #06</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Таблиця Excel</span><span aria-hidden="true">·</span><span>81 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

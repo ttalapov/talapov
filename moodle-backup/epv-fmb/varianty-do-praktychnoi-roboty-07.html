@@ -1,0 +1,4893 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варіанти до практичної роботи #07 — Економіка і планування виробництва</title>
+  <meta name="description" content="Варіанти індивідуальних завдань — Тема #07. Мережеве планування проєкту: CPM і PERT У кожному варіанті — проєкт із переліком робіт, безпосередніми залежнос…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s08" class="hover:text-accent">Тема #07. Мережеве планування проєкту: CPM і PERT</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg> Варіанти</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Варіанти до практичної роботи #07</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><h3 id="варіанти-індивідуальних-завдань-тема-07.-мережеве-планування-проєкту-cpm-і-pert">Варіанти
+індивідуальних завдань — Тема #07. Мережеве планування проєкту: CPM і
+PERT</h3>
+<p>У кожному варіанті — проєкт із переліком робіт, безпосередніми
+залежностями й трьома оцінками тривалості в робочих днях: оптимістичною
+o, найімовірнішою m і песимістичною p. Для методу критичного шляху
+використовуйте найімовірніші тривалості m, для методу PERT — усі три
+оцінки. Директивний строк D і надійність γ задано під таблицею. Ті самі
+таблиці — у файлі <a class="autolink" href="files/811331/EPV-07-dani-variantiv.xlsx">Дані варіантів до практичної роботи #07</a> (аркуші «В01»
+… «В50»).</p>
+<h4 id="варіант-1">Варіант 1</h4>
+<p><strong>Проєкт:</strong> Розгортання локальної мережі в офісі.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження приміщення й вимоги</td>
+<td>—</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт мережі й специфікація</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля обладнання</td>
+<td>B</td>
+<td>4,5</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>4</td>
+<td>5,5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж серверної шафи</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування комутаторів і VLAN</td>
+<td>E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування маршрутизатора й VPN</td>
+<td>E</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Монтаж точок доступу Wi-Fi</td>
+<td>C, D</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування мережі</td>
+<td>F, G, H</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Навчання користувачів і здача</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-2">Варіант 2</h4>
+<p><strong>Проєкт:</strong> Впровадження CRM-системи.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз процесів продажу</td>
+<td>—</td>
+<td>2</td>
+<td>3,5</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір CRM і укладання договору</td>
+<td>A</td>
+<td>3</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Налаштування воронки й полів</td>
+<td>B</td>
+<td>2,5</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Міграція клієнтської бази</td>
+<td>B</td>
+<td>2,5</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з сайтом і телефонією</td>
+<td>C</td>
+<td>4,5</td>
+<td>5,5</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування звітів</td>
+<td>C, D</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Навчання менеджерів</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Пілотна експлуатація</td>
+<td>E, F, G</td>
+<td>5</td>
+<td>6,5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск і передача на підтримку</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 26 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-3">Варіант 3</h4>
+<p><strong>Проєкт:</strong> Розробка мобільного застосунку.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Прототип інтерфейсу</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Дизайн екранів</td>
+<td>B</td>
+<td>3,5</td>
+<td>4</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Архітектура й API</td>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Розробка бекенду</td>
+<td>D</td>
+<td>5</td>
+<td>8</td>
+<td>15,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Розробка клієнта</td>
+<td>C, D</td>
+<td>6</td>
+<td>8,5</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Інтеграція клієнта з бекендом</td>
+<td>E, F</td>
+<td>2</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування</td>
+<td>G</td>
+<td>3</td>
+<td>4,5</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Публікація в магазинах застосунків</td>
+<td>H, J</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Матеріали для сторінки застосунку</td>
+<td>C</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 33 робочі дні; надійність γ = 0,95.</p>
+<h4 id="варіант-4">Варіант 4</h4>
+<p><strong>Проєкт:</strong> Модернізація серверної.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аудит обладнання</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт модернізації</td>
+<td>A</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля серверів</td>
+<td>B</td>
+<td>5,5</td>
+<td>7,5</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Закупівля ДБЖ і кондиціонера</td>
+<td>B</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж ДБЖ і кондиціонера</td>
+<td>D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Монтаж серверів</td>
+<td>C, E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення віртуалізації</td>
+<td>F</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Міграція віртуальних машин</td>
+<td>G</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Налаштування резервного копіювання</td>
+<td>H</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Документація й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 25 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-5">Варіант 5</h4>
+<p><strong>Проєкт:</strong> Система відеоспостереження для складу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження об’єкта</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт розміщення камер</td>
+<td>A</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля камер і реєстратора</td>
+<td>B</td>
+<td>3,5</td>
+<td>5</td>
+<td>9,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>3</td>
+<td>3,5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж камер</td>
+<td>C, D</td>
+<td>3</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування реєстратора</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування віддаленого доступу</td>
+<td>F</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й налаштування кутів огляду</td>
+<td>E, G</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання охорони й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-6">Варіант 6</h4>
+<p><strong>Проєкт:</strong> Випуск партії IoT-пристроїв.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Остаточна схема пристрою</td>
+<td>—</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Замовлення друкованих плат</td>
+<td>A</td>
+<td>5,5</td>
+<td>7,5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля компонентів</td>
+<td>A</td>
+<td>5,5</td>
+<td>7</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка прошивки</td>
+<td>A</td>
+<td>7</td>
+<td>8,5</td>
+<td>16,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж компонентів на плати</td>
+<td>B, C</td>
+<td>2,5</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Прошивка й калібрування</td>
+<td>D, E</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Виготовлення корпусів</td>
+<td>A</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Складання пристроїв</td>
+<td>F, G</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Вихідний контроль</td>
+<td>H</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Пакування й відвантаження</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 23 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-7">Варіант 7</h4>
+<p><strong>Проєкт:</strong> Розробка інтернет-магазину.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн сторінок</td>
+<td>A</td>
+<td>2,5</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Верстка</td>
+<td>B</td>
+<td>4,5</td>
+<td>6,5</td>
+<td>12,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Бекенд і база даних</td>
+<td>A</td>
+<td>5</td>
+<td>6,5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Каталог товарів</td>
+<td>D</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Оплата й доставка</td>
+<td>D</td>
+<td>3,5</td>
+<td>5,5</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення верстки до бекенду</td>
+<td>C, E</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Наповнення товарами</td>
+<td>E</td>
+<td>2,5</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування</td>
+<td>F, G</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Запуск</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,95.</p>
+<h4 id="варіант-8">Варіант 8</h4>
+<p><strong>Проєкт:</strong> Перехід компанії на хмарні сервіси.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Інвентаризація сервісів</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір хмари й тарифу</td>
+<td>A</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєкт хмарної архітектури</td>
+<td>B</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Облікові записи й політики безпеки</td>
+<td>C</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Міграція пошти</td>
+<td>D</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Міграція файлів</td>
+<td>D</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Міграція бази даних</td>
+<td>C</td>
+<td>2,5</td>
+<td>4</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування сервісів</td>
+<td>E, F, G</td>
+<td>1</td>
+<td>1,5</td>
+<td>2,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання працівників</td>
+<td>E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Вимкнення старих серверів</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-9">Варіант 9</h4>
+<p><strong>Проєкт:</strong> Обладнання комп’ютерного класу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Вимоги й кошторис</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Закупівля комп’ютерів</td>
+<td>A</td>
+<td>4</td>
+<td>6,5</td>
+<td>12,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Ремонт і електромережа приміщення</td>
+<td>A</td>
+<td>4,5</td>
+<td>7</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання мережі</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж меблів</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Встановлення комп’ютерів</td>
+<td>B, D, E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення ПЗ з образу</td>
+<td>F</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Налаштування мережі й доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Приймання класу</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 16 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-10">Варіант 10</h4>
+<p><strong>Проєкт:</strong> Чат-бот підтримки для сервісного центру.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз звернень клієнтів</td>
+<td>—</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Сценарії діалогів</td>
+<td>A</td>
+<td>2</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Вибір платформи</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка сценаріїв бота</td>
+<td>B, C</td>
+<td>4,5</td>
+<td>6</td>
+<td>9,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з CRM</td>
+<td>C</td>
+<td>4</td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>База знань</td>
+<td>B</td>
+<td>3,5</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Тестування</td>
+<td>D, E, F</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Навчання операторів</td>
+<td>F</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 21 робочий день; надійність γ = 0,90.</p>
+<h4 id="варіант-11">Варіант 11</h4>
+<p><strong>Проєкт:</strong> Розгортання локальної мережі в офісі.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження приміщення й вимоги</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт мережі й специфікація</td>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля обладнання</td>
+<td>B</td>
+<td>3</td>
+<td>4,5</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж серверної шафи</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування комутаторів і VLAN</td>
+<td>E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування маршрутизатора й VPN</td>
+<td>E</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Монтаж точок доступу Wi-Fi</td>
+<td>C, D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування мережі</td>
+<td>F, G, H</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Навчання користувачів і здача</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-12">Варіант 12</h4>
+<p><strong>Проєкт:</strong> Впровадження CRM-системи.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз процесів продажу</td>
+<td>—</td>
+<td>3</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір CRM і укладання договору</td>
+<td>A</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Налаштування воронки й полів</td>
+<td>B</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Міграція клієнтської бази</td>
+<td>B</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з сайтом і телефонією</td>
+<td>C</td>
+<td>2,5</td>
+<td>4,5</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування звітів</td>
+<td>C, D</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Навчання менеджерів</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Пілотна експлуатація</td>
+<td>E, F, G</td>
+<td>4</td>
+<td>5,5</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск і передача на підтримку</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 23 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-13">Варіант 13</h4>
+<p><strong>Проєкт:</strong> Розробка мобільного застосунку.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Прототип інтерфейсу</td>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Дизайн екранів</td>
+<td>B</td>
+<td>4</td>
+<td>4,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Архітектура й API</td>
+<td>A</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Розробка бекенду</td>
+<td>D</td>
+<td>6</td>
+<td>9</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Розробка клієнта</td>
+<td>C, D</td>
+<td>7,5</td>
+<td>10,5</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Інтеграція клієнта з бекендом</td>
+<td>E, F</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування</td>
+<td>G</td>
+<td>4</td>
+<td>5</td>
+<td>10,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Публікація в магазинах застосунків</td>
+<td>H, J</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Матеріали для сторінки застосунку</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 36 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-14">Варіант 14</h4>
+<p><strong>Проєкт:</strong> Модернізація серверної.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аудит обладнання</td>
+<td>—</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт модернізації</td>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля серверів</td>
+<td>B</td>
+<td>5</td>
+<td>8</td>
+<td>15,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Закупівля ДБЖ і кондиціонера</td>
+<td>B</td>
+<td>3,5</td>
+<td>5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж ДБЖ і кондиціонера</td>
+<td>D</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Монтаж серверів</td>
+<td>C, E</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення віртуалізації</td>
+<td>F</td>
+<td>1,5</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Міграція віртуальних машин</td>
+<td>G</td>
+<td>3</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Налаштування резервного копіювання</td>
+<td>H</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Документація й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 29 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-15">Варіант 15</h4>
+<p><strong>Проєкт:</strong> Система відеоспостереження для складу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження об’єкта</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт розміщення камер</td>
+<td>A</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля камер і реєстратора</td>
+<td>B</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>3</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж камер</td>
+<td>C, D</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування реєстратора</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування віддаленого доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й налаштування кутів огляду</td>
+<td>E, G</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання охорони й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-16">Варіант 16</h4>
+<p><strong>Проєкт:</strong> Випуск партії IoT-пристроїв.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Остаточна схема пристрою</td>
+<td>—</td>
+<td>2</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Замовлення друкованих плат</td>
+<td>A</td>
+<td>4</td>
+<td>5,5</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля компонентів</td>
+<td>A</td>
+<td>3,5</td>
+<td>5,5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка прошивки</td>
+<td>A</td>
+<td>6,5</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж компонентів на плати</td>
+<td>B, C</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Прошивка й калібрування</td>
+<td>D, E</td>
+<td>1,5</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Виготовлення корпусів</td>
+<td>A</td>
+<td>3,5</td>
+<td>5</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Складання пристроїв</td>
+<td>F, G</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Вихідний контроль</td>
+<td>H</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Пакування й відвантаження</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 21 робочий день; надійність γ = 0,90.</p>
+<h4 id="варіант-17">Варіант 17</h4>
+<p><strong>Проєкт:</strong> Розробка інтернет-магазину.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн сторінок</td>
+<td>A</td>
+<td>3</td>
+<td>4,5</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Верстка</td>
+<td>B</td>
+<td>3</td>
+<td>4,5</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Бекенд і база даних</td>
+<td>A</td>
+<td>4</td>
+<td>6</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Каталог товарів</td>
+<td>D</td>
+<td>2</td>
+<td>3</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Оплата й доставка</td>
+<td>D</td>
+<td>3</td>
+<td>5</td>
+<td>10,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення верстки до бекенду</td>
+<td>C, E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Наповнення товарами</td>
+<td>E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування</td>
+<td>F, G</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Запуск</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,95.</p>
+<h4 id="варіант-18">Варіант 18</h4>
+<p><strong>Проєкт:</strong> Перехід компанії на хмарні сервіси.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Інвентаризація сервісів</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір хмари й тарифу</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєкт хмарної архітектури</td>
+<td>B</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Облікові записи й політики безпеки</td>
+<td>C</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Міграція пошти</td>
+<td>D</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Міграція файлів</td>
+<td>D</td>
+<td>2,5</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Міграція бази даних</td>
+<td>C</td>
+<td>4</td>
+<td>6</td>
+<td>10,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування сервісів</td>
+<td>E, F, G</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання працівників</td>
+<td>E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Вимкнення старих серверів</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-19">Варіант 19</h4>
+<p><strong>Проєкт:</strong> Обладнання комп’ютерного класу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Вимоги й кошторис</td>
+<td>—</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Закупівля комп’ютерів</td>
+<td>A</td>
+<td>6</td>
+<td>9,5</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Ремонт і електромережа приміщення</td>
+<td>A</td>
+<td>4</td>
+<td>5,5</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання мережі</td>
+<td>C</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж меблів</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Встановлення комп’ютерів</td>
+<td>B, D, E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення ПЗ з образу</td>
+<td>F</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Налаштування мережі й доступу</td>
+<td>F</td>
+<td>2</td>
+<td>2,5</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Приймання класу</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-20">Варіант 20</h4>
+<p><strong>Проєкт:</strong> Чат-бот підтримки для сервісного центру.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз звернень клієнтів</td>
+<td>—</td>
+<td>2,5</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Сценарії діалогів</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Вибір платформи</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка сценаріїв бота</td>
+<td>B, C</td>
+<td>5</td>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з CRM</td>
+<td>C</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>9,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>База знань</td>
+<td>B</td>
+<td>3</td>
+<td>5</td>
+<td>10,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Тестування</td>
+<td>D, E, F</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Навчання операторів</td>
+<td>F</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-21">Варіант 21</h4>
+<p><strong>Проєкт:</strong> Розгортання локальної мережі в офісі.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження приміщення й вимоги</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт мережі й специфікація</td>
+<td>A</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля обладнання</td>
+<td>B</td>
+<td>4</td>
+<td>5,5</td>
+<td>10,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж серверної шафи</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування комутаторів і VLAN</td>
+<td>E</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування маршрутизатора й VPN</td>
+<td>E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Монтаж точок доступу Wi-Fi</td>
+<td>C, D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування мережі</td>
+<td>F, G, H</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Навчання користувачів і здача</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-22">Варіант 22</h4>
+<p><strong>Проєкт:</strong> Впровадження CRM-системи.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз процесів продажу</td>
+<td>—</td>
+<td>2</td>
+<td>3</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір CRM і укладання договору</td>
+<td>A</td>
+<td>3</td>
+<td>4,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Налаштування воронки й полів</td>
+<td>B</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Міграція клієнтської бази</td>
+<td>B</td>
+<td>4</td>
+<td>4,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з сайтом і телефонією</td>
+<td>C</td>
+<td>5</td>
+<td>6</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування звітів</td>
+<td>C, D</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Навчання менеджерів</td>
+<td>C</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Пілотна експлуатація</td>
+<td>E, F, G</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>9,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск і передача на підтримку</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-23">Варіант 23</h4>
+<p><strong>Проєкт:</strong> Розробка мобільного застосунку.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Прототип інтерфейсу</td>
+<td>A</td>
+<td>2,5</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Дизайн екранів</td>
+<td>B</td>
+<td>3</td>
+<td>4,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Архітектура й API</td>
+<td>A</td>
+<td>3</td>
+<td>4</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Розробка бекенду</td>
+<td>D</td>
+<td>4,5</td>
+<td>6,5</td>
+<td>12,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Розробка клієнта</td>
+<td>C, D</td>
+<td>4,5</td>
+<td>7,5</td>
+<td>14,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Інтеграція клієнта з бекендом</td>
+<td>E, F</td>
+<td>2,5</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування</td>
+<td>G</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Публікація в магазинах застосунків</td>
+<td>H, J</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Матеріали для сторінки застосунку</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 33 робочі дні; надійність γ = 0,95.</p>
+<h4 id="варіант-24">Варіант 24</h4>
+<p><strong>Проєкт:</strong> Модернізація серверної.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аудит обладнання</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт модернізації</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля серверів</td>
+<td>B</td>
+<td>6</td>
+<td>9</td>
+<td>13,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Закупівля ДБЖ і кондиціонера</td>
+<td>B</td>
+<td>3</td>
+<td>4,5</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж ДБЖ і кондиціонера</td>
+<td>D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Монтаж серверів</td>
+<td>C, E</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення віртуалізації</td>
+<td>F</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Міграція віртуальних машин</td>
+<td>G</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Налаштування резервного копіювання</td>
+<td>H</td>
+<td>1,5</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Документація й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 26 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-25">Варіант 25</h4>
+<p><strong>Проєкт:</strong> Система відеоспостереження для складу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження об’єкта</td>
+<td>—</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт розміщення камер</td>
+<td>A</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля камер і реєстратора</td>
+<td>B</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж камер</td>
+<td>C, D</td>
+<td>2</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування реєстратора</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування віддаленого доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й налаштування кутів огляду</td>
+<td>E, G</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання охорони й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 15 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-26">Варіант 26</h4>
+<p><strong>Проєкт:</strong> Випуск партії IoT-пристроїв.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Остаточна схема пристрою</td>
+<td>—</td>
+<td>3</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Замовлення друкованих плат</td>
+<td>A</td>
+<td>5,5</td>
+<td>7,5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля компонентів</td>
+<td>A</td>
+<td>4</td>
+<td>5,5</td>
+<td>11,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка прошивки</td>
+<td>A</td>
+<td>5</td>
+<td>7</td>
+<td>13,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж компонентів на плати</td>
+<td>B, C</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Прошивка й калібрування</td>
+<td>D, E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Виготовлення корпусів</td>
+<td>A</td>
+<td>3,5</td>
+<td>6</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Складання пристроїв</td>
+<td>F, G</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Вихідний контроль</td>
+<td>H</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Пакування й відвантаження</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-27">Варіант 27</h4>
+<p><strong>Проєкт:</strong> Розробка інтернет-магазину.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн сторінок</td>
+<td>A</td>
+<td>3</td>
+<td>4</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Верстка</td>
+<td>B</td>
+<td>5</td>
+<td>6,5</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Бекенд і база даних</td>
+<td>A</td>
+<td>3</td>
+<td>5</td>
+<td>10,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Каталог товарів</td>
+<td>D</td>
+<td>2</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Оплата й доставка</td>
+<td>D</td>
+<td>3</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення верстки до бекенду</td>
+<td>C, E</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Наповнення товарами</td>
+<td>E</td>
+<td>3,5</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування</td>
+<td>F, G</td>
+<td>3,5</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Запуск</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 26 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-28">Варіант 28</h4>
+<p><strong>Проєкт:</strong> Перехід компанії на хмарні сервіси.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Інвентаризація сервісів</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір хмари й тарифу</td>
+<td>A</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєкт хмарної архітектури</td>
+<td>B</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Облікові записи й політики безпеки</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Міграція пошти</td>
+<td>D</td>
+<td>2</td>
+<td>3</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Міграція файлів</td>
+<td>D</td>
+<td>2,5</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Міграція бази даних</td>
+<td>C</td>
+<td>3,5</td>
+<td>6</td>
+<td>9,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування сервісів</td>
+<td>E, F, G</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання працівників</td>
+<td>E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Вимкнення старих серверів</td>
+<td>H, I</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 17 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-29">Варіант 29</h4>
+<p><strong>Проєкт:</strong> Обладнання комп’ютерного класу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Вимоги й кошторис</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Закупівля комп’ютерів</td>
+<td>A</td>
+<td>5</td>
+<td>7,5</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Ремонт і електромережа приміщення</td>
+<td>A</td>
+<td>4,5</td>
+<td>6,5</td>
+<td>12,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання мережі</td>
+<td>C</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж меблів</td>
+<td>C</td>
+<td>1</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Встановлення комп’ютерів</td>
+<td>B, D, E</td>
+<td>1</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення ПЗ з образу</td>
+<td>F</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Налаштування мережі й доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Приймання класу</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-30">Варіант 30</h4>
+<p><strong>Проєкт:</strong> Чат-бот підтримки для сервісного центру.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз звернень клієнтів</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Сценарії діалогів</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Вибір платформи</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка сценаріїв бота</td>
+<td>B, C</td>
+<td>4,5</td>
+<td>6,5</td>
+<td>10,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з CRM</td>
+<td>C</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>База знань</td>
+<td>B</td>
+<td>2,5</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Тестування</td>
+<td>D, E, F</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Навчання операторів</td>
+<td>F</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-31">Варіант 31</h4>
+<p><strong>Проєкт:</strong> Розгортання локальної мережі в офісі.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження приміщення й вимоги</td>
+<td>—</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт мережі й специфікація</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля обладнання</td>
+<td>B</td>
+<td>4</td>
+<td>6</td>
+<td>9,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж серверної шафи</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування комутаторів і VLAN</td>
+<td>E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування маршрутизатора й VPN</td>
+<td>E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Монтаж точок доступу Wi-Fi</td>
+<td>C, D</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування мережі</td>
+<td>F, G, H</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Навчання користувачів і здача</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-32">Варіант 32</h4>
+<p><strong>Проєкт:</strong> Впровадження CRM-системи.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз процесів продажу</td>
+<td>—</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір CRM і укладання договору</td>
+<td>A</td>
+<td>4</td>
+<td>5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Налаштування воронки й полів</td>
+<td>B</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Міграція клієнтської бази</td>
+<td>B</td>
+<td>3</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з сайтом і телефонією</td>
+<td>C</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування звітів</td>
+<td>C, D</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Навчання менеджерів</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Пілотна експлуатація</td>
+<td>E, F, G</td>
+<td>3,5</td>
+<td>5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск і передача на підтримку</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-33">Варіант 33</h4>
+<p><strong>Проєкт:</strong> Розробка мобільного застосунку.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Прототип інтерфейсу</td>
+<td>A</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Дизайн екранів</td>
+<td>B</td>
+<td>3</td>
+<td>5</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Архітектура й API</td>
+<td>A</td>
+<td>7,5</td>
+<td>8,5</td>
+<td>11,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Розробка бекенду</td>
+<td>D</td>
+<td>5</td>
+<td>8</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Розробка клієнта</td>
+<td>C, D</td>
+<td>8,5</td>
+<td>10,5</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Інтеграція клієнта з бекендом</td>
+<td>E, F</td>
+<td>2</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування</td>
+<td>G</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Публікація в магазинах застосунків</td>
+<td>H, J</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Матеріали для сторінки застосунку</td>
+<td>C</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 37 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-34">Варіант 34</h4>
+<p><strong>Проєкт:</strong> Модернізація серверної.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аудит обладнання</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт модернізації</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля серверів</td>
+<td>B</td>
+<td>6</td>
+<td>9</td>
+<td>16,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Закупівля ДБЖ і кондиціонера</td>
+<td>B</td>
+<td>4,5</td>
+<td>5,5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж ДБЖ і кондиціонера</td>
+<td>D</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Монтаж серверів</td>
+<td>C, E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення віртуалізації</td>
+<td>F</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Міграція віртуальних машин</td>
+<td>G</td>
+<td>2</td>
+<td>3,5</td>
+<td>6,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Налаштування резервного копіювання</td>
+<td>H</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Документація й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 28 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-35">Варіант 35</h4>
+<p><strong>Проєкт:</strong> Система відеоспостереження для складу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження об’єкта</td>
+<td>—</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт розміщення камер</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля камер і реєстратора</td>
+<td>B</td>
+<td>2</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж камер</td>
+<td>C, D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування реєстратора</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування віддаленого доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й налаштування кутів огляду</td>
+<td>E, G</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання охорони й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 16 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-36">Варіант 36</h4>
+<p><strong>Проєкт:</strong> Випуск партії IoT-пристроїв.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Остаточна схема пристрою</td>
+<td>—</td>
+<td>3</td>
+<td>3,5</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Замовлення друкованих плат</td>
+<td>A</td>
+<td>3,5</td>
+<td>5,5</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля компонентів</td>
+<td>A</td>
+<td>4</td>
+<td>6</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка прошивки</td>
+<td>A</td>
+<td>6,5</td>
+<td>8,5</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж компонентів на плати</td>
+<td>B, C</td>
+<td>3</td>
+<td>3,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Прошивка й калібрування</td>
+<td>D, E</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Виготовлення корпусів</td>
+<td>A</td>
+<td>5,5</td>
+<td>6,5</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Складання пристроїв</td>
+<td>F, G</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Вихідний контроль</td>
+<td>H</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Пакування й відвантаження</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-37">Варіант 37</h4>
+<p><strong>Проєкт:</strong> Розробка інтернет-магазину.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн сторінок</td>
+<td>A</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Верстка</td>
+<td>B</td>
+<td>5</td>
+<td>6,5</td>
+<td>12,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Бекенд і база даних</td>
+<td>A</td>
+<td>5</td>
+<td>6,5</td>
+<td>19,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Каталог товарів</td>
+<td>D</td>
+<td>3</td>
+<td>3,5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Оплата й доставка</td>
+<td>D</td>
+<td>2,5</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення верстки до бекенду</td>
+<td>C, E</td>
+<td>3</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Наповнення товарами</td>
+<td>E</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування</td>
+<td>F, G</td>
+<td>3,5</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Запуск</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 30 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-38">Варіант 38</h4>
+<p><strong>Проєкт:</strong> Перехід компанії на хмарні сервіси.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Інвентаризація сервісів</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір хмари й тарифу</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєкт хмарної архітектури</td>
+<td>B</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Облікові записи й політики безпеки</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Міграція пошти</td>
+<td>D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Міграція файлів</td>
+<td>D</td>
+<td>3</td>
+<td>4,5</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Міграція бази даних</td>
+<td>C</td>
+<td>4,5</td>
+<td>6,5</td>
+<td>10,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування сервісів</td>
+<td>E, F, G</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання працівників</td>
+<td>E</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Вимкнення старих серверів</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 21 робочий день; надійність γ = 0,90.</p>
+<h4 id="варіант-39">Варіант 39</h4>
+<p><strong>Проєкт:</strong> Обладнання комп’ютерного класу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Вимоги й кошторис</td>
+<td>—</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Закупівля комп’ютерів</td>
+<td>A</td>
+<td>6</td>
+<td>9,5</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Ремонт і електромережа приміщення</td>
+<td>A</td>
+<td>4</td>
+<td>4,5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання мережі</td>
+<td>C</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж меблів</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Встановлення комп’ютерів</td>
+<td>B, D, E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення ПЗ з образу</td>
+<td>F</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Налаштування мережі й доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Приймання класу</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-40">Варіант 40</h4>
+<p><strong>Проєкт:</strong> Чат-бот підтримки для сервісного центру.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз звернень клієнтів</td>
+<td>—</td>
+<td>2,5</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Сценарії діалогів</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Вибір платформи</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка сценаріїв бота</td>
+<td>B, C</td>
+<td>3</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з CRM</td>
+<td>C</td>
+<td>3</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>База знань</td>
+<td>B</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Тестування</td>
+<td>D, E, F</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Навчання операторів</td>
+<td>F</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 19 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-41">Варіант 41</h4>
+<p><strong>Проєкт:</strong> Розгортання локальної мережі в офісі.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження приміщення й вимоги</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт мережі й специфікація</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля обладнання</td>
+<td>B</td>
+<td>4</td>
+<td>5,5</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>2,5</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж серверної шафи</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування комутаторів і VLAN</td>
+<td>E</td>
+<td>2</td>
+<td>2,5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування маршрутизатора й VPN</td>
+<td>E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Монтаж точок доступу Wi-Fi</td>
+<td>C, D</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування мережі</td>
+<td>F, G, H</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Навчання користувачів і здача</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 17 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-42">Варіант 42</h4>
+<p><strong>Проєкт:</strong> Впровадження CRM-системи.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз процесів продажу</td>
+<td>—</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір CRM і укладання договору</td>
+<td>A</td>
+<td>3</td>
+<td>4,5</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Налаштування воронки й полів</td>
+<td>B</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Міграція клієнтської бази</td>
+<td>B</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з сайтом і телефонією</td>
+<td>C</td>
+<td>4</td>
+<td>6</td>
+<td>8,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування звітів</td>
+<td>C, D</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Навчання менеджерів</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Пілотна експлуатація</td>
+<td>E, F, G</td>
+<td>4,5</td>
+<td>5,5</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск і передача на підтримку</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 24 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-43">Варіант 43</h4>
+<p><strong>Проєкт:</strong> Розробка мобільного застосунку.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Прототип інтерфейсу</td>
+<td>A</td>
+<td>1,5</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Дизайн екранів</td>
+<td>B</td>
+<td>3</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Архітектура й API</td>
+<td>A</td>
+<td>3</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Розробка бекенду</td>
+<td>D</td>
+<td>6</td>
+<td>7,5</td>
+<td>15,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Розробка клієнта</td>
+<td>C, D</td>
+<td>5,5</td>
+<td>8</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Інтеграція клієнта з бекендом</td>
+<td>E, F</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування</td>
+<td>G</td>
+<td>3,5</td>
+<td>4,5</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Публікація в магазинах застосунків</td>
+<td>H, J</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Матеріали для сторінки застосунку</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 32 робочі дні; надійність γ = 0,95.</p>
+<h4 id="варіант-44">Варіант 44</h4>
+<p><strong>Проєкт:</strong> Модернізація серверної.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аудит обладнання</td>
+<td>—</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт модернізації</td>
+<td>A</td>
+<td>2</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля серверів</td>
+<td>B</td>
+<td>5,5</td>
+<td>7</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Закупівля ДБЖ і кондиціонера</td>
+<td>B</td>
+<td>4</td>
+<td>6</td>
+<td>9,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж ДБЖ і кондиціонера</td>
+<td>D</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Монтаж серверів</td>
+<td>C, E</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення віртуалізації</td>
+<td>F</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Міграція віртуальних машин</td>
+<td>G</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Налаштування резервного копіювання</td>
+<td>H</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Документація й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 27 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-45">Варіант 45</h4>
+<p><strong>Проєкт:</strong> Система відеоспостереження для складу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Обстеження об’єкта</td>
+<td>—</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Проєкт розміщення камер</td>
+<td>A</td>
+<td>1,5</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля камер і реєстратора</td>
+<td>B</td>
+<td>2</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання кабелю</td>
+<td>B</td>
+<td>3</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж камер</td>
+<td>C, D</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Налаштування реєстратора</td>
+<td>C</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Налаштування віддаленого доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й налаштування кутів огляду</td>
+<td>E, G</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання охорони й здача</td>
+<td>H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 15 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-46">Варіант 46</h4>
+<p><strong>Проєкт:</strong> Випуск партії IoT-пристроїв.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Остаточна схема пристрою</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Замовлення друкованих плат</td>
+<td>A</td>
+<td>7</td>
+<td>9</td>
+<td>12,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Закупівля компонентів</td>
+<td>A</td>
+<td>7,5</td>
+<td>9</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка прошивки</td>
+<td>A</td>
+<td>7,5</td>
+<td>9</td>
+<td>17,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж компонентів на плати</td>
+<td>B, C</td>
+<td>3</td>
+<td>4</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Прошивка й калібрування</td>
+<td>D, E</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Виготовлення корпусів</td>
+<td>A</td>
+<td>3</td>
+<td>4</td>
+<td>8,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Складання пристроїв</td>
+<td>F, G</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Вихідний контроль</td>
+<td>H</td>
+<td>2</td>
+<td>2,5</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Пакування й відвантаження</td>
+<td>I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 25 робочих днів; надійність γ = 0,90.</p>
+<h4 id="варіант-47">Варіант 47</h4>
+<p><strong>Проєкт:</strong> Розробка інтернет-магазину.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог</td>
+<td>—</td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн сторінок</td>
+<td>A</td>
+<td>2,5</td>
+<td>3</td>
+<td>6,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Верстка</td>
+<td>B</td>
+<td>5</td>
+<td>6,5</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Бекенд і база даних</td>
+<td>A</td>
+<td>3,5</td>
+<td>5</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Каталог товарів</td>
+<td>D</td>
+<td>3</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Оплата й доставка</td>
+<td>D</td>
+<td>3,5</td>
+<td>4</td>
+<td>6,5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення верстки до бекенду</td>
+<td>C, E</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Наповнення товарами</td>
+<td>E</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Тестування</td>
+<td>F, G</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Запуск</td>
+<td>H, I</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 26 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-48">Варіант 48</h4>
+<p><strong>Проєкт:</strong> Перехід компанії на хмарні сервіси.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Інвентаризація сервісів</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Вибір хмари й тарифу</td>
+<td>A</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєкт хмарної архітектури</td>
+<td>B</td>
+<td>2</td>
+<td>3,5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Облікові записи й політики безпеки</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Міграція пошти</td>
+<td>D</td>
+<td>2,5</td>
+<td>3</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Міграція файлів</td>
+<td>D</td>
+<td>3,5</td>
+<td>5,5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Міграція бази даних</td>
+<td>C</td>
+<td>3,5</td>
+<td>6</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування сервісів</td>
+<td>E, F, G</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Навчання працівників</td>
+<td>E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="even">
+<td>J</td>
+<td>Вимкнення старих серверів</td>
+<td>H, I</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 23 робочі дні; надійність γ = 0,90.</p>
+<h4 id="варіант-49">Варіант 49</h4>
+<p><strong>Проєкт:</strong> Обладнання комп’ютерного класу.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Вимоги й кошторис</td>
+<td>—</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Закупівля комп’ютерів</td>
+<td>A</td>
+<td>5</td>
+<td>6,5</td>
+<td>9,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Ремонт і електромережа приміщення</td>
+<td>A</td>
+<td>5</td>
+<td>7,5</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Прокладання мережі</td>
+<td>C</td>
+<td>1</td>
+<td>1,5</td>
+<td>3,5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Монтаж меблів</td>
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Встановлення комп’ютерів</td>
+<td>B, D, E</td>
+<td>2</td>
+<td>2,5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Встановлення ПЗ з образу</td>
+<td>F</td>
+<td>1</td>
+<td>1,5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Налаштування мережі й доступу</td>
+<td>F</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Приймання класу</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,95.</p>
+<h4 id="варіант-50">Варіант 50</h4>
+<p><strong>Проєкт:</strong> Чат-бот підтримки для сервісного центру.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Попередні роботи</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз звернень клієнтів</td>
+<td>—</td>
+<td>2,5</td>
+<td>3,5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Сценарії діалогів</td>
+<td>A</td>
+<td>2</td>
+<td>2,5</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Вибір платформи</td>
+<td>A</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Розробка сценаріїв бота</td>
+<td>B, C</td>
+<td>2,5</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція з CRM</td>
+<td>C</td>
+<td>3</td>
+<td>4,5</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>База знань</td>
+<td>B</td>
+<td>2,5</td>
+<td>4,5</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Тестування</td>
+<td>D, E, F</td>
+<td>2</td>
+<td>3</td>
+<td>4,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Навчання операторів</td>
+<td>F</td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Запуск</td>
+<td>G, H</td>
+<td>0,5</td>
+<td>1</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директивний строк D = 18 робочих днів; надійність γ = 0,90.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="praktychna-robota-07-merezhevyi-hrafik-i-krytychnyi-shliakh.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #07. Мережевий графік і критичний шлях</span>
+        </a>
+        
+        
+        <a href="lektsiia-08-ryzyky-proiektu-y-metod-monte-karlo.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лекція #08. Ризики проєкту й метод Монте-Карло</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-indigo-50 text-indigo-600 ring-indigo-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="lektsiia-07-merezheve-planuvannia-proiektu-cpm-i-pert.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #07. Мережеве планування проєкту: CPM і PERT</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Лекція</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811326/EPV-07-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #07. Мережеве планування проєкту: CPM і PERT (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>329 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811327/EPV-07-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #07. Мережеве планування проєкту: CPM і PERT</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>444 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-07-merezhevyi-hrafik-i-krytychnyi-shliakh.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #07. Мережевий графік і критичний шлях</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-green-50 text-green-700 ring-green-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25v13.5A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V5.25zM3 9h18M3 15h18M9 3v18"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811331/EPV-07-dani-variantiv.xlsx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Дані варіантів до практичної роботи #07</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Таблиця Excel</span><span aria-hidden="true">·</span><span>71 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

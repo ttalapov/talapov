@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #05. Окупність інвестицій: NPV, IRR і термін окупності — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #05. Окупність інвестицій: NPV, IRR і термін окупності Мета і завдання лекції …">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s06" class="hover:text-accent">Тема #05. Окупність інвестицій: NPV, IRR і термін окупності</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #05. Окупність інвестицій: NPV, IRR і термін окупності</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811313/EPV-05-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-05.-окупність-інвестицій-npv-irr-і-термін-окупності">Тема #05. Окупність інвестицій: NPV, IRR і термін окупності</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів з оцінкою інвестицій в ІТ-продукт за грошовими потоками; навчити будувати грошовий потік із поступовим набором клієнтів і знаходити касовий розрив, розраховувати простий і дисконтований термін окупності, дисконтувати майбутні суми, розраховувати чисту приведену вартість і внутрішню норму дохідності вручну та функціями MS Excel і порівнювати варіанти вкладень за приведеною вартістю.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття грошового потоку, касового розриву, терміну окупності, вартості грошей у часі, ставки й коефіцієнта дисконтування, чистої приведеної вартості (NPV), внутрішньої норми дохідності (IRR); формули дисконтування, NPV, терміну окупності й лінійної інтерполяції IRR; <strong>вміти</strong>: будувати місячний і річний грошові потоки продукту, знаходити касовий розрив і термін окупності, розраховувати NPV, DPP й IRR, правильно використовувати функції NPV та IRR у MS Excel і приймати рішення про інвестицію.</p>
+<hr/>
+<h2 id="вступ-чому-6-місяців-хибна-відповідь">1. Вступ: чому «6 місяців» — хибна відповідь</h2>
+<p>У Темі #04 бот запису за підпискою мав маржинальний дохід 20 $ на салон, постійні витрати 2 400 $ на місяць і за 200 салонів приносив 1 600 $ прибутку на місяць. Найпростіший розрахунок окупності: розробка 9 440 $ / 1 600 $ ≈ 5,9 місяця. Він має три вади:</p>
+<ol type="1">
+<li><strong>Не всі вкладення враховано.</strong> Крім розробки, запуск потребує лендингу, оформлення умов сервісу, стартової реклами: ще 2 560 $. Разом 12 000 $.</li>
+<li><strong>200 клієнтів не з’являться в перший день.</strong> Якщо чистий приріст — 10 салонів на місяць, перші 11 місяців продукт збитковий, і ці збитки теж треба фінансувати.</li>
+<li><strong>Гроші через три роки дешевші за гроші сьогодні.</strong> Вкласти 12 000 $ зараз і отримати 12 000 $ через три роки — це збиток, а не «окупність».</li>
+</ol>
+<p>Ідею, що вартість інвестиції визначають дисконтовані майбутні грошові потоки, систематизував американський економіст Ірвінг Фішер у першій третині XX століття, а в практику оцінки проєктів NPV та IRR увійшли в середині століття. Фахівцеві з комп’ютерної інженерії ці показники потрібні в типових задачах: чи варто розробляти власний продукт, чи окупиться модернізація серверної, що вигідніше — купити обладнання чи орендувати (розділ 10), коли повернуться гроші, вкладені в автоматизацію. Тема продовжує Тему #04 (ті самі числа продукту), а дисконтування з неї знадобиться в Темі #06 для повної вартості володіння.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Грошовий потік</strong> (cash flow) — це гроші, що реально надходять і витрачаються в кожному періоді. Для оцінки інвестицій важливий саме він, а не прибуток «на папері».</p>
+<p><strong>Касовий розрив</strong> — це найбільша сума, яку треба мати, щоб профінансувати інвестицію й збитки до виходу продукту на прибуток: найнижча точка накопиченого грошового потоку.</p>
+<p><strong>Термін окупності</strong> <img alt="PP" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f2711c2aa8e.svg" style="height:1.545ex;vertical-align:0ex;"/> (payback period) — це час, за який накопичені надходження покривають усі вкладення.</p>
+<p><strong>Дисконтування</strong> — це перерахунок майбутньої суми в її вартість сьогодні.</p>
+<p><strong>Ставка дисконтування</strong> <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — це мінімальна дохідність, яка влаштовує інвестора з урахуванням ризику.</p>
+<p><strong>Коефіцієнт дисконтування</strong> — це множник <img alt="1 / (1 + r)^t" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f68c4b2321f.svg" style="height:2.388ex;vertical-align:-0.566ex;"/>, що перераховує суму року <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/> у сьогоднішні гроші.</p>
+<p><strong>Чиста приведена вартість</strong> <img alt="NPV" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f7e02a5401a.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> (net present value) — це сума всіх грошових потоків проєкту, перерахованих у сьогоднішні гроші.</p>
+<p><strong>Дисконтований термін окупності</strong> <img alt="DPP" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f317d292923.svg" style="height:1.545ex;vertical-align:0ex;"/> — це термін окупності, розрахований за приведеними вартостями потоків.</p>
+<p><strong>Внутрішня норма дохідності</strong> <img alt="IRR" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f2e9f85593f.svg" style="height:1.593ex;vertical-align:-0.048ex;"/> (internal rate of return) — це ставка дисконтування, за якої NPV дорівнює нулю.</p>
+<h2 id="модель-грошового-потоку">3. Модель грошового потоку</h2>
+<h3 id="параметри-прикладу">3.1. Параметри прикладу</h3>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Параметр</th>
+<th>Значення в прикладі</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Інвестиція на старті</td>
+<td>12 000 $ (розробка 9 440 $ + запуск 2 560 $)</td>
+</tr>
+<tr class="even">
+<td>Набір клієнтів</td>
+<td>+10 салонів на місяць (чистий приріст з урахуванням відтоку), до 200 на 20-му місяці</td>
+</tr>
+<tr class="odd">
+<td>Грошовий потік місяця</td>
+<td>20 $ × кількість салонів − 2 400 $</td>
+</tr>
+<tr class="even">
+<td>Горизонт оцінки</td>
+<td>4 роки (48 місяців)</td>
+</tr>
+<tr class="odd">
+<td>Ставка дисконтування</td>
+<td>15% (навчальне припущення)</td>
+</tr>
+</tbody>
+</table></div>
+<p>У першому місяці 10 салонів дають <img alt="20 \cdot 10 - 2400 = -2000" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f1535adae34.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> $, у другому — <img alt="-1600" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f6eaf1a7d6e.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> $ і так далі. На 12-му місяці (120 салонів) потік дорівнює нулю, далі продукт прибутковий.</p>
+<h3 id="j-крива-і-касовий-розрив">3.2. J-крива і касовий розрив</h3>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Накопичений грошовий потік продукту (J-крива), $" decoding="async" loading="lazy" src="files/811312/fig1.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Накопичений грошовий потік продукту (J-крива), $</em></p>
+<p>Накопичений потік спершу йде вниз (інвестиція і збитки перших місяців), а потім угору: так виглядає грошовий потік майже будь-якого стартапу. За 11 збиткових місяців набирається 13 200 $ збитків, і разом з інвестицією студія має вкласти 25 200 $ — це касовий розрив. Якщо цих грошей немає, продукт закриється до того, як стане прибутковим, навіть якщо його економіка здорова. Саме тому стартапи залучають інвесторів.</p>
+<p>Для розрахунків вручну місячні потоки підсумовують за роками: рік 1 — −13 200 $, рік 2 — 13 600 $, роки 3 і 4 — по 19 200 $.</p>
+<p><strong>Що входить у грошовий потік.</strong> Записують лише реальні надходження й виплати: оплату клієнтів, зарплату, оренду, хостинг, податки, купівлю обладнання — у тому періоді, коли гроші фактично рухаються. Амортизацію не записують: вона лише розподіляє в обліку вже сплачену суму. Не записують і витрати, зроблені до рішення (наприклад, дослідження ринку минулого року): їх не повернути, хоч яким буде рішення.</p>
+<h3 id="порядок-оцінки">3.3. Порядок оцінки</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Побудувати місячний грошовий потік з урахуванням набору клієнтів, накопичений потік і знайти касовий розрив.</li>
+<li>Підсумувати потоки за роками; рік 0 — інвестиція зі знаком мінус.</li>
+<li>Розрахувати простий термін окупності за накопиченим потоком (розділ 5).</li>
+<li>Розрахувати коефіцієнти дисконтування, приведені вартості, NPV і дисконтований термін окупності (розділи 6–7).</li>
+<li>Знайти IRR функцією або інтерполяцією й порівняти зі ставкою (розділ 8).</li>
+<li>Ухвалити рішення: прийняти проєкт, якщо <img alt="NPV &gt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f3cebcb17e8.svg" style="height:1.636ex;vertical-align:-0.09ex;"/>; перевірити, чи вистачає грошей на касовий розрив.</li>
+</ol>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<ol type="1">
+<li><strong>Оцінюють гроші, а не прибуток.</strong> Інвестиція й збитки перших місяців — реальні витрати, які треба профінансувати.</li>
+<li><strong>Гроші сьогодні цінніші за ту саму суму в майбутньому</strong> через альтернативну дохідність, інфляцію й ризик.</li>
+<li><strong>Рішення ухвалюють за NPV:</strong> проєкт приймають, якщо він дає більше, ніж альтернатива з дохідністю <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>.</li>
+<li><strong>Термін окупності — додатковий показник</strong>: він зрозумілий, але не бачить вартості грошей у часі й потоків після окупності.</li>
+<li><strong>Результат залежить від горизонту й ставки</strong>: їх обирають за реальним терміном життя продукту й ризиком.</li>
+<li><strong>Касовий розрив — окреме обмеження</strong>: здоровий за NPV проєкт закривається, якщо на розрив не вистачає грошей.</li>
+</ol>
+<p>Інвестиційне рішення — це завжди вибір між альтернативами: вкласти гроші в продукт, у депозит, в інший проєкт чи нічого не робити. Показники лекції переводять ці альтернативи в однакові одиниці — сьогоднішні гроші, — щоб їх можна було чесно порівняти.</p>
+<h2 id="термін-окупності">5. Термін окупності</h2>
+<p>Формула «інвестиція / щомісячний прибуток» працює, лише коли прибуток однаковий з першого місяця. Інакше термін шукають за накопиченим потоком:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Рік</th>
+<th style="text-align: right;">Грошовий потік, $</th>
+<th style="text-align: right;">Накопичений потік, $</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−12 000</td>
+<td style="text-align: right;">−12 000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−13 200</td>
+<td style="text-align: right;">−25 200</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13 600</td>
+<td style="text-align: right;">−11 600</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">19 200</td>
+<td style="text-align: right;">7 600</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">19 200</td>
+<td style="text-align: right;">26 800</td>
+</tr>
+</tbody>
+</table></div>
+<p>Знак накопиченого потоку змінюється протягом третього року. На його початок лишилося покрити 11 600 $, а за рік надходить 19 200 $:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="PP = n + \frac{|S_n|}{CF_{n+1}} = 2 + \frac{ 11\,600 }{ 19\,200 } \approx 2{,}6" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f4974b76e40.svg" style="height:5.323ex;vertical-align:-2.023ex;"/></span></p>
+<p>де <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — останній рік із від’ємним накопиченим потоком <img alt="S_n" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f0988621cfd.svg" style="height:1.952ex;vertical-align:-0.357ex;"/>, <img alt="CF_{n+1}" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f5d2d03c4d9.svg" style="height:2.066ex;vertical-align:-0.471ex;"/> — потік наступного року. 2,6 року ≈ 31 місяць; місячна модель дає той самий результат. Термін окупності не бачить вартості грошей у часі, того, що буде після окупності, і розміру касового розриву: два проєкти з однаковою окупністю можуть потребувати 12 000 $ і 50 000 $. Порівняйте два проєкти з інвестицією 10 000 $: перший повертає по 5 000 $ два роки й закривається, другий — по 5 000 $ п’ять років. Термін окупності однаковий — 2 роки, але другий проєкт приносить утричі більше грошей. Тому термін окупності використовують як додатковий показник ризику, а рішення ухвалюють за NPV.</p>
+<h2 id="вартість-грошей-у-часі">6. Вартість грошей у часі</h2>
+<p>Дисконтування — операція, обернена до нарахування складних відсотків:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="FV = PV \cdot (1 + r)^t \quad \Leftrightarrow \quad PV = \frac{FV}{(1 + r)^t}" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f94357e771d.svg" style="height:5.247ex;vertical-align:-2.172ex;"/></span></p>
+<p>де <img alt="PV" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/ffa8f8f95b4.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> — теперішня вартість, <img alt="FV" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fc20513f459.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> — майбутня вартість, <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — ставка за період, <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/> — кількість періодів.</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Рік t</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Коефіцієнт при r = 15%</td>
+<td>1,000</td>
+<td>0,870</td>
+<td>0,756</td>
+<td>0,658</td>
+<td>0,572</td>
+</tr>
+<tr class="even">
+<td>Скільки сьогодні варті 1 000 $ року t</td>
+<td>1 000</td>
+<td>870</td>
+<td>756</td>
+<td>658</td>
+<td>572</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Звідки ставка.</strong> Її складають з дохідності надійних вкладень і премії за ризик. Для нового продукту малої студії ризик високий, тому реальні ставки бувають і 25–40%; 15% у прикладі — навчальне припущення. Якщо ви готові чекати рік лише за 1 150 $ замість 1 000 $, ваша особиста ставка дисконтування — 15%.</p>
+<p><strong>Три причини.</strong> Гроші сьогодні цінніші через <em>альтернативну дохідність</em> (їх можна вкласти в інший проєкт, депозит чи облігації й заробляти вже зараз), <em>інфляцію</em> (за ту саму суму через рік можна купити менше) і <em>ризик</em> (обіцяні гроші можуть не прийти). Складні відсотки працюють і в зворотний бік: 1 000 $ під 15% через 4 роки перетворяться на <img alt="1000 \cdot 1{,}15^4 \approx 1749" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f1836f5dd53.svg" style="height:2.411ex;vertical-align:-0.439ex;"/> $, тож 1 000 $ четвертого року сьогодні варті лише 572 $.</p>
+<h2 id="npv-чиста-приведена-вартість">7. NPV: чиста приведена вартість</h2>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="NPV = \sum_{t=0}^{n} \frac{CF_t}{(1 + r)^t} = CF_0 + \frac{CF_1}{1 + r} + \frac{CF_2}{(1 + r)^2} + \ldots" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fe1023b408e.svg" style="height:6.354ex;vertical-align:-2.819ex;"/></span></p>
+<p>де <img alt="CF_t" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f1374330eaa.svg" style="height:1.952ex;vertical-align:-0.357ex;"/> — грошовий потік року <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/> (<img alt="CF_0" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fac76e17305.svg" style="height:1.97ex;vertical-align:-0.375ex;"/> — інвестиція зі знаком мінус).</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Рік</th>
+<th style="text-align: right;">Потік, $</th>
+<th style="text-align: right;">Коефіцієнт</th>
+<th style="text-align: right;">Приведена вартість, $</th>
+<th style="text-align: right;">Накопичена приведена, $</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−12 000</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">−12 000</td>
+<td style="text-align: right;">−12 000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−13 200</td>
+<td style="text-align: right;">0,870</td>
+<td style="text-align: right;">−11 478</td>
+<td style="text-align: right;">−23 478</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13 600</td>
+<td style="text-align: right;">0,756</td>
+<td style="text-align: right;">10 284</td>
+<td style="text-align: right;">−13 195</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">19 200</td>
+<td style="text-align: right;">0,658</td>
+<td style="text-align: right;">12 624</td>
+<td style="text-align: right;">−570</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">19 200</td>
+<td style="text-align: right;">0,572</td>
+<td style="text-align: right;">10 978</td>
+<td style="text-align: right;">10 407</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="NPV = 10\,407" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fc99ed0d706.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> $ — удвічі менше за недисконтовану суму потоків (26 800 $). Приведені вартості пораховано з точними коефіцієнтами; з округленими до трьох знаків результат відрізнятиметься на кілька доларів.</p>
+<p><strong>Як читати NPV:</strong> <img alt="NPV &gt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f3cebcb17e8.svg" style="height:1.636ex;vertical-align:-0.09ex;"/> — проєкт дає більше, ніж <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, його приймають; <img alt="NPV &lt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f2c8cb1ea1e.svg" style="height:1.636ex;vertical-align:-0.09ex;"/> — дає менше за ставку, навіть якщо сума потоків додатна, його відхиляють; з кількох проєктів з однаковими горизонтом і ставкою обирають той, у якого NPV більший. Додатний NPV не означає «прибуток»: це надлишок над тим, що дала б альтернатива з дохідністю <img alt="r" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f323618d40d.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>. NPV = 10 407 $ означає, що продукт приносить стільки ж, скільки вкладення під 15% річних, і ще 10 407 $ у сьогоднішніх грошах зверху.</p>
+<p><strong>Дисконтований термін окупності</strong> рахують так само, як простий, але за накопиченою приведеною вартістю: <img alt="DPP = 3 + 570 / 10\,978 \approx 3{,}05" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f18e695ef33.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> року ≈ 37 місяців замість 31.</p>
+<p><strong>Горизонт має значення.</strong> Якщо оцінювати продукт лише на три роки, <img alt="NPV = -570" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/ffdf982f526.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> $, і проєкт формально відхиляють.</p>
+<h2 id="irr-внутрішня-норма-дохідності">8. IRR: внутрішня норма дохідності</h2>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sum_{t=0}^{n} \frac{CF_t}{(1 + IRR)^t} = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fcf99633f25.svg" style="height:6.354ex;vertical-align:-2.819ex;"/></span></p>
+<p>Правило: якщо <img alt="IRR &gt; r" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f71e1a40e07.svg" style="height:1.636ex;vertical-align:-0.09ex;"/>, проєкт приймають. Для продукту <img alt="IRR \approx 33{,}1\%" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f0ca71a0d7c.svg" style="height:2.136ex;vertical-align:-0.439ex;"/>, що більше за 15%: висновок збігається з NPV. IRR зручна тим, що не потребує наперед знати ставку: її порівнюють з дохідністю, яка влаштовує інвестора (рис. 2).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Профіль NPV продукту за 4 роки: як NPV залежить від ставки дисконтування, $" decoding="async" loading="lazy" src="files/811312/fig2.svg" style="width:88.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Профіль NPV продукту за 4 роки: як NPV залежить від ставки дисконтування, $</em></p>
+<p><strong>Як знайти IRR вручну: лінійна інтерполяція.</strong> Знаходять дві ставки, за яких NPV має різні знаки: за 30% <img alt="NPV = +1 355" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/ffd70804042.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> $, за 35% <img alt="NPV = -731" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f0d6569b6af.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> $.</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="IRR \approx r_1 + (r_2 - r_1) \cdot \frac{NPV_1}{NPV_1 - NPV_2} = 30\% + 5\% \cdot \frac{ 1\,355 }{ 1\,355 + 731 } \approx 33{,}2\%" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f834b2e7de0.svg" style="height:4.966ex;vertical-align:-1.891ex;"/></span></p>
+<p>Точне значення — 33,1%: інтерполяція трохи завищує, бо крива NPV вигнута, а не пряма.</p>
+<p><strong>Чим IRR зручна і чим небезпечна.</strong> IRR — одне число у відсотках, яке легко порівнювати з дохідністю депозиту чи вимогами інвестора. Але вона неявно припускає, що проміжні надходження реінвестують під ту саму ставку IRR, що для 33% нереалістично. Тому для проєктів з великими проміжними потоками фінансисти використовують модифіковану IRR (функція <code>MIRR</code> в Excel), а остаточне рішення все одно ухвалюють за NPV.</p>
+<h2 id="розрахунок-у-ms-excel">9. Розрахунок у MS Excel</h2>
+<p>Нехай грошові потоки років 0–4 стоять у клітинках B2:B6.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Що рахуємо</th>
+<th>Формула</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NPV, правильно</td>
+<td><code>=NPV(15%;B3:B6)+B2</code></td>
+<td>10 407 $</td>
+</tr>
+<tr class="even">
+<td>NPV, типова помилка</td>
+<td><code>=NPV(15%;B2:B6)</code></td>
+<td>9 050 $</td>
+</tr>
+<tr class="odd">
+<td>IRR</td>
+<td><code>=IRR(B2:B6)</code></td>
+<td>33,1%</td>
+</tr>
+<tr class="even">
+<td>Коефіцієнт дисконтування року t</td>
+<td><code>=1/(1+$E$1)^A3</code></td>
+<td>0,870 для року 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Функція <code>NPV</code> вважає перший потік діапазону записаним через рік і дисконтує його, тому інвестицію року 0 додають окремо.</p>
+<p><strong>Місячна модель.</strong> На аркуші з 48 рядками: стовпець A — місяць, B — кількість салонів <code>=MIN(10*A3;200)</code>, C — потік <code>=20*B3-2400</code>, D — накопичений потік (D2 = −12 000, D3 = D2+C3). Касовий розрив — <code>=MIN(D2:D50)</code>, місяць окупності — перший рядок, де D ≥ 0. Річні потоки — <code>=SUM(C3:C14)</code> тощо. У місячній моделі можна дисконтувати щомісяця за місячною ставкою <img alt="(1{,}15)^{1/12} - 1 \approx 1{,}17\%" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f8490d31aa1.svg" style="height:2.587ex;vertical-align:-0.566ex;"/>, і результат трохи відрізнятиметься від річного.</p>
+<p><strong>Перевірка IRR.</strong> Поставте в клітинку ставки значення IRR і переконайтеся, що NPV дорівнює нулю; або скористайтеся «Аналіз «що як»» → «Підбір параметра»: NPV = 0 зміною ставки. Для потоків із нерегулярними датами (оплата етапами в різні дні) є функції <code>XNPV</code> і <code>XIRR</code>: вони дисконтують кожен потік за точною кількістю днів.</p>
+<h2 id="порівняння-варіантів-власний-сервер-чи-хмара">10. Порівняння варіантів: власний сервер чи хмара</h2>
+<p>Дисконтування потрібне не лише для прибуткових проєктів. Студії потрібна інфраструктура на 4 роки: власний сервер (варіант А) коштує 6 000 $ на старті й приблизно 1 000 $ на рік обслуговування, хмара (варіант Б) — 2 800 $ на рік. Без дисконтування сервер дешевший (10 000 $ проти 11 200 $). Сума коефіцієнтів дисконтування за роки 1–4 при 15% (коефіцієнт ануїтету) дорівнює 2,855:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="PV_A = 6000 + 1000 \cdot 2{,}855 \approx 8\,855, \qquad PV_B = 2800 \cdot 2{,}855 \approx 7\,994" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f46eca5ee61.svg" style="height:1.984ex;vertical-align:-0.439ex;"/></span></p>
+<p>За приведеною вартістю хмара дешевша. Інакше кажучи, купівля сервера — це інвестиція 6 000 $, що щороку заощаджує 1 800 $ оренди; її IRR лише 7,7%, менше за ставку 15%. У Темі #06 це порівняння уточнимо: врахуємо електроенергію, адміністрування й простої, яких тут немає.</p>
+<p><strong>Як читати порівняння витрат.</strong> Коли обидва варіанти — лише витрати, обирають той, у якого приведена вартість витрат менша. Так само порівнюють купівлю обладнання й лізинг, безстрокову ліцензію й підписку на програмне забезпечення, ремонт старого комп’ютерного парку й купівлю нового: усі суми переводять у сьогоднішні гроші за однаковий строк і з однаковою ставкою.</p>
+<h2 id="особливі-випадки">11. Особливі випадки</h2>
+<p><strong>Кілька змін знака потоку.</strong> Якщо через кілька років потрібне нове велике вкладення (наприклад, переписати продукт), потік змінює знак кілька разів, і IRR може мати кілька значень. Рішення ухвалюють за NPV.</p>
+<p><strong>Проєкти різного масштабу.</strong> Вища IRR не означає більше грошей: 100% від 100 $ менше, ніж 20% від 10 000 $. Порівнюють NPV.</p>
+<p><strong>Проєкт не окупається за горизонт.</strong> Якщо накопичений потік до кінця горизонту лишається від’ємним, термін окупності не визначений, <img alt="NPV &lt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/f2c8cb1ea1e.svg" style="height:1.636ex;vertical-align:-0.09ex;"/>, а IRR від’ємна або не існує. За повільнішого зростання (+6 салонів на місяць) NPV продукту стає від’ємним: <img alt="-10 013" class="lecture-formula" decoding="async" loading="lazy" src="files/811312/fd9d9b2d418.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> $, а касовий розрив зростає до 34 800 $.</p>
+<p><strong>Простий термін окупності в межах горизонту, а NPV від’ємний.</strong> Гроші повертаються, але пізно: дисконтований термін окупності виходить за горизонт.</p>
+<p><strong>Швидке зростання.</strong> За +20 салонів на місяць NPV зростає до 27 163 $, IRR — до 78%: темп набору клієнтів часто важить більше за ціну.</p>
+<p><strong>Інвестиція розтягнута в часі.</strong> Якщо розробку оплачують частинами протягом першого року, частина інвестиції потрапляє в потік року 1 і дисконтується; NPV трохи зростає порівняно з оплатою всієї суми на старті.</p>
+<p><strong>Ризик змінюється з часом.</strong> Для нового продукту беруть вищу ставку (25–40%), для зрілого — нижчу. За ставки 25% NPV бота знижується до 3 839 $, але лишається додатним.</p>
+<h2 id="типові-помилки">12. Типові помилки</h2>
+<ul>
+<li><strong>Ділять інвестицію на прибуток повного навантаження.</strong> Отримують 5,9 місяця замість 31. Будують накопичений потік з урахуванням набору клієнтів.</li>
+<li><strong>Не враховують касовий розрив.</strong> Потрібно 25 200 $, а не 9 440 $.</li>
+<li><strong>Включають інвестицію року 0 у діапазон функції NPV.</strong> Отримують 9 050 $ замість 10 407 $.</li>
+<li><strong>Порівнюють IRR проєктів різного масштабу.</strong> Обирають за NPV.</li>
+<li><strong>Плутають прибуток із грошовим потоком.</strong> Амортизація — не гроші, а покупка обладнання — гроші року 0.</li>
+<li><strong>Обирають горизонт довільно.</strong> Три роки замість чотирьох роблять NPV від’ємним.</li>
+<li><strong>Дисконтують рік 0.</strong> Інвестицію на старті множать на 0,870, хоча вона вже в сьогоднішніх грошах: коефіцієнт року 0 дорівнює 1.</li>
+<li><strong>Записують ставку цілим числом.</strong> <code>=NPV(15;B3:B6)</code> означає ставку 1 500%, і NPV виходить майже нульовим. Ставку вводять як 15% або 0,15.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Бот за підпискою окупається не за 5,9 місяця, а приблизно за 31 місяць, і на старті студії потрібно не 9 440 $, а 25 200 $ — це касовий розрив. Проте його чиста приведена вартість 10 407 $ за 4 роки при ставці 15% додатна, а внутрішня норма дохідності 33,1% перевищує ставку, тож вкладати в продукт варто. Рішення ухвалюють за NPV, а термін окупності й IRR доповнюють його. Дисконтування допомагає порівнювати й варіанти витрат: за приведеною вартістю хмара дешевша за власний сервер, а повну вартість володіння інфраструктурою розглянемо в Темі #06.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чому розрахунок «інвестиція / щомісячний прибуток» дає хибний термін окупності для продукту з поступовим набором клієнтів?</li>
+<li>Що таке касовий розрив і чому продукт з додатним NPV може закритися до виходу на прибуток?</li>
+<li>Чому гроші сьогодні цінніші за ту саму суму в майбутньому і як це враховує ставка дисконтування?</li>
+<li>Чому інвестицію року 0 не включають у діапазон функції NPV у MS Excel? Яка помилка виникне?</li>
+<li>Коли висновки за NPV та IRR можуть не збігатися і за яким показником тоді ухвалюють рішення?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Грошовий потік</strong> — гроші, що реально надходять і витрачаються в кожному періоді.</li>
+<li><strong>Касовий розрив</strong> — найбільша сума, яку треба мати для фінансування інвестиції й збитків до виходу продукту на прибуток.</li>
+<li><strong>Термін окупності</strong> — час, за який накопичені надходження покривають усі вкладення.</li>
+<li><strong>Дисконтування</strong> — перерахунок майбутньої суми в її вартість сьогодні.</li>
+<li><strong>Ставка дисконтування</strong> — мінімальна дохідність, яка влаштовує інвестора з урахуванням ризику.</li>
+<li><strong>Чиста приведена вартість (NPV)</strong> — сума всіх грошових потоків проєкту, перерахованих у сьогоднішні гроші.</li>
+<li><strong>Внутрішня норма дохідності (IRR)</strong> — ставка дисконтування, за якої чиста приведена вартість дорівнює нулю.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Череп А. В., Бугай В. З. Аналіз інвестиційних проектів : практикум. Київ : Кондор, 2025. 260 с. ISBN 978-966-351-369-0.</li>
+<li>Боярко І. М. Інвестиційний аналіз : навч. посіб. Київ : Центр учб. л-ри, 2025. 400 с. ISBN 978-611-01-0002-1.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-praktychnoi-roboty-04.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до практичної роботи #04</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-05-investytsiina-otsinka-it-produktu.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #05. Інвестиційна оцінка ІТ-продукту</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811313/EPV-05-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #05. Окупність інвестицій: NPV, IRR і термін окупності (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>186 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811314/EPV-05-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #05. Окупність інвестицій: NPV, IRR і термін окупності</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>295 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-05-investytsiina-otsinka-it-produktu.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #05. Інвестиційна оцінка ІТ-продукту</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-05.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #05</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-green-50 text-green-700 ring-green-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25v13.5A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V5.25zM3 9h18M3 15h18M9 3v18"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/990005/EPV-05-dani-variantiv.xlsx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Дані варіантів до практичної роботи #05</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Таблиця Excel</span><span aria-hidden="true">·</span><span>54 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

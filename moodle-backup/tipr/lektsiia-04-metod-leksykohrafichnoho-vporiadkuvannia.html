@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #04. Метод лексикографічного впорядкування — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #04. Метод лексикографічного впорядкування Мета і завдання лекції Ознайомити с…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s05" class="hover:text-accent">Тема #04. Метод лексикографічного впорядкування</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #04. Метод лексикографічного впорядкування</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/129/TIPR-04-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-04.-метод-лексикографічного-впорядкування">Тема #04. Метод лексикографічного впорядкування</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із методом лексикографічного впорядкування як способом багатокритеріального вибору за критеріями, упорядкованими за важливістю, з його властивостями, перевагами й обмеженнями; навчити впорядковувати альтернативи лексикографічно, визначати вирішальний критерій для кожної пари та оцінювати вплив порядку критеріїв на результат.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: правило лексикографічної переваги, поняття пріоритету критеріїв і вирішального критерію, властивості лексикографічного порядку (повнота, транзитивність, некомпенсаційність), зв’язок методу з множиною Еджворта–Парето; <strong>вміти</strong>: кодувати якісні шкали, будувати лексикографічно впорядкований список, обґрунтовувати місце кожної альтернативи, розпізнавати рівноцінні альтернативи та аналізувати, як зміна пріоритетів змінює результат.</p>
+<hr/>
+<h2 id="вступ-від-словника-до-сортування-даних">1. Вступ: від словника до сортування даних</h2>
+<p>Назва методу походить від <strong>словника</strong> (лексикону): слова в ньому впорядковано спершу за першою літерою, за однакової першої — за другою, і так далі. Тією самою логікою можна впорядковувати будь-які об’єкти з кількома ознаками, якщо ознаки розташовано за важливістю: головна ознака вирішує все, а наступна береться до уваги лише за рівності попередніх.</p>
+<p>Така логіка природна для людей і тому поширена в повсякденних рішеннях:</p>
+<ul>
+<li><strong>вступна кампанія</strong> — рейтингові списки вступників: спершу конкурсний бал, за рівності — додаткові показники;</li>
+<li><strong>медальний залік</strong> спортивних змагань — країни впорядковують за кількістю золотих медалей, за рівності — срібних, далі — бронзових;</li>
+<li><strong>службове старшинство</strong> — посада, звання, стаж, як у лабораторній роботі #04.</li>
+</ul>
+<p>В інформаційних технологіях лексикографічний порядок — один із найуживаніших:</p>
+<ul>
+<li><strong>сортування за кількома ключами</strong>: <code>ORDER BY</code> з кількома полями в SQL, сортування таблиць у застосунках;</li>
+<li><strong>порівняння кортежів і рядків</strong> у мовах програмування: Python, наприклад, порівнює кортежі саме лексикографічно;</li>
+<li><strong>номери версій програм</strong> за схемою «мажорна.мінорна.виправлення»: версія 2.1.10 новіша за 2.1.9, бо вирішує перша відмінна складова;</li>
+<li><strong>алфавітне впорядкування</strong> рядків — власне «словниковий» порядок.</li>
+</ul>
+<p>Лексикографічний принцип настільки звичний, що ми застосовуємо його несвідомо: порівнюючи два чотирицифрові числа, скажімо 3712 і 3698, ми дивимося спершу на тисячі (однакові), потім на сотні (7 &gt; 6) — і на цьому зупиняємося, хоча в другого числа більші десятки й одиниці. Старший розряд важить більше за будь-яку комбінацію молодших — це і є некомпенсаційність, про яку йтиметься в розділі 4.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Альтернатива</strong> — один із можливих варіантів вибору; тут — учасник, якого треба розташувати в списку.</p>
+<p><strong>Критерій</strong> — ознака, за якою порівнюють альтернативи (посада, звання, вік).</p>
+<p><strong>Пріоритет (важливість) критеріїв</strong> — упорядкування критеріїв від найважливішого до найменш важливого, задане особою, яка приймає рішення. Критерії нумерують за спаданням важливості: <img alt="X_1" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f580c2173eb.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> — найважливіший.</p>
+<p><strong>Лексикографічна перевага</strong> — альтернатива краща, якщо вона краща за першим критерієм; за рівності за першим — якщо краща за другим; і так далі.</p>
+<p><strong>Вирішальний критерій</strong> для пари альтернатив — перший за важливістю критерій, за яким їхні оцінки різняться; саме він визначає, яка з двох вища.</p>
+<p><strong>Лексикографічний порядок</strong> — упорядкування всіх альтернатив за правилом лексикографічної переваги.</p>
+<p><strong>Рівноцінні альтернативи</strong> — альтернативи з однаковими оцінками за всіма критеріями; лексикографічне правило їх не розрізняє.</p>
+<p><strong>Некомпенсаційний метод</strong> — метод, у якому перевага за менш важливим критерієм не може компенсувати програш за важливішим, хоч якою великою вона була б.</p>
+<p><strong>Ієрархія (шкала) якісного критерію</strong> — упорядкування можливих значень від кращого до гіршого, наприклад посади від ректора до студента.</p>
+<h2 id="постановка-задачі-та-правило">3. Постановка задачі та правило</h2>
+<h3 id="формальне-правило">3.1. Формальне правило</h3>
+<p>Нехай задано множину альтернатив <img alt="A = \{a_1, a_2, \dots, a_n\}" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fe53f417e10.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, кожна з яких оцінюється за <img alt="k" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f0d0f5e2c9c.svg" style="height:1.595ex;vertical-align:-0.025ex;"/> критеріями, упорядкованими за важливістю: <img alt="X_1(a_i), X_2(a_i), \dots, X_k(a_i)" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f1363064269.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Більше значення вважаємо кращим.</p>
+<p>Альтернатива <img alt="a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f82ae23485b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/> <strong>лексикографічно краща</strong> за <img alt="a_r" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f4391b4ab34.svg" style="height:1.355ex;vertical-align:-0.357ex;"/> (<img alt="a_i \succ a_r" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fadbb7f126d.svg" style="height:1.576ex;vertical-align:-0.357ex;"/>), якщо виконується одна з умов:</p>
+<ol type="1">
+<li><img alt="X_1(a_i) &gt; X_1(a_r)" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fe39e67785b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>;</li>
+<li>існує <img alt="L &lt; k" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f625d4509fc.svg" style="height:1.661ex;vertical-align:-0.09ex;"/> таке, що <img alt="X_j(a_i) = X_j(a_r)" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fbc03c3f679.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> для всіх <img alt="j = \overline{1,L}" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f18ef4d5b84.svg" style="height:2.724ex;vertical-align:-0.462ex;"/>, і <img alt="X_{L+1}(a_i) &gt; X_{L+1}(a_r)" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f7830ea84e2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</li>
+</ol>
+<p>Інакше кажучи, <img alt="a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f82ae23485b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/> краща, якщо вона має більше значення за першим критерієм, <strong>незважаючи на те</strong>, наскільки добрі чи погані її значення за іншими критеріями. Лише за збігу за першим критерієм розглядають другий, лише за збігу й за другим — третій тощо.</p>
+<p><strong>Приклад.</strong> Кожен рядок матриці — оцінки однієї альтернативи за чотирма критеріями. Лексикографічне впорядкування рядків (зверху — найкращий):</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{pmatrix} 8 &amp; 12 &amp; 2 &amp; 4 \\ 11 &amp; 1 &amp; 3 &amp; 4 \\ 9 &amp; 6 &amp; 5 &amp; 3 \\ 10 &amp; 2 &amp; 7 &amp; 5 \end{pmatrix} \;\longrightarrow\; \begin{pmatrix} 11 &amp; 1 &amp; 3 &amp; 4 \\ 10 &amp; 2 &amp; 7 &amp; 5 \\ 9 &amp; 6 &amp; 5 &amp; 3 \\ 8 &amp; 12 &amp; 2 &amp; 4 \end{pmatrix}" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f139088feaf.svg" style="height:11.765ex;vertical-align:-5.317ex;"/></span></p>
+<p>Рядок <img alt="(11, 1, 3, 4)" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f40c8c4e604.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> найкращий, бо має найбільше значення першого критерію — попри найменші значення другого. Рядок <img alt="(8, 12, 2, 4)" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fa5d014b856.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> останній, хоча його другий критерій найбільший.</p>
+<h3 id="якісні-критерії">3.2. Якісні критерії</h3>
+<p>Якщо критерій якісний, його значення спершу впорядковують <strong>ієрархією</strong> від кращого до гіршого. Для задачі лабораторної роботи #04 («старшинство» учасників конференції):</p>
+<ul>
+<li><strong>посада:</strong> ректор &gt; проректор &gt; декан &gt; завідувач кафедри &gt; професор &gt; доцент &gt; старший викладач &gt; асистент &gt; аспірант &gt; студент;</li>
+<li><strong>звання і ступінь:</strong> (академік, доктор наук) &gt; (професор, доктор наук) &gt; (професор, кандидат наук) &gt; (доцент, кандидат наук) &gt; (доцент, без ступеня) &gt; (без звання, кандидат наук) &gt; (без звання, без ступеня);</li>
+<li><strong>вік, стаж на посаді, стаж науково-педагогічної діяльності:</strong> більше значення — «старший».</li>
+</ul>
+<p>Пріоритет критеріїв: посада → звання і ступінь → вік → стаж на посаді → стаж науково-педагогічної діяльності.</p>
+<h3 id="наскрізний-приклад">3.3. Наскрізний приклад</h3>
+<p>Упорядкуємо за «старшинством» вісім учасників:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>№</th>
+<th>ПІБ</th>
+<th>Посада</th>
+<th>Звання і ступінь</th>
+<th>Вік</th>
+<th>Стаж на посаді</th>
+<th>Стаж наук.-пед. діяльності</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>П1</td>
+<td>Коваленко О. П.</td>
+<td>декан</td>
+<td>(професор, доктор наук)</td>
+<td>52</td>
+<td>6</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>П2</td>
+<td>Ткаченко І. В.</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>45</td>
+<td>8</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>П3</td>
+<td>Мельник С. А.</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>45</td>
+<td>5</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>П4</td>
+<td>Шевченко Н. О.</td>
+<td>доцент</td>
+<td>(доцент, кандидат наук)</td>
+<td>39</td>
+<td>10</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>П5</td>
+<td>Бондар В. М.</td>
+<td>доцент</td>
+<td>(без звання, кандидат наук)</td>
+<td>50</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>П6</td>
+<td>Кравченко Д. С.</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>П7</td>
+<td>Олійник Т. Р.</td>
+<td>аспірант</td>
+<td>(без звання, без ступеня)</td>
+<td>26</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>П8</td>
+<td>Лисенко А. Ю.</td>
+<td>студент</td>
+<td>(без звання, без ступеня)</td>
+<td>21</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Після кодування ієрархій (посада: ректор = 10, …, студент = 1; звання: (академік, доктор наук) = 7, …, (без звання, без ступеня) = 1; числові критерії — як є) кожен учасник отримує вектор оцінок, упорядкованих за важливістю:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>№</th>
+<th>ПІБ</th>
+<th>X₁ посада</th>
+<th>X₂ звання</th>
+<th>X₃ вік</th>
+<th>X₄ стаж на посаді</th>
+<th>X₅ стаж наук.-пед.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>П1</td>
+<td>Коваленко О. П.</td>
+<td>8</td>
+<td>6</td>
+<td>52</td>
+<td>6</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>П2</td>
+<td>Ткаченко І. В.</td>
+<td>5</td>
+<td>4</td>
+<td>45</td>
+<td>8</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>П3</td>
+<td>Мельник С. А.</td>
+<td>5</td>
+<td>4</td>
+<td>45</td>
+<td>5</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>П4</td>
+<td>Шевченко Н. О.</td>
+<td>5</td>
+<td>4</td>
+<td>39</td>
+<td>10</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>П5</td>
+<td>Бондар В. М.</td>
+<td>5</td>
+<td>2</td>
+<td>50</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>П6</td>
+<td>Кравченко Д. С.</td>
+<td>2</td>
+<td>1</td>
+<td>26</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>П7</td>
+<td>Олійник Т. Р.</td>
+<td>2</td>
+<td>1</td>
+<td>26</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>П8</td>
+<td>Лисенко А. Ю.</td>
+<td>1</td>
+<td>1</td>
+<td>21</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Коди потрібні лише для того, щоб порівнювати значення <strong>одного</strong> критерію; їх не додають і не порівнюють між різними критеріями. Посада «доцент» має код 5, а звання (доцент, кандидат наук) — код 4, але це ніяк не пов’язані числа.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Будь-які дві різні альтернативи порівнювані.</strong> Якщо оцінки двох альтернатив різняться хоча б за одним критерієм, перший такий критерій і вирішує, яка з них краща. Тому, на відміну від відношення домінування (Тема #03), тут немає непорівнюваних пар, а лексикографічний порядок — <strong>повний</strong>: усі альтернативи вишиковуються в один ряд. Нічия можлива лише для повністю однакових альтернатив.</p>
+<p><strong>2. Транзитивність.</strong> Якщо <img alt="a \succ b" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f41c03d1047.svg" style="height:1.663ex;vertical-align:-0.093ex;"/> і <img alt="b \succ c" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f6e651e1f78.svg" style="height:1.663ex;vertical-align:-0.093ex;"/>, то <img alt="a \succ c" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fc235984795.svg" style="height:1.312ex;vertical-align:-0.093ex;"/>. Тому впорядкування коректне: список не містить «циклів» і не залежить від того, у якому порядку порівнювати пари.</p>
+<p><strong>3. Некомпенсаційність.</strong> Жодна перевага за менш важливим критерієм не компенсує програшу за важливішим. У прикладі доцент Бондар (50 років) стоїть нижче за доцента Шевченко (39 років), бо в Шевченко вище звання, а звання важливіше за вік. Це й сила методу (прозорість, стійкість до «торгу» між критеріями), і його слабкість (менш важливі критерії майже не впливають).</p>
+<p><strong>4. Зв’язок із множиною Еджворта–Парето.</strong> Лексикографічно найкраща альтернатива завжди належить множині Еджворта–Парето. Чому: якби її домінувала інша альтернатива, та була б не гіршою за всіма критеріями й кращою хоча б за одним, а отже, лексикографічно кращою — суперечність. Тому лексикографічне впорядкування — один із способів зробити остаточний вибір серед альтернатив, що залишилися після Теми #03.</p>
+<p><strong>5. Результат залежить від порядку критеріїв.</strong> Пріоритет критеріїв — рішення особи, яка приймає рішення, і його зміна може змінити впорядкування (розділ 6.3). Тому пріоритет має бути обґрунтованим і зафіксованим <strong>до</strong> впорядкування.</p>
+<h2 id="метод-лексикографічного-впорядкування">5. Метод лексикографічного впорядкування</h2>
+<h3 id="алгоритм">5.1. Алгоритм</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Упорядкувати критерії за важливістю: <img alt="X_1, X_2, \dots, X_k" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f2eb4df45e7.svg" style="height:1.984ex;vertical-align:-0.439ex;"/>.</li>
+<li>Для якісних критеріїв записати ієрархію значень від кращого до гіршого; для кількісних — визначити, яке значення краще (більше чи менше).</li>
+<li>Розбити альтернативи на групи за значенням <img alt="X_1" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f580c2173eb.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> і розташувати групи від кращої до гіршої.</li>
+<li>У кожній групі, де більше однієї альтернативи, упорядкувати їх за <img alt="X_2" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f20f007b4dd.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>; за рівності <img alt="X_2" class="lecture-formula" decoding="async" loading="lazy" src="files/128/f20f007b4dd.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> — за <img alt="X_3" class="lecture-formula" decoding="async" loading="lazy" src="files/128/fdaec653ef9.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> і так далі.</li>
+<li>Альтернативи, однакові за всіма критеріями, позначити як рівноцінні (їхній взаємний порядок довільний).</li>
+<li>Для кожної пари сусідніх альтернатив указати <strong>вирішальний критерій</strong> — це обґрунтування списку.</li>
+</ol>
+<h3 id="приклад">5.2. Приклад</h3>
+<p><strong>Приклад.</strong> Групуємо учасників за посадою: декан (Коваленко) — найвища посада, далі чотири доценти, два аспіранти й студент.</p>
+<ul>
+<li><strong>Доценти.</strong> За званням: у Ткаченка, Мельник і Шевченко — (доцент, кандидат наук), у Бондаря — (без звання, кандидат наук). Бондар іде останнім серед доцентів, хоча він найстарший за віком: вирішальним став другий критерій. Серед трьох інших за віком: Ткаченко і Мельник — 45 років, Шевченко — 39, тож Шевченко нижче. Ткаченка й Мельник розрізняє лише четвертий критерій — стаж на посаді: 8 років проти 5.</li>
+<li><strong>Аспіранти.</strong> Кравченко й Олійник однакові за посадою, званням, віком (26) і стажем на посаді (2); розрізняє лише п’ятий критерій — стаж науково-педагогічної діяльності: 3 роки в Олійник проти 1 року в Кравченка.</li>
+</ul>
+<p>Результат:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Місце</th>
+<th>ПІБ</th>
+<th>Посада</th>
+<th>Вирішальний критерій (порівняно з попереднім)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Коваленко О. П.</td>
+<td>декан</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ткаченко І. В.</td>
+<td>доцент</td>
+<td>1. посада</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Мельник С. А.</td>
+<td>доцент</td>
+<td>4. стаж на посаді</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Шевченко Н. О.</td>
+<td>доцент</td>
+<td>3. вік</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Бондар В. М.</td>
+<td>доцент</td>
+<td>2. звання і ступінь</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Олійник Т. Р.</td>
+<td>аспірант</td>
+<td>1. посада</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Кравченко Д. С.</td>
+<td>аспірант</td>
+<td>5. стаж наук.-пед. діяльності</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Лисенко А. Ю.</td>
+<td>студент</td>
+<td>1. посада</td>
+</tr>
+</tbody>
+</table></div>
+<p>Зверніть увагу: у цьому прикладі вирішальним виявляється кожен із п’яти критеріїв — для різних пар.</p>
+<h3 id="реалізація-в-програмах">5.3. Реалізація в програмах</h3>
+<p>Лексикографічний порядок легко автоматизувати, і саме тому він такий поширений в ІТ. Досить закодувати якісні шкали числами (більше — краще) і сортувати за <strong>складеним ключем</strong> — кортежем значень у порядку важливості критеріїв:</p>
+<pre><code>sorted(participants,
+       key=lambda p: (p.posada, p.zvannia, p.vik,
+                      p.stazh, p.stazh_np),
+       reverse=True)</code></pre>
+<p>Той самий результат дає <strong>послідовне стійке сортування</strong>: спершу за найменш важливим критерієм, потім за наступним і наостанок — за найважливішим. Стійке сортування не змінює взаємного порядку однакових за поточним ключем елементів, тож упорядкування за менш важливими критеріями зберігається всередині груп. У MS Excel це вікно «Сортування» з кількома рівнями, у SQL — <code>ORDER BY</code> з кількома полями.</p>
+<h3 id="перевірка-результату">5.4. Перевірка результату</h3>
+<p>Упорядкований список вважають обґрунтованим, якщо виконано чотири умови. Саме їх перевіряють у звіті лабораторної роботи.</p>
+<ol type="1">
+<li><strong>Ієрархії якісних критеріїв записано явно</strong> й застосовано однаково до всіх альтернатив (зокрема, скорочені назви посад віднесено до правильних рівнів).</li>
+<li><strong>Для кожної пари сусідніх альтернатив указано вирішальний критерій</strong>, і за всіма важливішими критеріями їхні оцінки справді однакові.</li>
+<li><strong>Жодна альтернатива не стоїть вище за іншу, маючи гіршу оцінку за вирішальним критерієм.</strong> Це перевіряють, переглядаючи список зверху вниз: за першим критерієм значення не зростають; у межах групи з однаковим першим критерієм не зростають значення другого, і так далі.</li>
+<li><strong>Рівноцінні альтернативи позначено</strong> окремо.</li>
+</ol>
+<p>Для наскрізного прикладу всі умови виконано: таблиця розділу 5.2 містить вирішальний критерій для кожної з семи пар сусідів, рівноцінних учасників немає.</p>
+<h3 id="порівняння-з-іншими-методами-багатокритеріального-вибору">5.5. Порівняння з іншими методами багатокритеріального вибору</h3>
+<p>Лексикографічне впорядкування — один із кількох методів, які розглядаються в курсі. Вони різняться тим, яку інформацію вимагають від особи, яка приймає рішення, і що дають у результаті:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Метод</th>
+<th>Що потрібно від особи, яка приймає рішення</th>
+<th>Результат</th>
+<th>Компенсація між критеріями</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Множина Еджворта–Парето (Тема #03)</td>
+<td>лише напрямок кожного критерію</td>
+<td>множина недомінованих альтернатив</td>
+<td>— (критерії не зіставляються)</td>
+</tr>
+<tr class="even">
+<td>Лексикографічне впорядкування (Тема #04)</td>
+<td>порядок критеріїв за важливістю</td>
+<td>повний порядок альтернатив</td>
+<td>немає</td>
+</tr>
+<tr class="odd">
+<td>Зважена сума критеріїв (Тема #05)</td>
+<td>числові вагові коефіцієнти, нормалізація</td>
+<td>повний порядок за значенням згортки</td>
+<td>повна</td>
+</tr>
+<tr class="even">
+<td>Метод аналізу ієрархій (Тема #06)</td>
+<td>попарні порівняння критеріїв і альтернатив</td>
+<td>вектор пріоритетів альтернатив</td>
+<td>часткова, через ваги</td>
+</tr>
+</tbody>
+</table></div>
+<p>Лексикографічний метод займає проміжне місце: він вимагає більше, ніж множина Еджворта–Парето (порядок критеріїв), але значно менше, ніж зважена сума (точні ваги). Це робить його зручним, коли особа, яка приймає рішення, може впевнено сказати, що важливіше, але не може сказати, «наскільки» важливіше.</p>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Рівноцінні альтернативи.</strong> Альтернативи, однакові за всіма критеріями, лексикографічне правило не розрізняє. Їх розташовують поруч і в звіті зазначають як рівноцінні; порядок між ними довільний. Такі учасники є у варіанті 11 лабораторної роботи #04 (дані методичних вказівок). Для кожної такої пари у звіті досить одного речення, наприклад: «Учасники С3 і С7 рівноцінні: їхні оцінки за всіма п’ятьма критеріями збігаються».</p>
+<p><strong>6.2. Рішення на останньому критерії.</strong> Іноді пари розрізняються лише за п’ятим, найменш важливим критерієм — як аспіранти в наскрізному прикладі. У лабораторній роботі #04 до п’ятого критерію доходить порівняння у варіантах 1, 3, 4, 6, 8, 9, 11, 12, 13, 19. Тут легко помилитися, пропустивши перевірку проміжних критеріїв.</p>
+<p><strong>6.3. Зміна пріоритетів.</strong> Якщо поставити вік перед званням, порядок змінюється: Бондар (50 років) піднімається вище за Шевченко (39 років). Усього порядок стає таким: Коваленко → Бондар → Ткаченко → Мельник → Шевченко → Олійник → Кравченко → Лисенко (замість Коваленко → Ткаченко → Мельник → Шевченко → Бондар → Олійник → Кравченко → Лисенко). Тому пріоритети — не технічна деталь, а суттєве рішення.</p>
+<p><strong>6.4. Кількісні критерії з близькими значеннями.</strong> Якщо перший критерій кількісний і вимірюється точно (наприклад, дохід у гривнях), значення майже ніколи не збігаються, і всі інші критерії фактично не використовуються. Тоді застосовують <strong>лексикографічне впорядкування з допусками</strong>: значення, що різняться менше ніж на заданий поріг, вважають рівними й переходять до наступного критерію. Наприклад, двоє вступників мають конкурсні бали 185,6 і 185,3, а за другим критерієм (середній бал атестата) — 11,2 і 11,8. За звичайного лексикографічного правила вищим буде перший (185,6 &gt; 185,3), і атестат не врахують узагалі. Якщо ж задати допуск 0,5 бала, конкурсні бали вважаються рівними, і вищим стає другий вступник завдяки атестату. Близька ідея — метод послідовних поступок, у якому за кожним наступним критерієм оптимізують, дозволивши попередньому погіршитися не більше ніж на задану величину.</p>
+<p><strong>6.5. Критерій, який мінімізують.</strong> Якщо кращим є менше значення (вартість, час), його «перевертають» перед порівнянням: множать на <img alt="-1" class="lecture-formula" decoding="async" loading="lazy" src="files/128/ff0fb810e14.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> або змінюють напрямок сортування саме для цього ключа.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Сума чи середнє замість лексикографії.</strong> Бали за різними критеріями не додають: метод порівнює критерії по черзі, а не разом.</li>
+<li><strong>Перехід до наступного критерію без рівності.</strong> Другий критерій розглядають <strong>лише</strong> за рівності першого; якщо перший різний, другий не має значення.</li>
+<li><strong>Неправильна ієрархія якісного критерію.</strong> Помилка в порядку посад чи звань змінює весь список; ієрархію записують явно до впорядкування.</li>
+<li><strong>Плутанина скорочень.</strong> «Зав. кафедри» і «завідувач кафедри», «ст. викладач» і «старший викладач» — та сама посада.</li>
+<li><strong>Пропущені проміжні критерії.</strong> Якщо пару розрізняє п’ятий критерій, треба переконатися, що за першими чотирма оцінки справді однакові.</li>
+<li><strong>Довільний порядок рівноцінних без пояснення.</strong> Однакових за всіма критеріями учасників позначають як рівноцінних, а не розташовують «навмання» мовчки.</li>
+<li><strong>Необґрунтований список.</strong> Для кожної пари сусідів має бути вказаний вирішальний критерій.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Метод лексикографічного впорядкування розташовує альтернативи за критеріями, упорядкованими за важливістю: кожен наступний критерій враховують лише за рівності всіх попередніх. Метод дає повний порядок без непорівнюваних пар, легко пояснюється й автоматизується (сортування за складеним ключем), а його найкраща альтернатива завжди належить множині Еджворта–Парето. Водночас він некомпенсаційний і чутливий до вибору пріоритетів: у наскрізному прикладі доцент Бондар, найстарший за віком, опинився нижче за колегу з вищим званням, а перестановка віку й звання змінює список. Тому метод доречний там, де ієрархія критеріїв справді жорстка й обґрунтована, як-от службове старшинство чи рейтинги вступників.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Сформулюйте правило лексикографічної переваги й поясніть, коли враховують другий критерій.</li>
+<li>Чому в лексикографічному порядку немає непорівнюваних альтернатив, на відміну від відношення домінування?</li>
+<li>Що означає некомпенсаційність методу? Наведіть приклад із наскрізного прикладу лекції.</li>
+<li>Чому лексикографічно найкраща альтернатива завжди належить множині Еджворта–Парето?</li>
+<li>Як зміна пріоритетів критеріїв впливає на результат і що роблять, якщо перший критерій кількісний і майже не має однакових значень?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Лексикографічна перевага</strong> — перевага альтернативи за першим критерієм, за якого оцінки різняться, з урахуванням пріоритету критеріїв.</li>
+<li><strong>Пріоритет критеріїв</strong> — упорядкування критеріїв від найважливішого до найменш важливого.</li>
+<li><strong>Вирішальний критерій</strong> — перший за важливістю критерій, за яким оцінки двох альтернатив різняться.</li>
+<li><strong>Лексикографічний порядок</strong> — повне впорядкування альтернатив за правилом лексикографічної переваги.</li>
+<li><strong>Рівноцінні альтернативи</strong> — альтернативи з однаковими оцінками за всіма критеріями.</li>
+<li><strong>Некомпенсаційний метод</strong> — метод, у якому перевага за менш важливим критерієм не компенсує програшу за важливішим.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Мічківський С. М., Подольський Р. Ю., Талапов Т. К. <a class="autolink" href="files/166/MichkivskyiSM_PodolskyiRYu_TalapovTK-Systemy_ta_metody_pryiniattia_rishen.pdf">Системи та методи прийняття рішень : методичні вказівки</a>. Старобільськ : ЛНАУ, 2020. 80 с. Розд. 2, с. 19–27.</li>
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0. § 1.6 (суміжний метод послідовних поступок).</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. § 10.1 (суміжний метод послідовних поступок).</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-03.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #03</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-04-metod-leksykohrafichnoho-vporiadkuvannia.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #04. Метод лексикографічного впорядкування</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/129/TIPR-04-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #04. Метод лексикографічного впорядкування (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>95 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/130/TIPR-04-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #04. Метод лексикографічного впорядкування</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>590 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-04-metod-leksykohrafichnoho-vporiadkuvannia.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #04. Метод лексикографічного впорядкування</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-04.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #04</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

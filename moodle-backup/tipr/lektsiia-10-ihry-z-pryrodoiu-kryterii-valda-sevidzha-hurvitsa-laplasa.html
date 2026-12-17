@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа Мета і завдан…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s11" class="hover:text-accent">Тема #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/160/TIPR-10-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-10.-ігри-з-природою.-критерії-вальда-севіджа-гурвіца-лапласа">Тема #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із задачами прийняття рішень в умовах ризику й невизначеності, моделлю «гри з природою» та критеріями вибору Байєса, Вальда, Севіджа, Гурвіца й Лапласа, з їхнім зв’язком зі ставленням особи, яка приймає рішення, до ризику; навчити будувати матрицю ризиків, обирати оптимальну стратегію за кожним критерієм, досліджувати залежність критерію Гурвіца від коефіцієнта песимізму й пояснювати розбіжність рекомендацій.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: відмінність гри з природою від антагоністичної гри, умови визначеності, ризику й невизначеності, формули й зміст критеріїв Байєса, Вальда, Севіджа, Гурвіца та Лапласа, зв’язки між ними; <strong>вміти</strong>: обчислювати показники кожного критерію, будувати матрицю ризиків, знаходити межі коефіцієнта песимізму, за яких змінюється рекомендація, складати зведену таблицю результатів і обґрунтовувати остаточний вибір.</p>
+<hr/>
+<h2 id="вступ-коли-суперник-не-людина">1. Вступ: коли суперник — не людина</h2>
+<p>У Темі #09 ми розглядали гру з розумним суперником, який свідомо прагне нашого програшу. Але часто результат рішення залежить від обставин, які ніхто навмисно проти нас не спрямовує: попиту, погоди, навантаження на систему, дій ринку в цілому. Таку ситуацію моделюють як <strong>гру з природою</strong>: особа, яка приймає рішення, обирає стратегію, а «природа» перебуває в одному з можливих станів — випадково, без наміру виграти чи програти.</p>
+<p>Розрізняють і дві міри незнання. Якщо з досвіду подібних сервісів відомо, що навантаження буває низьким приблизно в шести випадках із десяти, — це <strong>ризик</strong>: імовірності відомі. Якщо ж сервіс принципово новий і жодних даних немає, — це <strong>невизначеність</strong>, і саме для неї створено критерії Вальда, Севіджа, Гурвіца й Лапласа. Оскільки природа не протидіє, мішані стратегії, як у Темі #09, тут не потрібні: особа, яка приймає рішення, обирає одну стратегію. Головне питання інше — <strong>як порівнювати стратегії, коли невідомо, який стан настане</strong>. Відповіді дали кілька дослідників середини XX століття: <strong>А. Вальд</strong> запропонував обережний максимінний критерій у межах теорії статистичних рішень, <strong>Л. Севідж</strong> — критерій мінімального «жалю» (1951), <strong>Л. Гурвіц</strong> — компроміс між песимізмом і оптимізмом (1951). Критерій Лапласа спирається на значно старіший «принцип недостатньої підстави» П.-С. Лапласа: якщо немає причин вважати один стан імовірнішим, їх вважають рівноймовірними.</p>
+<p>Такі задачі постійно виникають в ІТ:</p>
+<ul>
+<li><strong>планування потужностей</strong>: скільки серверів орендувати, не знаючи майбутнього навантаження (наскрізний приклад лекції);</li>
+<li><strong>рішення про реліз</strong>: випускати версію зараз чи після додаткового тестування, не знаючи, скільки критичних помилок у ній лишилося;</li>
+<li><strong>вибір стратегії резервного копіювання</strong> за невідомої ймовірності збою;</li>
+<li><strong>вибір технології</strong> за невизначеного розвитку проєкту чи ринку.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Гра з природою</strong> — модель прийняття рішення, у якій результат залежить від стратегії особи, яка приймає рішення, і стану зовнішнього середовища («природи»), що не протидіє свідомо.</p>
+<p><strong>Стратегії</strong> <img alt="A_1, \dots, A_m" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f1fd37bf7a9.svg" style="height:2.059ex;vertical-align:-0.439ex;"/> — варіанти рішення. <strong>Стани природи</strong> <img alt="\Pi_1, \dots, \Pi_n" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fb5f4c42f82.svg" style="height:1.977ex;vertical-align:-0.439ex;"/> — можливі зовнішні обставини.</p>
+<p><strong>Матриця виграшів</strong> <img alt="C = (c_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f863aa74877.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> — виграш (прибуток, ефект) за стратегії <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> і стану <img alt="\Pi_j" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f031d74716f.svg" style="height:2.204ex;vertical-align:-0.666ex;"/>.</p>
+<p><strong>Умови визначеності</strong> — стан природи відомий; вибір тривіальний. <strong>Умови ризику</strong> — відомі ймовірності станів <img alt="p_1, \dots, p_n" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f25473f95b4.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>. <strong>Умови невизначеності</strong> — ймовірності невідомі.</p>
+<p><strong>Критерій Байєса</strong> — вибір стратегії з найбільшим очікуваним виграшем за відомих імовірностей станів.</p>
+<p><strong>Критерій Вальда</strong> (максимінний) — вибір стратегії з найбільшим гарантованим (мінімальним) виграшем.</p>
+<p><strong>Ризик</strong> (жаль) <img alt="r_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fcfd3675562.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> — втрачена вигода: наскільки виграш стратегії <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> за стану <img alt="\Pi_j" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f031d74716f.svg" style="height:2.204ex;vertical-align:-0.666ex;"/> менший за найкращий можливий за цього стану. <strong>Матриця ризиків</strong> <img alt="R = (r_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fd457199379.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>.</p>
+<p><strong>Критерій Севіджа</strong> (мінімаксного ризику) — вибір стратегії з найменшим максимальним ризиком.</p>
+<p><strong>Коефіцієнт песимізму</strong> <img alt="\lambda \in [0; 1]" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f556871492b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — вага, з якою особа, яка приймає рішення, враховує найгірший результат.</p>
+<p><strong>Критерій Гурвіца</strong> — вибір стратегії з найбільшою зваженою сумою найгіршого й найкращого виграшу.</p>
+<p><strong>Критерій Лапласа</strong> — вибір стратегії з найбільшим середнім виграшем за припущення рівноймовірності станів.</p>
+<h2 id="постановка-задачі">3. Постановка задачі</h2>
+<h3 id="матриця-виграшів">3.1. Матриця виграшів</h3>
+<p>Задано <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> стратегій, <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> станів природи й матрицю виграшів <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>. Потрібно обрати одну стратегію. На відміну від антагоністичної гри, природа не «відповідає» на наш вибір, тож рішення — завжди чиста стратегія, а різні критерії відображають різне <strong>ставлення до ризику</strong> особи, яка приймає рішення.</p>
+<p>Якщо стратегія <img alt="A_k" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f351c7b15a8.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> за кожного стану дає не більше, ніж інша стратегія <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> (<img alt="c_{ij} \ge c_{kj}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f11920640f6.svg" style="height:2.105ex;vertical-align:-0.666ex;"/> для всіх <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>), вона <strong>домінована</strong>, і її можна вилучити до розрахунків: жоден розумний критерій не надасть їй переваги.</p>
+<h3 id="наскрізний-приклад">3.2. Наскрізний приклад</h3>
+<p>ІТ-компанія запускає онлайн-сервіс і обирає, який серверний кластер орендувати на рік: <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — малий, <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — середній, <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> — великий. Навантаження невідоме: <img alt="\Pi_1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ffdb1d730fc.svg" style="height:1.878ex;vertical-align:-0.339ex;"/> — низьке, <img alt="\Pi_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ffb2538b903.svg" style="height:1.878ex;vertical-align:-0.339ex;"/> — середнє, <img alt="\Pi_3" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f2693569fd8.svg" style="height:1.913ex;vertical-align:-0.375ex;"/> — пікове. Прибуток за рік (тис. у. о.) з урахуванням оренди й втрачених клієнтів:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>П1: низьке</th>
+<th>П2: середнє</th>
+<th>П3: пікове</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1 — малий кластер</td>
+<td>40</td>
+<td>40</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>A2 — середній кластер</td>
+<td>20</td>
+<td>50</td>
+<td>80</td>
+</tr>
+<tr class="odd">
+<td>A3 — великий кластер</td>
+<td>0</td>
+<td>70</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>Малий кластер дешевий і дає стабільний, але обмежений прибуток; великий дорогий: він окупається лише за високого навантаження, а за низького з’їдає весь прибуток.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Умови ризику: очікуваний виграш.</strong> Якщо ймовірності станів відомі (зі статистики, досвіду подібних проєктів), найкраще рішення «в середньому» — стратегія з найбільшим математичним сподіванням виграшу <img alt="\sum_j p_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f7f7c504614.svg" style="height:2.669ex;vertical-align:-0.972ex;"/> (критерій Байєса). За багаторазового повторення рішень саме воно дає найбільший сумарний результат.</p>
+<p><strong>2. Умови невизначеності: критерії як ставлення до ризику.</strong> Без імовірностей «об’єктивно найкращого» рішення немає. Кожен критерій формалізує певну позицію: критерій Вальда — крайню обережність (готуємося до найгіршого), критерій Севіджа — небажання потім шкодувати про втрачену можливість, критерій Гурвіца — задане співвідношення песимізму й оптимізму, критерій Лапласа — відсутність підстав вважати якийсь стан імовірнішим.</p>
+<p><strong>3. Зв’язки між критеріями.</strong> Критерій Гурвіца узагальнює два крайні випадки: за <img alt="\lambda = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f40479a6df7.svg" style="height:1.756ex;vertical-align:-0.186ex;"/> він збігається з критерієм Вальда, за <img alt="\lambda = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fd3436eca17.svg" style="height:1.756ex;vertical-align:-0.186ex;"/> — з критерієм максимакса (крайній оптимізм). Критерій Лапласа — це критерій Байєса з однаковими ймовірностями <img alt="p_j = 1/n" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f7797b283fa.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>.</p>
+<p><strong>4. Критерій Севіджа залежить від набору стратегій.</strong> Ризик рахують відносно найкращого виграшу в стовпці, тож додавання нової стратегії (навіть такої, яку ніхто не обере) може змінити матрицю ризиків і рекомендацію. Критерії Вальда, Гурвіца й Лапласа оцінюють кожну стратегію окремо й такої вади не мають.</p>
+<p><strong>5. Ставлення до ризику на практиці.</strong> Песимістичні критерії (Вальда, Гурвіца з великим <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/>) доречні там, де збиток неприйнятний або невідновний: банківські системи, медичне обладнання, критична інфраструктура. Оптимістичніші (Лапласа, Гурвіца з малим <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/>) — там, де можна дозволити собі помилку заради можливої вигоди: стартапи, експериментальні продукти, диверсифіковані портфелі проєктів. Критерій Севіджа близький до інтуїції керівника, який не хоче пояснювати акціонерам втрачену можливість.</p>
+<p><strong>6. Розбіжність рекомендацій — норма.</strong> Різні критерії відповідають на різні запитання, тож часто радять різне. Якщо ж усі критерії збігаються, рішення <strong>стійке</strong> до ставлення особи, яка приймає рішення, до ризику, і це варто зазначити у висновку.</p>
+<h2 id="критерії-вибору">5. Критерії вибору</h2>
+<h3 id="критерій-вальда">5.1. Критерій Вальда</h3>
+<p><strong>Алгоритм.</strong> Для кожної стратегії знайти найгірший виграш <img alt="\min_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f4257bdeccc.svg" style="height:2.179ex;vertical-align:-0.666ex;"/>; обрати стратегію, для якої він найбільший:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="W = \max_i \min_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f9adacbb1d1.svg" style="height:3.533ex;vertical-align:-1.988ex;"/></span></p>
+<p><strong>Приклад.</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>П1</th>
+<th>П2</th>
+<th>П3</th>
+<th>min рядка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>40</td>
+<td>40</td>
+<td>45</td>
+<td><strong>40</strong></td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>20</td>
+<td>50</td>
+<td>80</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>0</td>
+<td>70</td>
+<td>100</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="W = \max(40;\, 20;\, 0) = 40" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f7b8b3772c3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: критерій Вальда радить <strong>малий кластер</strong> <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — за будь-якого навантаження компанія заробить щонайменше 40.</p>
+<h3 id="критерій-севіджа">5.2. Критерій Севіджа</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Для кожного стану природи знайти найкращий виграш у стовпці <img alt="\max_i c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f7f4f378314.svg" style="height:1.679ex;vertical-align:-0.666ex;"/>.</li>
+<li>Побудувати матрицю ризиків: <img alt="r_{ij} = \max_i c_{ij} - c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f17ed9e9eba.svg" style="height:1.985ex;vertical-align:-0.666ex;"/> (для кожного стовпця — відстань до його максимуму).</li>
+<li>Для кожної стратегії знайти найбільший ризик <img alt="\max_j r_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fe18ea3a7c2.svg" style="height:1.679ex;vertical-align:-0.666ex;"/>; обрати стратегію, для якої він найменший:</li>
+</ol>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="S = \min_i \max_j r_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fe3e76ed6c3.svg" style="height:3.608ex;vertical-align:-2.013ex;"/></span></p>
+<p><strong>Приклад.</strong> Максимуми стовпців: 40, 70, 100. Матриця ризиків:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>П1</th>
+<th>П2</th>
+<th>П3</th>
+<th>max ризику</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>0</td>
+<td>30</td>
+<td>55</td>
+<td>55</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td><strong>20</strong></td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>40</td>
+<td>0</td>
+<td>0</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>max стовпця</td>
+<td>40</td>
+<td>70</td>
+<td>100</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="S = \min(55;\, 20;\, 40) = 20" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f6f325b8049.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: критерій Севіджа радить <strong>середній кластер</strong> <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>. За будь-якого навантаження компанія втратить щонайбільше 20 порівняно з найкращим рішенням для цього стану, тоді як малий кластер за пікового навантаження «недобере» 55.</p>
+<h3 id="критерій-гурвіца">5.3. Критерій Гурвіца</h3>
+<p><strong>Алгоритм.</strong> Задати коефіцієнт песимізму <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/>; для кожної стратегії обчислити</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="H_i = \lambda \min_j c_{ij} + (1 - \lambda) \max_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f673e9f62db.svg" style="height:3.71ex;vertical-align:-2.013ex;"/></span></p>
+<p>і обрати стратегію з найбільшим <img alt="H_i" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f155bd7ec63.svg" style="height:1.902ex;vertical-align:-0.357ex;"/>.</p>
+<p><strong>Приклад.</strong> За <img alt="\lambda = 0{,}6" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fba401e592d.svg" style="height:2.009ex;vertical-align:-0.439ex;"/> (помірний песимізм):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>min</th>
+<th>max</th>
+<th>H = 0,6·min + 0,4·max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>40</td>
+<td>45</td>
+<td>0,6·40 + 0,4·45 = 42</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>20</td>
+<td>80</td>
+<td>0,6·20 + 0,4·80 = <strong>44</strong></td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>0</td>
+<td>100</td>
+<td>0,6·0 + 0,4·100 = 40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Рекомендація — <strong>середній кластер</strong> <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>. Значення <img alt="\lambda = 0{,}6" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fba401e592d.svg" style="height:2.009ex;vertical-align:-0.439ex;"/> означає, що найгірший сценарій важить для керівництва трохи більше, ніж найкращий. Але результат залежить від <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/> (рис. 1). Рівняння <img alt="H_3 = H_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f8ef1da5f88.svg" style="height:1.92ex;vertical-align:-0.375ex;"/>, тобто <img alt="100(1 - \lambda) = 20\lambda + 80(1 - \lambda)" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f6363df3a2a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, дає <img alt="\lambda = 1/2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fb3fe972ac3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>; рівняння <img alt="H_2 = H_1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f546bbd5f5a.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>, тобто <img alt="20\lambda + 80(1 - \lambda) = 40\lambda + 45(1 - \lambda)" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fd3e4dcb580.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, дає <img alt="\lambda = 7/11 \approx 0{,}64" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f118aed137a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Отже: за <img alt="\lambda &lt; 1/2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f016a2affd5.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> (оптиміст) — <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>, за <img alt="1/2 &lt; \lambda &lt; 7/11" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fa14def3eb3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>, за <img alt="\lambda &gt; 7/11" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f4d1d1dd556.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> (песиміст) — <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Значення критерію Гурвіца трьох стратегій залежно від коефіцієнта песимізму" decoding="async" loading="lazy" src="files/159/fig1.svg" style="width:82.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Значення критерію Гурвіца трьох стратегій залежно від коефіцієнта песимізму</em></p>
+<p><strong>Як знайти межі λ у загальному випадку.</strong> Для кожної стратегії <img alt="H_i(\lambda) = \max_j c_{ij} - \lambda\,(\max_j c_{ij} - \min_j c_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f44e36f06ab.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> — пряма, що спадає тим швидше, чим більший розмах виграшів стратегії. Тому:</p>
+<ol type="1">
+<li>Знайти стратегію-переможця за <img alt="\lambda = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fd3436eca17.svg" style="height:1.756ex;vertical-align:-0.186ex;"/> (найбільший максимум рядка).</li>
+<li>Для неї та кожної іншої стратегії розв’язати рівняння <img alt="H_i(\lambda) = H_k(\lambda)" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fc4e3807917.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — отримати точки перетину.</li>
+<li>Найменша з точок перетину, що лежить у <img alt="[0; 1]" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f299d866d6f.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, — межа, за якої переможцем стає інша стратегія; далі повторити з нею.</li>
+</ol>
+<p>Стратегії з великим розмахом виграшів (як великий кластер) перемагають за малого <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/>, стабільні стратегії з малим розмахом (як малий кластер) — за великого.</p>
+<h3 id="критерій-лапласа">5.4. Критерій Лапласа</h3>
+<p><strong>Алгоритм.</strong> Для кожної стратегії обчислити середній виграш за всіма станами (вважаючи їх рівноймовірними) і обрати найбільший:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="L = \max_i \frac{1}{n} \sum_{j=1}^{n} c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f4e4a1c2a48.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<p><strong>Приклад.</strong></p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>Сума</th>
+<th>Середнє</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>125</td>
+<td>41,67</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>150</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>170</td>
+<td><strong>56,67</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Критерій Лапласа радить <strong>великий кластер</strong> <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>: якщо всі рівні навантаження однаково ймовірні, великий кластер у середньому найвигідніший.</p>
+<h3 id="критерій-байєса-умови-ризику">5.5. Критерій Байєса (умови ризику)</h3>
+<p>Припустімо, аналітики за даними подібних сервісів оцінили ймовірності навантаження: <img alt="p = (0{,}6;\; 0{,}3;\; 0{,}1)" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fea6c9b9dbe.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — переважно низьке. Тоді:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>Очікуваний виграш</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>0,6·40 + 0,3·40 + 0,1·45 = <strong>40,5</strong></td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>0,6·20 + 0,3·50 + 0,1·80 = 35</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>0,6·0 + 0,3·70 + 0,1·100 = 31</td>
+</tr>
+</tbody>
+</table></div>
+<p>За цих імовірностей найвигідніший <strong>малий кластер</strong> <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>. Порівняйте з критерієм Лапласа: той самий принцип очікуваного виграшу, але з іншими ймовірностями, дає протилежну рекомендацію. Інформація про ймовірності станів — найцінніше, що можна додати до задачі.</p>
+<h3 id="зведена-таблиця-і-вибір">5.6. Зведена таблиця і вибір</h3>
+<p>Усі критерії невизначеності спираються на кілька показників кожної стратегії. Зручно звести їх в одну таблицю — це основа звіту лабораторної роботи:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Стратегія</th>
+<th>min рядка</th>
+<th>max рядка</th>
+<th>Середнє</th>
+<th>Max ризику</th>
+<th>H (λ = 0,6)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>40</td>
+<td>45</td>
+<td>41,67</td>
+<td>55</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>20</td>
+<td>80</td>
+<td>50</td>
+<td>20</td>
+<td>44</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>0</td>
+<td>100</td>
+<td>56,67</td>
+<td>40</td>
+<td>40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Кожен критерій «читає» свій стовпець: Вальд — найбільше в стовпці «min рядка», Севідж — найменше в стовпці «Max ризику», Лаплас — найбільше в стовпці «Середнє», Гурвіц — найбільше в останньому стовпці. Звідси й рекомендації:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Критерій</th>
+<th>Ставлення до ризику</th>
+<th>Рекомендація</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вальда</td>
+<td>крайній песимізм</td>
+<td>A1 — малий кластер</td>
+</tr>
+<tr class="even">
+<td>Севіджа</td>
+<td>мінімізація жалю</td>
+<td>A2 — середній кластер</td>
+</tr>
+<tr class="odd">
+<td>Гурвіца, λ = 0,3 / 0,6 / 0,7</td>
+<td>компроміс</td>
+<td>A3 / A2 / A1</td>
+</tr>
+<tr class="even">
+<td>Лапласа</td>
+<td>рівноймовірність станів</td>
+<td>A3 — великий кластер</td>
+</tr>
+<tr class="odd">
+<td>Байєса, p = (0,6; 0,3; 0,1)</td>
+<td>відомі ймовірності</td>
+<td>A1 — малий кластер</td>
+</tr>
+</tbody>
+</table></div>
+<p>Остаточне рішення залежить від ставлення керівництва до ризику. Компанія, для якої головне — не залишитися без прибутку, обере малий кластер (Вальд). Компанія, що не хоче потім шкодувати про втрачену вигоду, — середній (Севідж). Компанія, що вірить в успіх сервісу, — великий (Лаплас, Гурвіц з малим <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/>). Якщо ж є надійні дані про ймовірності, рішення визначає критерій Байєса.</p>
+<h3 id="перевірка-результату">5.7. Перевірка результату</h3>
+<p>Ці п’ять перевірок варто виконати в звіті лабораторної роботи для кожного варіанта:</p>
+<ol type="1">
+<li><strong>Мінімуми й максимуми взято за рядками</strong> (Вальд, Гурвіц), а максимуми для ризиків — <strong>за стовпцями</strong> (Севідж).</li>
+<li><strong>Матриця ризиків невід’ємна</strong>, і в кожному стовпці є хоча б один нуль.</li>
+<li><strong>За Севіджем обирають найменший</strong> максимальний ризик, за рештою критеріїв — найбільше значення.</li>
+<li><strong>Значення Гурвіца лежить між мінімумом і максимумом рядка</strong>; за <img alt="\lambda = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f40479a6df7.svg" style="height:1.756ex;vertical-align:-0.186ex;"/> воно збігається з мінімумом (критерій Вальда).</li>
+<li><strong>Середнє за Лапласом</strong> — сума рядка, поділена на кількість станів.</li>
+</ol>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Нічия.</strong> Дві стратегії можуть мати однакове найкраще значення критерію. Тоді у звіті вказують обидві, а для остаточного вибору залучають інший критерій. У наскрізному прикладі за <img alt="\lambda = 0{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f6f3fe73b32.svg" style="height:2.009ex;vertical-align:-0.439ex;"/> стратегії <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> і <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> мають однакове <img alt="H = 50" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f4ab00df938.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> — саме в точці перемикання. У варіантах лабораторної роботи #10 нічиї на першому місці такі: варіант 1 — за критерієм Гурвіца; варіант 3 — за критерієм Вальда; варіант 28 — за критерієм Севіджа.</p>
+<p><strong>6.2. Майже рівні значення.</strong> Якщо дві найкращі стратегії за критерієм різняться менше ніж на одиницю, рекомендація нестійка: у звіті варто це відзначити. У лабораторній роботі #10 так буває у варіантах 17, 28, 40, 49.</p>
+<p><strong>6.3. Доміновані стратегії.</strong> Доміновану стратегію можна вилучити до розрахунків: жоден із критеріїв не віддасть їй переваги над домінуючою. У лабораторній роботі #10 доміновані стратегії є у 13 варіантах.</p>
+<p><strong>6.4. Усі критерії збігаються.</strong> Якщо всі критерії обирають одну стратегію, рішення стійке, і його можна рекомендувати незалежно від ставлення до ризику. У лабораторній роботі #10 так відбувається у 9 варіантах; висновок тоді має пояснити, <strong>чому</strong> розбіжності немає (найчастіше — через домінування).</p>
+<p><strong>6.5. Матриця втрат замість виграшів.</strong> Якщо елементи матриці — витрати чи втрати (менше — краще), критерії «перевертають»: Вальд обирає найменший із максимумів рядків, Гурвіц — найменше <img alt="\lambda \max_j c_{ij} + (1 - \lambda) \min_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fc562cd6a91.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>, Лаплас — найменше середнє, а ризик рахують відносно мінімуму стовпця.</p>
+<p><strong>6.6. Критерій максимакса.</strong> Крайній оптиміст обирає стратегію з найбільшим можливим виграшем, <img alt="\max_i \max_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/159/f839fa4e421.svg" style="height:1.679ex;vertical-align:-0.666ex;"/>, — це критерій Гурвіца з <img alt="\lambda = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/159/fd3436eca17.svg" style="height:1.756ex;vertical-align:-0.186ex;"/>. У наскрізному прикладі це великий кластер (100 за пікового навантаження), хоча за низького навантаження він не дає прибутку взагалі. Самостійно цей критерій застосовують рідко: він ігнорує всі несприятливі сценарії.</p>
+<p><strong>6.7. Вибір λ.</strong> Коефіцієнт песимізму — суб’єктивна характеристика особи, яка приймає рішення. Замість одного значення корисно, як у розділі 5.3, знайти межі <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/>, за яких змінюється рекомендація, і запитати: «Наскільки ми песимісти?»</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Максимум рядка замість мінімуму для Вальда.</strong> Критерій Вальда дивиться на <strong>найгірший</strong> результат кожної стратегії.</li>
+<li><strong>Ризик від максимуму рядка.</strong> Ризик рахують від найкращого виграшу <strong>у стовпці</strong> (за того самого стану природи), а не в рядку.</li>
+<li><strong>За Севіджем обирають найбільший ризик.</strong> Потрібен <strong>найменший</strong> із максимальних ризиків.</li>
+<li><strong>Переплутані λ і 1 − λ.</strong> У цьому курсі <img alt="\lambda" class="lecture-formula" decoding="async" loading="lazy" src="files/159/ff9c556fe9a.svg" style="height:1.597ex;vertical-align:-0.027ex;"/> — коефіцієнт <strong>песимізму</strong>: з ним множать мінімум рядка.</li>
+<li><strong>Лаплас без ділення.</strong> Порівнювати можна й суми (кількість станів однакова), але в звіті правильно наводити середні.</li>
+<li><strong>Байєс з імовірностями, що не дають у сумі 1.</strong> Перевіряти перед розрахунком.</li>
+<li><strong>Вибір без пояснення.</strong> Висновок має пояснювати, чому критерії радять різне або чому збігаються.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Гра з природою моделює рішення в умовах, коли результат залежить від зовнішніх обставин, що не протидіють свідомо. За відомих імовірностей станів найкращим «у середньому» є рішення за критерієм Байєса. За їх відсутності кожен критерій — Вальда, Севіджа, Гурвіца, Лапласа — формалізує певне ставлення до ризику, і рекомендації можуть розходитися. У наскрізному прикладі планування серверних потужностей три критерії дали три різні відповіді: малий кластер (Вальд, гарантовано 40), середній (Севідж, ризик не більше 20) і великий (Лаплас, у середньому 56,7), а критерій Гурвіца залежно від коефіцієнта песимізму переходить від великого до малого кластера на межах 1/2 і 7/11. Тому результат аналізу — не одна «правильна» відповідь, а зведена таблиця рекомендацій разом із поясненням, за якого ставлення до ризику яке рішення доречне.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чим гра з природою відрізняється від антагоністичної матричної гри і чому в ній не використовують мішані стратегії?</li>
+<li>Чим відрізняються умови ризику й невизначеності і який критерій застосовують за відомих імовірностей станів?</li>
+<li>Як будують матрицю ризиків і за яким правилом обирають стратегію за критерієм Севіджа?</li>
+<li>Як критерій Гурвіца пов’язаний із критерієм Вальда і як визначити межі коефіцієнта песимізму, за яких змінюється рекомендація?</li>
+<li>Чому різні критерії можуть рекомендувати різні стратегії і що означає збіг рекомендацій усіх критеріїв?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Гра з природою</strong> — модель прийняття рішення, у якій результат залежить від стратегії та стану зовнішнього середовища, що не протидіє свідомо.</li>
+<li><strong>Умови невизначеності</strong> — ситуація, коли ймовірності станів природи невідомі.</li>
+<li><strong>Критерій Вальда</strong> — вибір стратегії з найбільшим гарантованим (мінімальним) виграшем.</li>
+<li><strong>Матриця ризиків</strong> — матриця втраченої вигоди відносно найкращого виграшу за кожного стану природи.</li>
+<li><strong>Критерій Севіджа</strong> — вибір стратегії з найменшим максимальним ризиком.</li>
+<li><strong>Коефіцієнт песимізму</strong> — вага, з якою в критерії Гурвіца враховують найгірший результат стратегії.</li>
+<li><strong>Критерій Лапласа</strong> — вибір стратегії з найбільшим середнім виграшем за рівноймовірних станів природи.</li>
+<li><strong>Критерій Байєса</strong> — вибір стратегії з найбільшим очікуваним виграшем за відомих імовірностей станів.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0. § 7.10.</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. § 10.2.</li>
+<li>Методи та моделі прийняття рішень у складних системах : навч. посіб. / В. М. Теслюк, В. М. Сеньківський, І. В. Піх, А. В. Кудряшова. Львів : Вид-во Львів. політехніки, 2025. 200 с.</li>
+<li>Гевко І. Б. Методи прийняття управлінських рішень : підручник. Київ : Кондор, 2025. 187 с. ISBN 978-966-351-235-8. § 6.3.</li>
+<li>Теорія прийняття рішень : підручник / М. П. Бутко, І. М. Бутко, В. П. Мащенко та ін. ; за заг. ред. М. П. Бутка. Київ : Центр учб. л-ри, 2018. 360 с. ISBN 978-611-01-1050-1. С. 166–168; практ. завд. № 2–3, с. 301–320.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-09.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #09</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-10-ihry-z-pryrodoiu.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #10. Ігри з природою</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/160/TIPR-10-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>176 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/161/TIPR-10-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #10. Ігри з природою. Критерії Вальда, Севіджа, Гурвіца, Лапласа</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>636 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-10-ihry-z-pryrodoiu.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #10. Ігри з природою</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-10.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #10</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #07. Мережеве планування проєкту: CPM і PERT — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #07. Мережеве планування проєкту: CPM і PERT Мета і завдання лекції Ознайомити…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s08" class="hover:text-accent">Тема #07. Мережеве планування проєкту: CPM і PERT</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #07. Мережеве планування проєкту: CPM і PERT</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811326/EPV-07-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-07.-мережеве-планування-проєкту-cpm-і-pert">Тема #07. Мережеве планування проєкту: CPM і PERT</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із мережевим плануванням як способом визначити тривалість проєкту й роботи, від яких вона залежить; навчити будувати мережевий графік, розраховувати ранні й пізні строки робіт, резерви часу й критичний шлях методом CPM, оцінювати тривалість і ймовірність вкластися в строк методом PERT, будувати діаграму Ганта й виконувати ці розрахунки в MS Excel.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття мережевого графіка, ранніх і пізніх строків, резервів часу, критичного шляху, трьох оцінок PERT і директивного строку; правила прямого й зворотного проходу; формули очікуваної тривалості, стандартного відхилення та ймовірності завершення проєкту; <strong>вміти</strong>: складати перелік робіт із залежностями, будувати мережевий графік і діаграму Ганта, знаходити критичний шлях і резерви, розраховувати ймовірність вкластися в строк і строк із заданою надійністю, обґрунтовувати строк для замовника.</p>
+<hr/>
+<h2 id="вступ-звідки-взялося-мережеве-планування">1. Вступ: звідки взялося мережеве планування</h2>
+<p>У Темі #03 ми порахували, що Telegram-бот з адмінкою для інтернет-магазину потребує 230 годин роботи й коштує замовникові близько 9 440 $. Але замовника цікавить не лише ціна, а й строк: «Коли я отримаю бота?». Поділити 230 годин на 8 годин робочого дня й отримати 29 днів — помилка: аналітик, дизайнер, розробники й тестувальник частину робіт виконують одночасно. А частину не можуть почати, поки не закінчено попередні: верстати адмінку без дизайну безглуздо. Саме ці залежності враховує мережеве планування.</p>
+<p>Методи мережевого планування з’явилися наприкінці 1950-х років у США для великих проєктів, які вже не вдавалося планувати «на око». <strong>Метод критичного шляху</strong> (CPM, Critical Path Method) розробили в 1956–1958 роках для планування будівництва й ремонту хімічних виробництв компанії DuPont. Майже одночасно, у 1958 році, для проєкту ракетної системи «Поларіс» ВМС США створили <strong>метод оцінки й аналізу програм</strong> (PERT, Program Evaluation and Review Technique): у тому проєкті брали участь тисячі підрядників, і тривалість багатьох робіт ніхто не міг назвати точно. CPM відповідає на питання «скільки триватиме проєкт і які роботи не можна затримувати», PERT — «з якою ймовірністю ми вкладемося в строк».</p>
+<p>Сьогодні ці методи вбудовано в програми керування проєктами (MS Project, ProjectLibre, GanttProject). Фахівцеві з комп’ютерної інженерії вони потрібні в типових задачах:</p>
+<ul>
+<li><strong>розгортання чи модернізація мережі</strong> в офісі: закупівля обладнання, прокладання кабелю, налаштування комутаторів, міграція користувачів;</li>
+<li><strong>впровадження інформаційної системи</strong>: CRM, ERP, системи відеоспостереження;</li>
+<li><strong>розробка програмного забезпечення</strong>: аналіз, дизайн, бекенд, фронтенд, тестування, розгортання;</li>
+<li><strong>випуск партії пристроїв</strong>: закупівля компонентів, монтаж плат, прошивка, тестування, пакування.</li>
+</ul>
+<p>Мережеве планування продовжує Тему #03: там ми оцінювали <strong>трудомісткість</strong> робіт, тут — <strong>тривалість</strong> проєкту в календарі. А в Темі #08 ті самі оцінки тривалості стануть основою імітаційної оцінки ризиків методом Монте-Карло.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Проєкт</strong> — це обмежений у часі комплекс взаємопов’язаних робіт, спрямований на унікальний результат (бот, мережа, партія пристроїв).</p>
+<p><strong>Робота</strong> (операція, задача) — це частина проєкту, що потребує часу й ресурсів і має чіткий початок і кінець. Роботи позначають кодами: A, B, C…</p>
+<p><strong>Тривалість роботи</strong> <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/> — це час від початку до кінця роботи в календарних одиницях (робочих днях). Тривалість не дорівнює трудомісткості: роботу на 18 людино-годин троє фахівців можуть виконати за один день.</p>
+<p><strong>Трудомісткість</strong> — це обсяг праці на роботу в людино-годинах, незалежно від того, скільки людей і як довго її виконують.</p>
+<p><strong>Залежність</strong> (передування) — це умова «робота B може початися лише після закінчення роботи A». Роботу A називають <strong>попередньою</strong> для B, а B — <strong>наступною</strong> для A.</p>
+<p><strong>Мережевий графік</strong> — це орієнтований граф без циклів, що зображує роботи проєкту та залежності між ними. У цій лекції використовуємо графік типу «вершини — роботи» (AON, Activity on Node): кожна робота — прямокутник, а стрілки показують залежності.</p>
+<p><strong>Шлях</strong> — це послідовність робіт від початку до кінця проєкту, у якій кожна наступна робота залежить від попередньої. <strong>Довжина шляху</strong> — сума тривалостей його робіт.</p>
+<p><strong>Критичний шлях</strong> — це найдовший шлях мережевого графіка. Його довжина дорівнює тривалості всього проєкту. <strong>Критичні роботи</strong> — роботи критичного шляху: затримка будь-якої з них затримує весь проєкт.</p>
+<p><strong>Ранній початок</strong> <img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> (Early Start) і <strong>раннє закінчення</strong> <img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/> (Early Finish) — це найраніші моменти, коли роботу можна почати й закінчити, якщо всі попередні роботи виконано вчасно.</p>
+<p><strong>Пізній початок</strong> <img alt="LS" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbdd5c1b61f.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> (Late Start) і <strong>пізнє закінчення</strong> <img alt="LF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f827fe2c7c9.svg" style="height:1.545ex;vertical-align:0ex;"/> (Late Finish) — це найпізніші моменти, коли роботу можна почати й закінчити, не затримавши проєкт.</p>
+<p><strong>Повний резерв часу</strong> <img alt="TF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff2c4f9d0e5.svg" style="height:1.538ex;vertical-align:0ex;"/> (Total Float) — це час, на який можна затримати роботу без затримки всього проєкту. У критичних робіт повний резерв дорівнює нулю.</p>
+<p><strong>Вільний резерв часу</strong> <img alt="FF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fc8d9200d2a.svg" style="height:1.538ex;vertical-align:0ex;"/> (Free Float) — це час, на який можна затримати роботу, не зсунувши ранній початок жодної наступної роботи.</p>
+<p><strong>Три оцінки PERT</strong> — оптимістична <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/>, найімовірніша <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> і песимістична <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> тривалості роботи. З них розраховують <strong>очікувану тривалість</strong> <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/> і <strong>стандартне відхилення</strong> <img alt="\sigma" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f00e0153071.svg" style="height:1ex;vertical-align:-0.025ex;"/>.</p>
+<p><strong>Директивний строк</strong> <img alt="D" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f3f8f3ee89d.svg" style="height:1.545ex;vertical-align:0ex;"/> — це строк завершення проєкту, заданий ззовні: замовником, договором, датою запуску.</p>
+<p><strong>Діаграма Ганта</strong> — це горизонтальна стовпчикова діаграма, у якій кожна робота зображена смугою від її початку до кінця на шкалі часу.</p>
+<h2 id="модель-проєкту-перелік-робіт-і-мережевий-графік">3. Модель проєкту: перелік робіт і мережевий графік</h2>
+<h3 id="що-потрібно-для-моделі">3.1. Що потрібно для моделі</h3>
+<p>Модель проєкту для мережевого планування складається з трьох частин:</p>
+<ol type="1">
+<li><strong>Перелік робіт</strong> — результат декомпозиції (WBS) з Теми #03: кожна робота достатньо дрібна, щоб її тривалість можна було оцінити.</li>
+<li><strong>Залежності</strong> — для кожної роботи перелік попередніх робіт. Указують лише безпосередні залежності: якщо G залежить від D, а D — від C, то писати C серед попередніх для G не потрібно.</li>
+<li><strong>Тривалості</strong> — у робочих днях. Для CPM — одна оцінка, зазвичай найімовірніша <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>; для PERT — три оцінки <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/>, <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>.</li>
+</ol>
+<p>Роботи, які виконують постійно протягом усього проєкту (управління проєктом, комунікація із замовником), до мережевого графіка не включають: вони не мають власного початку й кінця і тривають стільки, скільки весь проєкт.</p>
+<h3 id="наскрізний-приклад-telegram-бот-з-адмінкою">3.2. Наскрізний приклад: Telegram-бот з адмінкою</h3>
+<p>Повернімося до бота з Теми #03. Розкладемо ті самі 230 годин за ролями (аналітик 16, UI-дизайнер 24, frontend 60, backend 80, QA 30, менеджер проєкту 20) на 9 робіт. Кожну роботу виконує один фахівець, тому тривалість у днях дорівнює трудомісткості, поділеній на 8 годин. Виняток — робота I: розгортання й приймання виконують одночасно backend-розробник, тестувальник і менеджер, тож 1 день тривалості містить 18 годин праці.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Код</th>
+<th>Робота</th>
+<th>Виконавці й трудомісткість</th>
+<th>Попередні роботи</th>
+<th>Тривалість, дн.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Аналіз вимог і технічне завдання</td>
+<td>аналітик 16 год</td>
+<td>—</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Дизайн адмінки</td>
+<td>UI-дизайнер 24 год</td>
+<td>A</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Проєктування бази даних і API</td>
+<td>backend 16 год</td>
+<td>A</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Логіка бота й база даних</td>
+<td>backend 40 год</td>
+<td>C</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Інтеграція платіжного сервісу</td>
+<td>backend 16 год</td>
+<td>C</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Верстка адмінки</td>
+<td>frontend 40 год</td>
+<td>B</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Підключення адмінки до API</td>
+<td>frontend 20 год</td>
+<td>D, F</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td>Тестування й виправлення помилок</td>
+<td>QA 24 год</td>
+<td>E, G</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Розгортання й приймання замовником</td>
+<td>backend 8 + QA 6 + PM 4 год</td>
+<td>H</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Роботи A–I разом потребують 214 годин. Решта 16 годин менеджера — це управління проєктом протягом усього строку, тому в графіку їх немає. Разом 214 + 16 = 230 годин, як у кошторисі Теми #03.</p>
+<p>Замовник просить здати бота за 18 робочих днів. Потрібно з’ясувати, чи це реально, які роботи не можна затримувати й який строк варто обіцяти.</p>
+<h3 id="побудова-мережевого-графіка">3.3. Побудова мережевого графіка</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Додати вершину «Старт» і з’єднати її з усіма роботами, що не мають попередніх (у прикладі — A).</li>
+<li>Для кожної роботи провести стрілки від усіх її попередніх робіт.</li>
+<li>Додати вершину «Фініш» і з’єднати з нею всі роботи, що не мають наступних (у прикладі — I).</li>
+<li>Розмістити вершини зліва направо так, щоб кожна стрілка йшла праворуч: тоді в графі немає циклів.</li>
+<li>Перевірити, що кожна робота досяжна від «Старту» й веде до «Фінішу».</li>
+</ol>
+<p>У прикладі після аналізу вимог (A) проєкт розходиться на гілку адмінки (B → F) і гілку бекенду: після C паралельно йдуть D і E. Гілки сходяться в роботах G і H. Готовий графік — на рис. 1; числа у вершинах розраховано в розділі 5.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Мережевий графік проєкту «Telegram-бот з адмінкою» з параметрами робіт (дні)" decoding="async" loading="lazy" src="files/811325/fig1.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Мережевий графік проєкту «Telegram-бот з адмінкою» з параметрами робіт (дні)</em></p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Тривалість проєкту дорівнює довжині найдовшого шляху.</strong> Роботу можна почати лише після всіх попередніх, тому кожен шлях від «Старту» до «Фінішу» — це ланцюжок робіт, які виконуються одна за одною. Проєкт не може закінчитися раніше, ніж найдовший з таких ланцюжків. А пізніше він теж не закінчиться: решта шляхів коротші й устигають завершитися.</p>
+<p><strong>2. Тривалість проєкту не дорівнює сумі трудомісткостей.</strong> Сума трудомісткостей показує, скільки праці потрібно, а довжина критичного шляху — скільки часу. Що більше робіт виконують паралельно, то коротший проєкт за тієї самої трудомісткості.</p>
+<p><strong>3. Скоротити проєкт можна лише скороченням критичних робіт.</strong> Якщо пришвидшити некритичну роботу, найдовший шлях не зміниться. Якщо ж скоротити критичну роботу, проєкт скоротиться, але лише доти, доки критичним не стане інший шлях.</p>
+<p><strong>4. Повний резерв належить шляху, а не окремій роботі.</strong> Якщо дві некритичні роботи стоять в одному ланцюжку, вони ділять один резерв: витративши його на першій роботі, друга стає критичною. Тому окремо розраховують вільний резерв: його можна використати, не зачепивши жодної іншої роботи.</p>
+<p><strong>5. Критичних шляхів може бути кілька.</strong> Якщо два шляхи мають однакову найбільшу довжину, критичні обидва, і затримка на будь-якому з них затримує проєкт. Такий проєкт ризикованіший.</p>
+<p><strong>6. Оцінка тривалості — випадкова величина.</strong> Реальна тривалість роботи майже ніколи не збігається з оцінкою: щось іде швидше, щось повільніше, причому затримки зазвичай більші за прискорення. Тому найімовірніша оцінка <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — не те саме, що очікувана тривалість, а строк проєкту має сенс лише разом з імовірністю в нього вкластися.</p>
+<h2 id="метод-критичного-шляху-cpm">5. Метод критичного шляху (CPM)</h2>
+<h3 id="алгоритм">5.1. Алгоритм</h3>
+<p>Розрахунок складається з двох проходів по графіку: <strong>прямого</strong> (від початку до кінця, ранні строки) і <strong>зворотного</strong> (від кінця до початку, пізні строки).</p>
+<ol type="1">
+<li><p><strong>Прямий прохід.</strong> Роботам без попередніх ставлять <img alt="ES = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f27e469b1f3.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>. Для решти ранній початок дорівнює <strong>найбільшому</strong> з ранніх закінчень попередніх робіт: робота чекає на найповільнішу з них.</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="ES_j = \max_{i \in P_j} EF_i, \qquad EF_j = ES_j + t_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fb687230bb1.svg" style="height:3.787ex;vertical-align:-2.192ex;"/></span></p>
+<p>де <img alt="P_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fae406b30bf.svg" style="height:2.211ex;vertical-align:-0.666ex;"/> — множина попередніх робіт для роботи <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>.</p></li>
+<li><p><strong>Тривалість проєкту</strong> — найбільше з ранніх закінчень: <img alt="T = \max_j EF_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe283b0f0a9.svg" style="height:2.204ex;vertical-align:-0.666ex;"/>.</p></li>
+<li><p><strong>Зворотний прохід.</strong> Роботам без наступних ставлять <img alt="LF = T" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f6160fc5493.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>. Для решти пізнє закінчення дорівнює <strong>найменшому</strong> з пізніх початків наступних робіт: робота мусить закінчитися до того, як має початися найтерміновіша з них.</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="LF_j = \min_{k \in S_j} LS_k, \qquad LS_j = LF_j - t_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2e590f8fb7.svg" style="height:3.798ex;vertical-align:-2.203ex;"/></span></p>
+<p>де <img alt="S_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f01c92b13c3.svg" style="height:2.261ex;vertical-align:-0.666ex;"/> — множина наступних робіт для роботи <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>.</p></li>
+<li><p><strong>Резерви.</strong> Повний резерв — різниця пізніх і ранніх строків, вільний — запас до найранішого початку наступних робіт:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="TF_j = LS_j - ES_j = LF_j - EF_j, \qquad FF_j = \min_{k \in S_j} ES_k - EF_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fa3a524d2fc.svg" style="height:3.798ex;vertical-align:-2.203ex;"/></span></p>
+<p>Для робіт без наступних <img alt="FF_j = T - EF_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f4df769a4c1.svg" style="height:2.204ex;vertical-align:-0.666ex;"/>.</p></li>
+<li><p><strong>Критичний шлях</strong> утворюють роботи з <img alt="TF = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff55116f0b8.svg" style="height:1.724ex;vertical-align:-0.186ex;"/>, з’єднані залежностями від «Старту» до «Фінішу».</p></li>
+</ol>
+<h3 id="приклад-прямий-прохід">5.2. Приклад: прямий прохід</h3>
+<p>Ранні строки рахуємо в порядку графіка:</p>
+<ul>
+<li>A: <img alt="ES = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f27e469b1f3.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>, <img alt="EF = 0 + 2 = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f51e45aa553.svg" style="height:1.724ex;vertical-align:-0.186ex;"/>.</li>
+<li>B і C залежать лише від A: <img alt="ES = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fa05cd75cd9.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>; <img alt="EF_B = 2 + 3 = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f1fa48ebf85.svg" style="height:1.878ex;vertical-align:-0.339ex;"/>, <img alt="EF_C = 2 + 2 = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f912e639816.svg" style="height:1.913ex;vertical-align:-0.375ex;"/>.</li>
+<li>D і E залежать від C: <img alt="ES = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f02a8813712.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>; <img alt="EF_D = 4 + 5 = 9" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f1d69d74a8c.svg" style="height:1.878ex;vertical-align:-0.339ex;"/>, <img alt="EF_E = 4 + 2 = 6" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe329bf622f.svg" style="height:1.878ex;vertical-align:-0.339ex;"/>.</li>
+<li>F залежить від B: <img alt="ES_F = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff9bc64dee9.svg" style="height:1.934ex;vertical-align:-0.339ex;"/>, <img alt="EF_F = 5 + 5 = 10" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f93a3f965ea.svg" style="height:1.878ex;vertical-align:-0.339ex;"/>.</li>
+<li>G чекає на D і F: <img alt="ES_G = \max(EF_D;\, EF_F) = \max(9;\, 10) = 10" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff48ead1827.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="EF_G = 10 + 2{,}5 = 12{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5fa5a7e9b2.svg" style="height:1.977ex;vertical-align:-0.439ex;"/>.</li>
+<li>H чекає на E і G: <img alt="ES_H = \max(6;\, 12{,}5) = 12{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f07640fd993.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="EF_H = 15{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f4b96d54253.svg" style="height:1.977ex;vertical-align:-0.439ex;"/>.</li>
+<li>I: <img alt="ES_I = 15{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f17d929c3cb.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, <img alt="EF_I = 16{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fda2e12b0e4.svg" style="height:1.977ex;vertical-align:-0.439ex;"/>.</li>
+</ul>
+<p>Тривалість проєкту <img alt="T = 16{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f6470a9621b.svg" style="height:1.971ex;vertical-align:-0.439ex;"/> робочого дня. Для G вирішальна верстка адмінки (F): вона закінчується на день пізніше за логіку бота (D).</p>
+<h3 id="приклад-зворотний-прохід-і-резерви">5.3. Приклад: зворотний прохід і резерви</h3>
+<p>Ідемо від кінця: <img alt="LF_I = T = 16{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe43e631114.svg" style="height:1.984ex;vertical-align:-0.439ex;"/>, <img alt="LS_I = 15{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbc33944f3c.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>; <img alt="LF_H = 15{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f8359461848.svg" style="height:1.984ex;vertical-align:-0.439ex;"/>, <img alt="LS_H = 12{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f6d20eb4c6b.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>. Роботи E і G мають єдину наступну роботу H, тому <img alt="LF_E = LF_G = 12{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f7586c1d96c.svg" style="height:1.984ex;vertical-align:-0.439ex;"/>; звідси <img alt="LS_E = 10{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fc2df1775a7.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, <img alt="LS_G = 10" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fb0b7c961f6.svg" style="height:1.97ex;vertical-align:-0.375ex;"/>. Далі <img alt="LF_D = LF_F = LS_G = 10" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f37fb9141bb.svg" style="height:1.97ex;vertical-align:-0.375ex;"/>, <img alt="LS_D = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fc352b49888.svg" style="height:1.934ex;vertical-align:-0.339ex;"/>, <img alt="LS_F = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffcd3fcaca6.svg" style="height:1.934ex;vertical-align:-0.339ex;"/>. Для C наступні роботи — D і E, тому <img alt="LF_C = \min(LS_D;\, LS_E) = \min(5;\, 10{,}5) = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5e51c17f7f.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="LS_C = 3" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fac3f22ffb8.svg" style="height:1.97ex;vertical-align:-0.375ex;"/>. Для B: <img alt="LF_B = LS_F = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fa12b9ae60c.svg" style="height:1.934ex;vertical-align:-0.339ex;"/>. Для A: <img alt="LF_A = \min(LS_B;\, LS_C) = \min(2;\, 3) = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2ced536296.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="LS_A = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f04cbfd5272.svg" style="height:1.94ex;vertical-align:-0.345ex;"/> — проєкт не можна почати пізніше, ніж у день 0, тож розрахунок правильний.</p>
+<p>Повний і вільний резерви — у таблиці (критичні роботи виділено жирним):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Робота</th>
+<th><img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/></th>
+<th><img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/></th>
+<th><img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/></th>
+<th><img alt="LS" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbdd5c1b61f.svg" style="height:1.645ex;vertical-align:-0.05ex;"/></th>
+<th><img alt="LF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f827fe2c7c9.svg" style="height:1.545ex;vertical-align:0ex;"/></th>
+<th><img alt="TF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff2c4f9d0e5.svg" style="height:1.538ex;vertical-align:0ex;"/></th>
+<th><img alt="FF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fc8d9200d2a.svg" style="height:1.538ex;vertical-align:0ex;"/></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>5</td>
+<td>4</td>
+<td>9</td>
+<td>5</td>
+<td>10</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>10,5</td>
+<td>12,5</td>
+<td>6,5</td>
+<td>6,5</td>
+</tr>
+<tr class="even">
+<td><strong>F</strong></td>
+<td>5</td>
+<td>5</td>
+<td>10</td>
+<td>5</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>G</strong></td>
+<td>2,5</td>
+<td>10</td>
+<td>12,5</td>
+<td>10</td>
+<td>12,5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>H</strong></td>
+<td>3</td>
+<td>12,5</td>
+<td>15,5</td>
+<td>12,5</td>
+<td>15,5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>I</strong></td>
+<td>1</td>
+<td>15,5</td>
+<td>16,5</td>
+<td>15,5</td>
+<td>16,5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Критичний шлях: <strong>A → B → F → G → H → I</strong>, його довжина <img alt="2 + 3 + 5 + 2{,}5 + 3 + 1 = 16{,}5" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f91eefd27b4.svg" style="height:1.946ex;vertical-align:-0.439ex;"/> дня. Отже, проєкт триває 16,5 робочого дня, хоча роботи разом потребують 214 годин праці, тобто майже 27 восьмигодинних днів: паралельність скорочує строк більш ніж на третину.</p>
+<p>Що показують резерви:</p>
+<ul>
+<li><strong>Дизайн адмінки (B) критичний.</strong> Затримка дизайнера на день затримує весь проєкт. Це несподіваний висновок: здавалося б, «головна» робота — бекенд.</li>
+<li><strong>Проєктування БД і API (C) та логіка бота (D) мають спільний повний резерв 1 день</strong>, але вільний резерв C дорівнює 0: якщо C затримається на день, D почнеться пізніше й витратить свій резерв.</li>
+<li><strong>Інтеграція платежів (E) має резерв 6,5 дня.</strong> Це означає, що тим самим backend-розробником її можна виконати після логіки бота, не затримавши проєкт (розділ 8).</li>
+</ul>
+<h3 id="діаграма-ганта">5.4. Діаграма Ганта</h3>
+<p>Мережевий графік показує залежності, а діаграма Ганта — розклад у календарі. Кожну роботу зображують смугою від <img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> до <img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/>; критичні роботи виділяють кольором, а резерв — світлою смугою від <img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/> до <img alt="LF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f827fe2c7c9.svg" style="height:1.545ex;vertical-align:0ex;"/> (рис. 2).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Діаграма Ганта проєкту за ранніми строками; світла смуга — повний резерв роботи" decoding="async" loading="lazy" src="files/811325/fig2.svg" style="width:96.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Діаграма Ганта проєкту за ранніми строками; світла смуга — повний резерв роботи</em></p>
+<p>Діаграма Ганта не показує залежностей, тому план складають за мережевим графіком, а виконання контролюють за діаграмою Ганта: на ній видно, хто й що робить сьогодні.</p>
+<h2 id="метод-pert-невизначені-тривалості">6. Метод PERT: невизначені тривалості</h2>
+<h3 id="три-оцінки-й-очікувана-тривалість">6.1. Три оцінки й очікувана тривалість</h3>
+<p>Метод PERT замість однієї оцінки використовує три: оптимістичну <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/> (усе йде добре), найімовірнішу <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> і песимістичну <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> (усе йде погано, але без катастроф). Очікувану тривалість і стандартне відхилення роботи розраховують так:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="t_e = \frac{o + 4m + p}{6}, \qquad \sigma = \frac{p - o}{6}" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f6ed8706904.svg" style="height:4.663ex;vertical-align:-1.602ex;"/></span></p>
+<p>Найімовірніша оцінка має вагу 4, а крайні — по 1. Стандартне відхилення показує розкид: за умовою методу майже всі можливі тривалості лежать у межах <img alt="o \ldots p" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f247ad5f76c.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>, тобто в шести стандартних відхиленнях.</p>
+<p>У Темі #03 за цими формулами оцінювали трудомісткість: інтеграція платіжного сервісу мала оцінки 10, 16 і 34 години. У днях це <img alt="o = 1{,}25" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f32069447f5.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>, <img alt="m = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f09d7a2d669.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>, <img alt="p = 4{,}25" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff9d0b670d2.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>, і <img alt="t_e = (1{,}25 + 4 \cdot 2 + 4{,}25) / 6 = 2{,}25" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f073a6d158d.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> дня — ті самі 18 годин.</p>
+<h3 id="приклад-очікувана-тривалість-проєкту">6.2. Приклад: очікувана тривалість проєкту</h3>
+<p>Три оцінки команди (дні), очікувані тривалості, стандартні відхилення й дисперсії:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Робота</th>
+<th><img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/></th>
+<th><img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/></th>
+<th><img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/></th>
+<th><img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/></th>
+<th><img alt="\sigma" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f00e0153071.svg" style="height:1ex;vertical-align:-0.025ex;"/></th>
+<th><img alt="\sigma^2" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f06d6ce9ed9.svg" style="height:1.912ex;vertical-align:-0.025ex;"/></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>1,5</td>
+<td>2</td>
+<td>4</td>
+<td>2,25</td>
+<td>0,42</td>
+<td>0,174</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>3,17</td>
+<td>0,50</td>
+<td>0,250</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>1,5</td>
+<td>2</td>
+<td>3,5</td>
+<td>2,17</td>
+<td>0,33</td>
+<td>0,111</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>4</td>
+<td>5</td>
+<td>9</td>
+<td>5,50</td>
+<td>0,83</td>
+<td>0,694</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>1,25</td>
+<td>2</td>
+<td>4,25</td>
+<td>2,25</td>
+<td>0,50</td>
+<td>0,250</td>
+</tr>
+<tr class="even">
+<td><strong>F</strong></td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+<td>5,17</td>
+<td>0,50</td>
+<td>0,250</td>
+</tr>
+<tr class="odd">
+<td><strong>G</strong></td>
+<td>2</td>
+<td>2,5</td>
+<td>4</td>
+<td>2,67</td>
+<td>0,33</td>
+<td>0,111</td>
+</tr>
+<tr class="even">
+<td><strong>H</strong></td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>3,33</td>
+<td>0,67</td>
+<td>0,444</td>
+</tr>
+<tr class="odd">
+<td><strong>I</strong></td>
+<td>0,5</td>
+<td>1</td>
+<td>2</td>
+<td>1,08</td>
+<td>0,25</td>
+<td>0,062</td>
+</tr>
+</tbody>
+</table></div>
+<p>Шляхи графіка та їхні довжини за найімовірнішими й очікуваними тривалостями:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Шлях</th>
+<th>Тривалість за <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, дн.</th>
+<th>Тривалість за <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/>, дн.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A → B → F → G → H → I</td>
+<td>16,5</td>
+<td>17,67</td>
+</tr>
+<tr class="even">
+<td>A → C → D → G → H → I</td>
+<td>15,5</td>
+<td>17,00</td>
+</tr>
+<tr class="odd">
+<td>A → C → E → H → I</td>
+<td>10</td>
+<td>11,08</td>
+</tr>
+</tbody>
+</table></div>
+<p>Критичний шлях за очікуваними тривалостями той самий: <strong>A → B → F → G → H → I</strong>. Очікувана тривалість проєкту — сума <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/> критичних робіт:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="T_e = \sum_{j \in CP} t_{e,j} = 17{,}667" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f11bc67862a.svg" style="height:5.226ex;vertical-align:-3.076ex;"/></span></p>
+<p>тобто <img alt="2{,}25 + 3{,}17 + 5{,}17 + 2{,}67 + 3{,}33 + 1{,}08 \approx 17{,}667" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f7e2e2806f9.svg" style="height:1.968ex;vertical-align:-0.439ex;"/> дня. Вона більша за 16,5 дня з розділу 5: у кожній роботі песимістична оцінка віддаленіша від <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, ніж оптимістична, і ці «хвости» накопичуються вздовж шляху.</p>
+<h3 id="імовірність-вкластися-в-строк">6.3. Імовірність вкластися в строк</h3>
+<p>Тривалості робіт — випадкові величини. Якщо вони незалежні, дисперсія тривалості шляху дорівнює сумі дисперсій його робіт, а за центральною граничною теоремою сума кількох незалежних величин розподілена приблизно нормально. Звідси:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sigma_T = \sqrt{\sum_{j \in CP} \sigma_j^2}, \qquad z = \frac{D - T_e}{\sigma_T}, \qquad P(T \le D) = \Phi(z)" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f60e6887012.svg" style="height:6.923ex;vertical-align:-3.596ex;"/></span></p>
+<p>де <img alt="\Phi" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fdc9defa75f.svg" style="height:1.545ex;vertical-align:0ex;"/> — функція стандартного нормального розподілу (у MS Excel — <code>NORM.S.DIST(z; TRUE)</code>).</p>
+<p><strong>Приклад.</strong> Стандартне відхилення тривалості критичного шляху:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sigma_T = \sqrt{ 0{,}174 + 0{,}250 + 0{,}250 + 0{,}111 + 0{,}444 + 0{,}062 } = \sqrt{ 1{,}292 } \approx 1{,}137" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f765559e66f.svg" style="height:2.863ex;vertical-align:-0.563ex;"/></span></p>
+<p>Для строку замовника <img alt="D = 18" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fb5283d12cf.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> днів:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="z = \frac{ 18 - 17{,}667 }{ 1{,}137 } \approx 0{,}293, \qquad P(T \le 18) = \Phi(0{,}293) \approx 0{,}6154" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f1e80f19e85.svg" style="height:5.05ex;vertical-align:-1.991ex;"/></span></p>
+<p>Імовірність здати бота за 18 робочих днів — лише <strong>61,5%</strong> (рис. 3). Погодившись на нього, студія майже двічі з п’яти зірве обіцянку.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 3. Розподіл тривалості проєкту за PERT і два строки" decoding="async" loading="lazy" src="files/811325/fig3.svg" style="width:90.0%;max-width:100%;height:auto;"/><br/><em>Рис. 3. Розподіл тривалості проєкту за PERT і два строки</em></p>
+<h3 id="строк-із-заданою-надійністю">6.4. Строк із заданою надійністю</h3>
+<p>Обернена задача: який строк обіцяти, щоб вкластися в нього з імовірністю <img alt="\gamma" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f054859c860.svg" style="height:1.486ex;vertical-align:-0.489ex;"/>? З формули для <img alt="z" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f708b4dc35a.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="D_\gamma = T_e + z_\gamma \cdot \sigma_T" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f1e09807bc7.svg" style="height:2.23ex;vertical-align:-0.685ex;"/></span></p>
+<p>де <img alt="z_\gamma" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f30da88bf2c.svg" style="height:1.685ex;vertical-align:-0.685ex;"/> — квантиль стандартного нормального розподілу (у MS Excel — <code>NORM.S.INV(γ)</code>). Для <img alt="\gamma = 0{,}95" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe561100025.svg" style="height:1.995ex;vertical-align:-0.489ex;"/> квантиль <img alt="z_\gamma \approx 1{,}645" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f1e5f2d98b0.svg" style="height:2.217ex;vertical-align:-0.685ex;"/>, тому</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="D_{0{,}95} = 17{,}667 + 1{,}645 \cdot 1{,}137 \approx 19{,}54" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f8816737e71.svg" style="height:2.195ex;vertical-align:-0.65ex;"/></span></p>
+<p>тобто 17,667 + 1,869 ≈ 19,54 дня. Студії варто обіцяти <strong>20 робочих днів</strong> або домовитися із замовником про скорочений обсяг першої версії, щоб строк 18 днів став реальним.</p>
+<h2 id="мережеве-планування-в-ms-excel">7. Мережеве планування в MS Excel</h2>
+<h3 id="таблиця-cpm">7.1. Таблиця CPM</h3>
+<p>Розрахунок у MS Excel повторює ручний. Розмістимо роботи в рядках 2–10 (A — рядок 2, …, I — рядок 10), а в стовпцях: A — код, B — назва, C — попередні роботи, D — тривалість <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/>, E — <img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, F — <img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/>, G — <img alt="LS" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbdd5c1b61f.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>, H — <img alt="LF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f827fe2c7c9.svg" style="height:1.545ex;vertical-align:0ex;"/>, I — <img alt="TF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ff2c4f9d0e5.svg" style="height:1.538ex;vertical-align:0ex;"/>, J — <img alt="FF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fc8d9200d2a.svg" style="height:1.538ex;vertical-align:0ex;"/>. Порядок дій:</p>
+<ol type="1">
+<li><strong>Прямий прохід</strong> (рядки згори вниз). Для A: <code>E2 = 0</code>. Для роботи з однією попередньою — посилання на її <img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/>: для B <code>E3 = F2</code>. Для роботи з кількома попередніми — <code>MAX</code>: для G (рядок 8) <code>E8 = MAX(F5; F7)</code>, бо попередні — D і F. Скрізь <code>F = E + D</code>, наприклад <code>F2 = E2 + D2</code>.</li>
+<li><strong>Тривалість проєкту</strong> — в окремій клітинці, наприклад <code>D12 = MAX(F2:F10)</code>.</li>
+<li><strong>Зворотний прохід</strong> (рядки знизу вгору). Для I: <code>H10 = $D$12</code> (абсолютне посилання). Для роботи з однією наступною — посилання на її <img alt="LS" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbdd5c1b61f.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>: для H <code>H9 = G10</code>. Для роботи з кількома наступними — <code>MIN</code>: для C <code>H4 = MIN(G5; G6)</code>, бо наступні — D і E. Скрізь <code>G = H − D</code>.</li>
+<li><strong>Резерви:</strong> <code>I = G − E</code>; вільний резерв для C: <code>J4 = MIN(E5; E6) − F4</code>.</li>
+<li><strong>Критичні роботи</strong> виділяють умовним форматуванням (Основне → Умовне форматування) за правилом «значення в стовпці I дорівнює 0».</li>
+</ol>
+<p>Формули прямого проходу залежать від структури графіка, тому їх не протягують на весь стовпець, а записують для кожної роботи окремо, звіряючи зі стовпцем «Попередні роботи».</p>
+<h3 id="таблиця-pert">7.2. Таблиця PERT</h3>
+<p>До таблиці додають стовпці <img alt="o" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f2412951df5.svg" style="height:1.023ex;vertical-align:-0.025ex;"/>, <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> і формули <code>t_e = (o + 4*m + p)/6</code>, <code>σ = (p − o)/6</code>, <code>σ² = σ^2</code>. Суми по критичному шляху зручно рахувати функцією <code>SUMIF</code> за ознакою «резерв дорівнює 0»: <code>=SUMIF(I2:I10; 0; L2:L10)</code>, де в стовпці L — <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/>. Далі: <code>σT = SQRT(сума дисперсій)</code>, <code>z = (D − Te)/σT</code>, імовірність <code>=NORM.S.DIST(z; TRUE)</code>, строк із надійністю 95% <code>=Te + NORM.S.INV(0,95)*σT</code>.</p>
+<p>Для PERT стовпець резервів треба розраховувати за очікуваними тривалостями <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/>, а не за <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>: критичний шлях за ними може бути іншим (розділ 8).</p>
+<h3 id="діаграма-ганта-1">7.3. Діаграма Ганта</h3>
+<ol type="1">
+<li>Виділити стовпці з назвами робіт, <img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> і <img alt="t" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f31439384f7.svg" style="height:1.441ex;vertical-align:-0.025ex;"/>.</li>
+<li>Вставлення → Діаграми → Лінійчата діаграма з накопиченням.</li>
+<li>Для ряду <img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> задати «Без заливки» і «Без контуру»: він стане невидимим відступом, а смуги тривалостей почнуться з ранніх строків.</li>
+<li>Для вертикальної осі ввімкнути «Категорії в зворотному порядку», щоб робота A була вгорі.</li>
+<li>Критичні роботи виділити іншим кольором (окремий ряд або ручне форматування точок).</li>
+</ol>
+<p>У безкоштовній програмі ProjectLibre діаграму Ганта й критичний шлях будують автоматично за введеними роботами, тривалостями й залежностями.</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<p><strong>Кілька критичних шляхів.</strong> Якщо два шляхи мають однакову найбільшу довжину, у таблиці CPM нульовий резерв мають роботи обох шляхів. Проєкт стає вразливішим: затримка на будь-якій з гілок затримує завершення. Такі графіки трапляються у варіантах практичної роботи.</p>
+<p><strong>Майже критичний шлях.</strong> У прикладі шлях A → C → D → G → H → I коротший за критичний лише на 0,67 дня за очікуваними тривалостями, а його стандартне відхилення (1,264) навіть більше, бо містить роботу D з великим розкидом. Імовірність, що саме цей шлях вкладеться в 18 днів, — 78,6%. Проєкт вкладеться в строк лише тоді, коли вкладуться обидва шляхи, тож справжня ймовірність <strong>менша</strong> за 61,5%. Класичний PERT дивиться лише на критичний шлях і тому завищує надійність плану. Точну оцінку для таких випадків дає імітаційне моделювання методом Монте-Карло (Тема #08).</p>
+<p><strong>Критичний шлях за <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> і за <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/> різний.</strong> Якщо на некритичному шляху є роботи з великими песимістичними оцінками, за очікуваними тривалостями він може стати найдовшим. Тоді ймовірність рахують для шляху, найдовшого за <img alt="t_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbe0855b78e.svg" style="height:1.773ex;vertical-align:-0.357ex;"/>. У прикладі шляхи збігаються, а у варіантах практичної роботи такі випадки є.</p>
+<p><strong>Обмежені ресурси.</strong> CPM вважає, що виконавців досить і кожну роботу можна почати, щойно закінчено попередні. У прикладі D і E виконує один backend-розробник, тому одночасно вони йти не можуть. Якщо виконати E після D, вона почнеться в день 9 і закінчиться в день 11, тобто раніше за своє пізнє закінчення 12,5: резерв дозволяє це без затримки проєкту. Якби резерву не вистачило, проєкт подовжився б, і графік довелося б перераховувати з додатковою залежністю D → E.</p>
+<p><strong>Роботи без власної тривалості.</strong> Управління проєктом (16 годин менеджера) триває весь проєкт і не має окремої вершини на графіку. А робота, яку виконують кілька людей одночасно (розгортання I), має тривалість 1 день, хоча містить 18 годин праці.</p>
+<p><strong>Строк раніший за очікувану тривалість.</strong> Якщо <img alt="D &lt; T_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f03c32e4d2f.svg" style="height:1.902ex;vertical-align:-0.357ex;"/>, то <img alt="z &lt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f57cbd8d734.svg" style="height:1.597ex;vertical-align:-0.09ex;"/> і ймовірність менша за 50%. Наприклад, для <img alt="D = 17" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fdab898df93.svg" style="height:1.731ex;vertical-align:-0.186ex;"/> днів <img alt="z &lt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f57cbd8d734.svg" style="height:1.597ex;vertical-align:-0.09ex;"/>: студія скоріше зірве строк, ніж вкладеться в нього.</p>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>Ділять трудомісткість на 8 годин і отримують строк.</strong> 230 годин бота — це не 29 днів, а 16,5 дня завдяки паралельним роботам. Строк визначає критичний шлях.</li>
+<li><strong>У прямому проході беруть суму або мінімум ранніх закінчень.</strong> Робота чекає на найпізнішу з попередніх: <img alt="ES" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/ffffa26f727.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> — це <strong>максимум</strong> їхніх <img alt="EF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/feb65545385.svg" style="height:1.538ex;vertical-align:0ex;"/>.</li>
+<li><strong>У зворотному проході беруть максимум.</strong> Робота мусить закінчитися до найранішого з пізніх початків наступних: <img alt="LF" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f827fe2c7c9.svg" style="height:1.545ex;vertical-align:0ex;"/> — це <strong>мінімум</strong> їхніх <img alt="LS" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fbdd5c1b61f.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>.</li>
+<li><strong>Вважають резерв кожної роботи окремим «запасом».</strong> Повний резерв спільний для ланцюжка (C і D у прикладі ділять один день); незалежно можна використати лише вільний резерв.</li>
+<li><strong>Додають стандартні відхилення замість дисперсій.</strong> <img alt="\sigma_T" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f700fccfc67.svg" style="height:1.314ex;vertical-align:-0.339ex;"/> — це корінь із суми <img alt="\sigma^2" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f06d6ce9ed9.svg" style="height:1.912ex;vertical-align:-0.025ex;"/>, а не сума <img alt="\sigma" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f00e0153071.svg" style="height:1ex;vertical-align:-0.025ex;"/>: сума відхилень завищує розкид і занижує ймовірність.</li>
+<li><strong>Вважають, що <img alt="t_e = m" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f811e07560d.svg" style="height:1.773ex;vertical-align:-0.357ex;"/>.</strong> Очікувана тривалість майже завжди більша за найімовірнішу, бо песимістичні оцінки віддаленіші.</li>
+<li><strong>Обіцяють замовникові очікувану тривалість <img alt="T_e" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/fcabde45297.svg" style="height:1.889ex;vertical-align:-0.357ex;"/>.</strong> Її проєкт перевищує приблизно в половині випадків; обіцяти варто строк із заданою надійністю <img alt="D_\gamma" class="lecture-formula" decoding="async" loading="lazy" src="files/811325/f36826ac4a3.svg" style="height:2.23ex;vertical-align:-0.685ex;"/> (розділ 6.4).</li>
+<li><strong>Пропускають залежність або створюють цикл.</strong> Якщо робота посилається на саму себе через ланцюжок, розрахунок неможливий; якщо залежність пропущено, графік обіцяє нереальний строк.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Мережеве планування перетворює перелік робіт із кошторису на календарний план: тривалість проєкту дорівнює довжині критичного шляху, а не сумі трудомісткостей, тому Telegram-бот з 230 годинами праці триває 16,5 робочого дня, а не 29. Метод CPM показує, які роботи не можна затримувати (у прикладі — шлях A → B → F → G → H → I, зокрема дизайн адмінки) і скільки резерву мають решта. Метод PERT додає невизначеність: очікувана тривалість зростає до 17,67 дня, а ймовірність вкластися в бажаний замовником строк 18 днів — лише 61,5%. Обґрунтований строк з надійністю 95% — 20 робочих днів, і саме такі розрахунки відрізняють обіцянку від прогнозу.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чому тривалість проєкту дорівнює довжині найдовшого шляху мережевого графіка, а не сумі тривалостей усіх робіт?</li>
+<li>Чому в прямому проході ранній початок роботи дорівнює максимуму ранніх закінчень попередніх робіт, а в зворотному проході пізнє закінчення — мінімуму пізніх початків наступних?</li>
+<li>Порівняйте повний і вільний резерви часу. Чому дві роботи одного ланцюжка не можуть одночасно використати весь свій повний резерв?</li>
+<li>Чому очікувана тривалість роботи за PERT зазвичай більша за найімовірнішу оцінку і чому для тривалості шляху додають дисперсії, а не стандартні відхилення?</li>
+<li>Чому ймовірність вкластися в строк, розрахована за класичним PERT, може бути завищеною, і як це пов’язано з майже критичними шляхами?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Мережевий графік</strong> — орієнтований граф без циклів, що зображує роботи проєкту та залежності між ними.</li>
+<li><strong>Критичний шлях</strong> — найдовший шлях мережевого графіка, довжина якого дорівнює тривалості проєкту.</li>
+<li><strong>Ранній початок</strong> — найраніший момент, коли роботу можна почати, якщо всі попередні роботи виконано вчасно.</li>
+<li><strong>Пізнє закінчення</strong> — найпізніший момент, коли роботу можна закінчити, не затримавши проєкт.</li>
+<li><strong>Повний резерв часу</strong> — час, на який можна затримати роботу без затримки всього проєкту.</li>
+<li><strong>Вільний резерв часу</strong> — час, на який можна затримати роботу, не зсунувши ранній початок жодної наступної роботи.</li>
+<li><strong>Очікувана тривалість (PERT)</strong> — зважене середнє трьох оцінок тривалості, у якому найімовірніша оцінка має вагу 4, а оптимістична й песимістична — по 1.</li>
+<li><strong>Діаграма Ганта</strong> — горизонтальна стовпчикова діаграма, у якій кожна робота зображена смугою від її початку до кінця на шкалі часу.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Катренко А. В. Управління ІТ-проектами. Кн. 1. Стандарти, моделі та методи управління проектами : підручник / за наук. ред. В. В. Пасічника. 2-ге вид. Львів : Новий Світ-2000, 2026. 550 с. ISBN 978-966-418-148-5.</li>
+<li>Кузьмичов А. І. Планування та управління проектами : моделювання засобами MS Excel : практикум. Київ : Ліра-К, 2017. 180 с. ISBN 978-617-7320-60-8.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-praktychnoi-roboty-06.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до практичної роботи #06</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-07-merezhevyi-hrafik-i-krytychnyi-shliakh.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #07. Мережевий графік і критичний шлях</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811326/EPV-07-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #07. Мережеве планування проєкту: CPM і PERT (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>329 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811327/EPV-07-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #07. Мережеве планування проєкту: CPM і PERT</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>444 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-07-merezhevyi-hrafik-i-krytychnyi-shliakh.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #07. Мережевий графік і критичний шлях</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-07.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #07</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-green-50 text-green-700 ring-green-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25v13.5A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V5.25zM3 9h18M3 15h18M9 3v18"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811331/EPV-07-dani-variantiv.xlsx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Дані варіантів до практичної роботи #07</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Таблиця Excel</span><span aria-hidden="true">·</span><span>71 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

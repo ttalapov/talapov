@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #12. Тестування, звіт і захист прототипу — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #12. Тестування, звіт і захист прототипу Мета і завдання лекції Ознайомити сту…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s12" class="hover:text-accent">Тема #12. Тестування, звіт і захист прототипу</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #12. Тестування, звіт і захист прототипу</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/166/PMK-12-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-12.-тестування-звіт-і-захист-прототипу">Тема #12. Тестування, звіт і захист прототипу</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із перевіркою прототипу пристрою на Arduino — планом перевірки, граничними значеннями, тривалою роботою, журналом налагодження й самоперевіркою, — зі звітом і захистом ІНДЗ, а також з тим, чим справжня плата, ESP32 та інтернет речей відрізняються від симулятора; навчити складати таблицю перевірки «дія → очікуваний → фактичний результат» і готувати роботу до захисту.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: звідки беруться рядки плану перевірки й що записують в очікуваний і фактичний результат; що таке граничне значення й навіщо перевіряти тривалу роботу; як журнал у монітор порту впливає на швидкість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>; що містить кожен розділ звіту ІНДЗ; як проходить захист; чим плата й ESP32 відрізняються від симуляції; <strong>вміти</strong>: скласти й виконати план перевірки свого пристрою, знайти причину помилки за симптомом, додати самоперевірку, заповнити звіт за шаблоном і змінити параметр скетча наживо.</p>
+<hr/>
+<h2 id="вступ-прототип-працює-що-далі">1. Вступ: прототип працює — що далі</h2>
+<p>Після Теми #11 у вас є схема й скетч, у яких кожен компонент перевірено. Але «у мене працює» — ще не готова робота. Чи працює пристрій на <strong>кожному</strong> кроці сценарію? Чи не зламається він після хвилини роботи? Чи зрозуміє викладач зі звіту, що й як ви перевірили? Чи зможете ви на захисті за хвилину змінити поріг?</p>
+<p>Ця тема веде ІНДЗ від прототипу до захисту: <strong>план перевірки → граничні значення → налагодження → звіт → захист</strong>. Розділи 3–5 лекції відповідають розділу 6 шаблону звіту («Перевірка»), розділ 6 — усьому звіту, розділ 7 — захисту.</p>
+<p>Наскрізний приклад — та сама <strong>настільна лампа</strong> з Теми #11: кнопка, потенціометр, фоторезистор, світлодіод і п’єзовипромінювач. Усі фактичні результати в лекції отримано симуляцією її скетча.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Тестування</strong> — це перевірка роботи пристрою за сценарієм: виконують дію й порівнюють фактичний результат з очікуваним.</p>
+<p><strong>Тестовий випадок</strong> — це одна перевірка: дія, очікуваний і фактичний результат.</p>
+<p><strong>Граничне значення</strong> — це значення входу на межі, де поведінка пристрою має змінитися: поріг, тривалість, крайнє положення ручки.</p>
+<p><strong>Регресійна перевірка</strong> — це повторення вже пройдених тестів після зміни скетча, щоб переконатися, що нічого не зламалося.</p>
+<p><strong>Налагодження</strong> — це пошук і виправлення причини помилки, яку виявило тестування.</p>
+<p><strong>Журнал налагодження</strong> — це повідомлення скетча в монітор порту про стани, події й значення.</p>
+<p><strong>Самоперевірка</strong> — це режим, у якому пристрій сам перевіряє свої компоненти, наприклад під час ввімкнення.</p>
+<p><strong>Модульний тест</strong> — це перевірка однієї функції скетча окремо від компонентів: відомі вхідні дані → очікуваний результат.</p>
+<h2 id="план-перевірки">3. План перевірки</h2>
+<h3 id="звідки-беруться-рядки">3.1. Звідки беруться рядки</h3>
+<p>План перевірки складають <strong>до</strong> тестування, з документів, які вже є:</p>
+<ul>
+<li><strong>кожен крок сценарію</strong> — щонайменше один рядок (розділ 1 звіту);</li>
+<li><strong>кожен перехід</strong> таблиці станів — рядок (розділ 5 звіту);</li>
+<li><strong>кожен параметр</strong> — перевірка на межі (розділ 4 лекції);</li>
+<li><strong>кожен компонент</strong> — окремо, тестовим скетчем (Тема #11, розділ 8).</li>
+</ul>
+<p>Очікуваний результат записують <strong>до</strong> виконання дії, і конкретно: не «працює», а «стан MANUAL, звук, яскравість за ручкою». Фактичний — те, що <strong>побачили</strong>: стан і числа з журналу, звук, яскравість. Якщо результати розходяться, у колонці «Так / ні» пишуть «ні». Це не провал, а знайдена помилка: її виправляють і повторюють рядок.</p>
+<h3 id="план-перевірки-лампи">3.2. План перевірки лампи</h3>
+<p>Таблиця 1. План перевірки лампи (фактичні результати — симуляція скетча з Теми #11)</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>№</th>
+<th>Дія</th>
+<th>Очікуваний результат</th>
+<th>Фактичний результат</th>
+<th>Так / ні</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Увімкнути живлення</td>
+<td>OFF, світлодіод не світить</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">State: OFF</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">level=0</code></td>
+<td>так</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Коротко натиснути; ручка на 3 В</td>
+<td>MANUAL, звук 1500 Гц, яскравість 153 (3 В → 614 → 153)</td>
+<td>MANUAL, 1500 Гц, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">level=153</code></td>
+<td>так</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Повернути ручку в 0 В, потім у 5 В</td>
+<td>яскравість 0, потім 255</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">level=0</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">level=255</code></td>
+<td>так</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Коротко натиснути; освітити й знову затемнити фоторезистор</td>
+<td>AUTO; у темряві яскравіше, на світлі тьмяніше</td>
+<td>AUTO; <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">209</code> → <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">67</code> → <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">209</code></td>
+<td>так</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Коротко натиснути</td>
+<td>SLEEP; гасне рівномірно за 10 с, потім OFF і звук 500 Гц</td>
+<td>посередині сну <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">level=109</code>, OFF через 10,0 с, 500 Гц</td>
+<td>так</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>У MANUAL утримувати кнопку 1,5 с</td>
+<td>OFF через 1 с утримання, ще до відпускання</td>
+<td>OFF через 1000 мс</td>
+<td>так</td>
+</tr>
+</tbody>
+</table></div>
+<p>Як змінювалась яскравість під час перевірки, показано на рис. 1.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рисунок 1. Яскравість світлодіода під час виконання плану перевірки; цифри — рядки таблиці 1" decoding="async" loading="lazy" src="files/165/fig1.svg" style="width:90%;max-width:100%;height:auto;"/><br/><em>Рисунок 1. Яскравість світлодіода під час виконання плану перевірки; цифри — рядки таблиці 1</em></p>
+<p>Шість рядків покривають сценарій і переходи коротким натисканням. Для повного покриття додають ще «коротке натискання в SLEEP → OFF» і «довге в AUTO і SLEEP». Межі й тривалу роботу таблиця 1 не перевіряє — для цього наступний розділ.</p>
+<h2 id="граничні-значення-й-тривала-робота">4. Граничні значення й тривала робота</h2>
+<h3 id="перевірка-на-межі">4.1. Перевірка на межі</h3>
+<p>Помилки найчастіше ховаються на межах: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&gt;</code> замість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&gt;=</code>, не той поріг, неврахований брязкіт. Тому кожен параметр перевіряють <strong>трохи нижче й трохи вище</strong> межі. У лампі межі задають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LONG_MS = 1000</code> (довге натискання) і 30 мс у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">readButton()</code> (коротше — брязкіт).</p>
+<p>Таблиця 2. Граничні значення лампи</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>№</th>
+<th>Дія</th>
+<th>Очікуваний результат</th>
+<th>Фактичний результат</th>
+<th>Так / ні</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>У стані OFF натиснути на 990 мс</td>
+<td>коротке: MANUAL після відпускання</td>
+<td>MANUAL</td>
+<td>так</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>У стані MANUAL натиснути на 1010 мс</td>
+<td>довге: OFF через 1000 мс утримання</td>
+<td>OFF через 1000 мс</td>
+<td>так</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Натиснути з брязкотом: 2 відскоки під час натискання, 1 — під час відпускання</td>
+<td>один перехід</td>
+<td>один перехід, MANUAL</td>
+<td>так</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Натиснути на 20 мс</td>
+<td>нічого: це брязкіт</td>
+<td>стан не змінився</td>
+<td>так</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Натиснути на 40 мс</td>
+<td>коротке: наступний стан</td>
+<td>AUTO</td>
+<td>так</td>
+</tr>
+</tbody>
+</table></div>
+<p>Межа теж буває в аналогових входах: ручку повертали в крайні положення ще в рядку 3 таблиці 1. Для порога датчика перевіряють значення на кілька одиниць нижче й вище порога, а з гістерезисом — обидва пороги (Тема #06).</p>
+<h3 id="тривала-робота">4.2. Тривала робота</h3>
+<p>Деякі помилки з’являються не одразу. Поширена помилка — оголосити час початку сну як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code>:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#1C7293">int</span> sleepStart <span>=</span> <span style="color:#B35C00">0</span><span>;</span>                  <span style="color:#5B6B7C;font-style:italic">// помилка: millis() не вміщується в int</span></span></code></pre>
+<p>Перевірка «сон одразу після ввімкнення» таку помилку не бачить: сон на 3-й секунді тривав 10,0 с, як і належить. Але <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> вміщує лише до 32 767, тобто 32,8 с роботи. Сон, увімкнений на 35-й секунді, закінчився через 15 мс: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> став від’ємним, і різниця <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis() - sleepStart</code> одразу «перевищила» 10 с (рис. 2). Скетч із <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code> на 35-й секунді гасив лампу ті самі 10 с.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рисунок 2. Яскравість лампи під час сну: unsigned long і int для sleepStart" decoding="async" loading="lazy" src="files/165/fig2.svg" style="width:90%;max-width:100%;height:auto;"/><br/><em>Рисунок 2. Яскравість лампи під час сну: unsigned long і int для sleepStart</em></p>
+<p>Тому в план додають рядок <strong>тривалої роботи</strong>: повторити ключові дії після кількох хвилин роботи пристрою. А всі змінні для <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> — лише <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">unsigned long</code> (Тема #08).</p>
+<h2 id="налагодження">5. Налагодження</h2>
+<h3 id="журнал-і-його-ціна">5.1. Журнал і його ціна</h3>
+<p>Журнал у монітор порту — головний інструмент налагодження. Друкують <strong>переходи станів</strong> (одразу, у функції <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setState()</code>) і <strong>ключові величини раз на секунду</strong> (задача 3 лампи). Чому не в кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>, показує скетч, що рахує проходи за секунду:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Скільки разів за секунду виконується loop() — без журналу і з журналом у кожному проході</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">bool</span> LOG_EVERY_PASS <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span>   <span style="color:#5B6B7C;font-style:italic">// true — друкувати рівень у кожному проході</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">long</span> BAUD <span>=</span> <span style="color:#B35C00">9600</span><span>;</span>              <span style="color:#5B6B7C;font-style:italic">// швидкість монітора порту</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> passes <span>=</span> <span style="color:#B35C00">0</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// проходи loop() за поточну секунду</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> lastReport <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> level <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span>BAUD<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  passes<span>++;</span></span>
+<span>  level <span>=</span> analogRead<span>(</span>A0<span>)</span> <span>/</span> <span style="color:#B35C00">4</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// корисна робота: прочитати й обчислити</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>LOG_EVERY_PASS<span>)</span> <span>{</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"level="</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>level<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>millis<span>()</span> <span>-</span> lastReport <span>&gt;=</span> <span style="color:#B35C00">1000</span><span>)</span> <span>{</span></span>
+<span>    lastReport <span>=</span> millis<span>();</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"passes/s="</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>passes<span>);</span></span>
+<span>    passes <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Таблиця 3. Проходи <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> за секунду (симуляція)</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Журнал</th>
+<th>Швидкість порту</th>
+<th>Проходів за секунду</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>немає (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOG_EVERY_PASS = false</code>)</td>
+<td>9600</td>
+<td>9 217</td>
+</tr>
+<tr class="even">
+<td>у кожному проході</td>
+<td>9600</td>
+<td>86</td>
+</tr>
+<tr class="odd">
+<td>у кожному проході</td>
+<td>115200</td>
+<td>1018</td>
+</tr>
+</tbody>
+</table></div>
+<p>Журнал у кожному проході сповільнив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> у 107 разів: один прохід став тривати 12 мс. За швидкості 9600 порт передає близько 960 символів за секунду. Коли буфер передавання (64 байти) заповнений, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.print()</code> чекає, і разом із ним чекають усі задачі. Швидкість 115200 зменшила втрату, але не прибрала її: у 9 разів повільніше, ніж без журналу.</p>
+<p>Журнал зручно вмикати й вимикати однією константою, як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOG_EVERY_PASS</code>. Коли вона <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">false</code>, компілятор узагалі не додає код друку: скетч на 152 байти менший.</p>
+<h3 id="від-симптому-до-причини">5.2. Від симптому до причини</h3>
+<p>Налагодження — це перевірка <strong>однієї гіпотези за раз</strong>. Найкорисніші прийоми:</p>
+<ul>
+<li><strong>Поділ навпіл.</strong> Тимчасово закоментувати половину програми або запустити тестовий скетч одного компонента — так видно, в якій частині помилка.</li>
+<li><strong>Журнал до й після.</strong> Надрукувати значення перед підозрілим рядком і після нього.</li>
+<li><strong>Світлодіод як індикатор.</strong> Коли монітор порту недоступний, вбудований світлодіод D13 показує, чи дійшла програма до потрібного місця.</li>
+</ul>
+<p>Таблиця 4. Симптом → що перевірити</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Симптом</th>
+<th>Що перевірити</th>
+<th>Тема</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>світлодіод не світить</td>
+<td>полярність, резистор, константа виводу, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(…, OUTPUT)</code></td>
+<td>#01</td>
+</tr>
+<tr class="even">
+<td>кнопка «завжди натиснута»</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code> і логіку: натиснута — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code></td>
+<td>#04</td>
+</tr>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> завжди 0 або 1023</td>
+<td>обрив або замикання дільника, номер аналогового входу</td>
+<td>#06</td>
+</tr>
+<tr class="even">
+<td>яскравість не змінюється</td>
+<td>вивід без ШІМ (~) або конфлікт таймерів</td>
+<td>#02, #11</td>
+</tr>
+<tr class="odd">
+<td>LCD порожній</td>
+<td>адреса I²C (0x27 чи 0x3F, у Tinkercad — 0x20), контраст, ініціалізація</td>
+<td>#10</td>
+</tr>
+<tr class="even">
+<td>сервопривід тремтить, плата перезапускається</td>
+<td>живлення: окреме джерело, спільна земля</td>
+<td>#08</td>
+</tr>
+<tr class="odd">
+<td>реакція на кнопку через раз</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code></td>
+<td>#08, #11</td>
+</tr>
+<tr class="even">
+<td>працювало, а після ~33 с перестало</td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> для часу</td>
+<td>розділ 4.2 лекції</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="самоперевірка-під-час-ввімкнення">5.3. Самоперевірка під час ввімкнення</h3>
+<p>Самоперевірка — це тестовий скетч Теми #11, вбудований в основний. Якщо під час ввімкнення кнопку натиснуто, пристрій по черзі перевіряє свої компоненти, а потім працює як звичайно:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Самоперевірка лампи: якщо під час ввімкнення кнопку натиснуто — перевірити компоненти</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> POT_PIN <span>=</span> A0<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LDR_PIN <span>=</span> A1<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">bool</span> inRange<span>(</span><span style="color:#1C7293">int</span> v<span>)</span> <span>{</span>                <span style="color:#5B6B7C;font-style:italic">// 0 чи 1023 — обрив або замикання дільника</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> v <span>&gt;</span> <span style="color:#B35C00">5</span> <span>&amp;&amp;</span> v <span>&lt;</span> <span style="color:#B35C00">1018</span><span>;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> selfTest<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"SELF TEST"</span><span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;=</span> <span style="color:#B35C00">255</span><span>;</span> i <span>+=</span> <span style="color:#B35C00">51</span><span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// світлодіод: яскравість від 0 до 255</span></span>
+<span>    analogWrite<span>(</span>LED_PIN<span>,</span> i<span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">200</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span>  analogWrite<span>(</span>LED_PIN<span>,</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">1000</span><span>,</span> <span style="color:#B35C00">300</span><span>);</span>       <span style="color:#5B6B7C;font-style:italic">// звук</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">400</span><span>);</span></span>
+<span>  <span style="color:#1C7293">int</span> ldr <span>=</span> analogRead<span>(</span>LDR_PIN<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"LDR="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>ldr<span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>inRange<span>(</span>ldr<span>)</span> <span>?</span> <span style="color:#2E7D32">" ok"</span> <span>:</span> <span style="color:#2E7D32">" FAIL"</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"POT="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>analogRead<span>(</span>POT_PIN<span>));</span>   <span style="color:#5B6B7C;font-style:italic">// будь-яке значення допустиме</span></span>
+<span>  Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Release button"</span><span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">while</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// чекати відпускання, щоб не було події</span></span>
+<span>  <span>}</span></span>
+<span>  Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"BTN ok"</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span>  <span style="color:#5B6B7C;font-style:italic">// кнопку натиснуто під час ввімкнення</span></span>
+<span>    selfTest<span>();</span></span>
+<span>  <span>}</span></span>
+<span>  Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Ready"</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#5B6B7C;font-style:italic">// основна програма лампи (Тема #11)</span></span>
+<span><span>}</span></span></code></pre>
+<p>Функцію <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">selfTest()</code> і перевірку кнопки в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> додають до скетча лампи. У симуляції з натиснутою кнопкою скетч засвітив світлодіод до 255, подав звук 1000 Гц і надрукував <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">SELF TEST</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LDR=204 ok</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">POT=614</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Release button</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">BTN ok</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Ready</code>. Коли фоторезистор замкнули на землю, рядок став <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LDR=0 FAIL</code>. Без натиснутої кнопки скетч одразу надрукував <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Ready</code>.</p>
+<p>Самоперевірка корисна двічі: на захисті за кілька секунд показує, що працюють усі компоненти, а на справжній платі одразу виявляє обрив чи замикання.</p>
+<h2 id="звіт-індз">6. Звіт ІНДЗ</h2>
+<p>Звіт — 3–5 сторінок за шаблоном із розділу «Індивідуальне завдання (ІНДЗ)». Що писати в кожному розділі, показано на прикладі лампи.</p>
+<p>Таблиця 5. Розділи звіту ІНДЗ на прикладі лампи</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Розділ шаблону</th>
+<th>Що написати</th>
+<th>Приклад для лампи</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Опис і сценарій</td>
+<td>3–5 речень і 3–6 кроків «дія → реакція»</td>
+<td>«коротке натискання → наступний режим і звук»</td>
+</tr>
+<tr class="even">
+<td>2. Компоненти</td>
+<td>назва, тип, вивід, бібліотека, картка довідника</td>
+<td>фоторезистор, введення, A1, без бібліотеки</td>
+</tr>
+<tr class="odd">
+<td>3. Параметри</td>
+<td>значення й назва константи</td>
+<td>довге натискання, 1000 мс, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LONG_MS</code></td>
+</tr>
+<tr class="even">
+<td>4. Схема</td>
+<td>знімок і посилання з доступом</td>
+<td>знімок із підписами виводів D2, D8, D9, A0, A1</td>
+</tr>
+<tr class="odd">
+<td>5. Алгоритм</td>
+<td>таблиця станів або блок-схема</td>
+<td>таблиця 3 і рис. 1 Теми #11</td>
+</tr>
+<tr class="even">
+<td>6. Перевірка</td>
+<td>спершу компоненти, потім усі функції</td>
+<td>таблиці 1 і 2 цієї лекції</td>
+</tr>
+<tr class="odd">
+<td>7. Висновки</td>
+<td>2–3 речення: що працює, що ні, що покращити</td>
+<td>«усі 11 перевірок пройдено; сон варто зробити налаштовуваним»</td>
+</tr>
+<tr class="even">
+<td>Додаток А</td>
+<td>повний скетч</td>
+<td>константи, коментарі українською</td>
+</tr>
+</tbody>
+</table></div>
+<p>Кілька порад, що заощаджують бали:</p>
+<ul>
+<li><strong>Посилання на проєкт</strong> перевіряють у вікні анонімного перегляду: якщо там проєкт не відкривається, викладач його теж не побачить.</li>
+<li><strong>Знімок схеми</strong> — такий, щоб читалися підписи виводів.</li>
+<li><strong>Скетч у звіті й у поданні — той самий</strong>, що в проєкті за посиланням.</li>
+<li><strong>Параметри</strong> в таблиці звіту збігаються з константами скетча — саме їх змінюють на захисті.</li>
+</ul>
+<h2 id="захист">7. Захист</h2>
+<p>На захист кожен має 5–6 хвилин: показ <strong>усіх функцій</strong> варіанта, <strong>3 питання</strong> про вашу схему й код і <strong>одна зміна наживо</strong> — поріг, час чи вивід. Захист проходить онлайн з демонстрацією екрана. Хто не може бути, подає відео з демонстрацією всіх функцій і письмово відповідає на питання (деталі — на сторінці «Вимоги до ІНДЗ»).</p>
+<p>Як підготуватися:</p>
+<ol type="1">
+<li><strong>Пройти план перевірки</strong> ще раз на тій версії скетча, що подана (регресійна перевірка).</li>
+<li><strong>Відкрити проєкт за посиланням</strong> заздалегідь і показувати функції в порядку сценарію — таблиця 1 і є планом показу.</li>
+<li><strong>Знати, де кожна константа</strong> і що станеться, якщо її змінити.</li>
+</ol>
+<p>Питання стосуються <strong>вашої</strong> роботи: чому світлодіод на D9, а не на D3? Що станеться без <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">INPUT_PULLUP</code>? Як скетч відрізняє коротке натискання від довгого? Чому тут <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code>, а не <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>? Що робить цей рядок? ШІ-помічники не заборонені, але бали за захист отримує лише той, хто пояснює свій код.</p>
+<p><strong>Зміна наживо</strong> — наприклад, «зробіть довге натискання 0,6 с». У лампі це один рядок:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> LONG_MS <span>=</span> <span style="color:#B35C00">600</span><span>;</span>   <span style="color:#5B6B7C;font-style:italic">// було 1000</span></span></code></pre>
+<p>Після зміни повторюють граничні рядки таблиці 2 з новою межею. У симуляції натискання на 550 мс стало коротким (MANUAL), а на 650 мс — довгим (OFF через 600 мс утримання). Якби замість константи в скетчі було число 1000 у кількох місцях, ця зміна забрала б кілька хвилин і могла б щось зламати.</p>
+<h2 id="від-симулятора-до-плати-esp32-й-інтернет-речей">8. Від симулятора до плати: ESP32 й інтернет речей</h2>
+<p>Цей розділ — оглядовий: у курсі все працює в симуляторі, а справжня плата й мережа — наступний крок.</p>
+<p><strong>Справжня плата.</strong> Від USB плата Arduino Uno отримує до 500 мА: самовідновлювальний запобіжник обмежує струм усієї плати разом із компонентами. Вивід дає до 20 мА. Двигуни, сервоприводи й світлодіодні стрічки живлять від окремого джерела зі спільною землею (Тема #08). Брязкіт контактів і шум аналогових входів на платі справжні, тому гістерезис, усереднення й перевірка тривалості натискання потрібні не «для оцінки». Компоненти бувають несправні, і самоперевірка (розділ 5.3) знаходить це за секунди.</p>
+<p><strong>ESP32</strong> — мікроконтролер з Wi-Fi і Bluetooth, який програмують у тій самій Arduino IDE (через пакет плат ESP32). Більшість скетчів курсу переноситься з невеликими змінами:</p>
+<ul>
+<li>логіка — 3,3 В: 5 В на вивід подавати не можна;</li>
+<li>АЦП 12-бітний: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> повертає 0…4095, а не 0…1023, тож пороги й <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> змінюються;</li>
+<li><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> у ядрі ESP32 версії 3 працює через модуль LEDC;</li>
+<li>виводи називають номерами GPIO.</li>
+</ul>
+<p>Wokwi моделює ESP32 разом із Wi-Fi: скетч підключається до віртуальної відкритої мережі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Wokwi-GUEST</code> без пароля й має доступ до інтернету.</p>
+<p><strong>Інтернет речей (IoT).</strong> Пристрій надсилає дані на сервер або в хмарний сервіс і приймає звідти команди. Найпоширеніші протоколи — HTTP (запит до вебсервера) і MQTT (пристрої публікують повідомлення в теми на сервері-брокері й підписуються на них). Лампа з ESP32 могла б показувати стан у телефоні, вмикатися за розкладом чи разом з іншими пристроями дому. Докладно — у джерелах [3], [5] і [8] до теми.</p>
+<h2 id="особливі-випадки">9. Особливі випадки</h2>
+<ul>
+<li><strong>Функцію не можна перевірити в симуляторі.</strong> Якщо немає потрібного компонента чи сигналу, його замінюють (потенціометр замість датчика, рядок у моніторі порту замість події) і пишуть про це в колонці «Фактичний результат».</li>
+<li><strong>Довгі часи.</strong> Таймер на 10 хв перевіряти довго. Для перевірки тимчасово ставлять 10 с, а потім повертають значення й повторюють рядок. Константа робить це однією зміною.</li>
+<li><strong>Помилка трапляється через раз.</strong> Дію повторюють 5–10 разів і записують, скільки разів спрацювало: «3 з 10» — уже підказка (брязкіт, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>, рідке опитування).</li>
+<li><strong>Значення датчиків.</strong> У Wokwi і Tinkercad значення датчика змінюють під час симуляції, клацнувши на компонент. Так зручно перевіряти поріг ± кілька одиниць.</li>
+<li><strong>Різні симулятори.</strong> Адреса LCD, бібліотеки й набір компонентів відрізняються (Тема #10). У звіті вказують середовище, у якому працює проєкт.</li>
+</ul>
+<h2 id="типові-помилки">10. Типові помилки</h2>
+<ul>
+<li><strong>Фактичний результат — копія очікуваного.</strong> Колонка має містити те, що побачили, з числами з журналу.</li>
+<li><strong>Перевірено лише «щасливий шлях».</strong> Межі й тривала робота не перевірені — помилки на кшталт <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int sleepStart</code> лишаються (розділ 4).</li>
+<li><strong>Змінили скетч і не повторили перевірку.</strong> Виправлення однієї помилки часто ламає інше.</li>
+<li><strong>Журнал у кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</strong> У симуляції <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> сповільнився в 107 разів (таблиця 3).</li>
+<li><strong>Посилання без доступу</strong> або на іншу версію проєкту.</li>
+<li><strong>Числа в коді замість констант.</strong> Зміна наживо перетворюється на пошук по всьому скетчу.</li>
+</ul>
+<h2 id="для-допитливих-модульні-тести">11. Для допитливих: модульні тести</h2>
+<p>Функцію, що лише <strong>обчислює</strong> (не читає виводи й не керує ними), можна перевірити без схеми: викликати з відомими вхідними даними й порівняти результат з очікуваним. Такі функції в лампі — яскравість у режимах AUTO і SLEEP:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Модульні тести: функції лампи перевіряють без компонентів, лише монітор порту</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> SLEEP_MS <span>=</span> <span style="color:#B35C00">10000</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> passed <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> failed <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">int</span> autoLevel<span>(</span><span style="color:#1C7293">int</span> ldr<span>)</span> <span>{</span>             <span style="color:#5B6B7C;font-style:italic">// яскравість у режимі AUTO</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> map<span>(</span>ldr<span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1023</span><span>,</span> <span style="color:#B35C00">255</span><span>,</span> <span style="color:#B35C00">20</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">int</span> sleepLevel<span>(</span><span style="color:#1C7293">int</span> from<span>,</span> <span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> t<span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// яскравість через t мс сну</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>t <span>&gt;=</span> SLEEP_MS<span>)</span> <span style="color:#0B2545;font-weight:bold">return</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> from <span>-</span> <span>(</span><span style="color:#1C7293">long</span><span>)</span>from <span>*</span> t <span>/</span> SLEEP_MS<span>;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> check<span>(</span><span style="color:#1C7293">const</span> <span style="color:#1C7293">char</span><span>*</span> name<span>,</span> <span style="color:#1C7293">long</span> got<span>,</span> <span style="color:#1C7293">long</span> expected<span>)</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>got <span>==</span> expected<span>)</span> <span>{</span></span>
+<span>    passed<span>++;</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">return</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  failed<span>++;</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"FAIL "</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>name<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">": got "</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>got<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">", expected "</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>expected<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  check<span>(</span><span style="color:#2E7D32">"autoLevel(0)"</span><span>,</span> autoLevel<span>(</span><span style="color:#B35C00">0</span><span>),</span> <span style="color:#B35C00">255</span><span>);</span></span>
+<span>  check<span>(</span><span style="color:#2E7D32">"autoLevel(1023)"</span><span>,</span> autoLevel<span>(</span><span style="color:#B35C00">1023</span><span>),</span> <span style="color:#B35C00">20</span><span>);</span></span>
+<span>  check<span>(</span><span style="color:#2E7D32">"sleepLevel(200, 0)"</span><span>,</span> sleepLevel<span>(</span><span style="color:#B35C00">200</span><span>,</span> <span style="color:#B35C00">0</span><span>),</span> <span style="color:#B35C00">200</span><span>);</span></span>
+<span>  check<span>(</span><span style="color:#2E7D32">"sleepLevel(200, 5000)"</span><span>,</span> sleepLevel<span>(</span><span style="color:#B35C00">200</span><span>,</span> <span style="color:#B35C00">5000</span><span>),</span> <span style="color:#B35C00">100</span><span>);</span></span>
+<span>  check<span>(</span><span style="color:#2E7D32">"sleepLevel(200, 10000)"</span><span>,</span> sleepLevel<span>(</span><span style="color:#B35C00">200</span><span>,</span> <span style="color:#B35C00">10000</span><span>),</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"passed="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>passed<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" failed="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>failed<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span><span>}</span></span></code></pre>
+<p>Скетч надрукував <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">passed=5 failed=0</code>. Тепер припустімо, що в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sleepLevel()</code> порядок дій інший: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">from - from * (t / SLEEP_MS)</code>. Цілочисельне ділення <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">t / SLEEP_MS</code> дає 0, поки <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">t &lt; SLEEP_MS</code>, тож лампа трималася б яскравою весь сон і гасла б раптово. Модульний тест знайшов це одразу: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">FAIL sleepLevel(200, 5000): got 200, expected 100</code>, разом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">passed=4 failed=1</code>.</p>
+<p>У професійній розробці такі тести запускають автоматично після кожної зміни коду. Це та сама регресійна перевірка, лише без ручної роботи.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Готова робота — це не лише скетч, що працює, а й доказ, що він працює. План перевірки складають до тестування: з кроків сценарію, переходів автомата, параметрів і компонентів. Очікуваний результат записують заздалегідь і конкретно, фактичний — з того, що побачили. Межі перевіряють нижче й вище порога, а тривалу роботу — після кількох хвилин: так знаходять <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> для часу. Журнал друкує переходи й величини раз на секунду, бо друк у кожному проході сповільнює <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> у десятки разів. Самоперевірка під час ввімкнення показує стан усіх компонентів. Звіт ІНДЗ відтворює весь шлях — від сценарію до таблиці перевірки, а захист перевіряє, чи розуміє автор свою роботу: показ, 3 питання й зміна константи наживо з повторною перевіркою.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Звідки беруться рядки плану перевірки і що записують в очікуваний і фактичний результат?</li>
+<li>Що таке граничне значення і які граничні перевірки потрібні для довгого натискання кнопки?</li>
+<li>Чому журнал у кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> шкодить пристрою і як друкувати правильно?</li>
+<li>Що містять розділи звіту ІНДЗ «Параметри», «Алгоритм» і «Перевірка»?</li>
+<li>Як проходить захист ІНДЗ і як підготуватися до зміни параметра наживо?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Тестування</strong> — перевірка роботи пристрою за сценарієм порівнянням фактичного результату з очікуваним.</li>
+<li><strong>Тестовий випадок</strong> — одна перевірка: дія, очікуваний і фактичний результат.</li>
+<li><strong>Граничне значення</strong> — значення входу на межі, де поведінка пристрою має змінитися.</li>
+<li><strong>Регресійна перевірка</strong> — повторення пройдених тестів після зміни скетча.</li>
+<li><strong>Налагодження</strong> — пошук і виправлення причини помилки.</li>
+<li><strong>Журнал налагодження</strong> — повідомлення скетча в монітор порту про стани, події й значення.</li>
+<li><strong>Самоперевірка</strong> — режим, у якому пристрій сам перевіряє свої компоненти.</li>
+<li><strong>Модульний тест</strong> — перевірка однієї функції окремо від компонентів.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol start="3" style="counter-reset:list-item 2" type="1">
+<li>Проєктування пристроїв ІоТ з використанням мікроконтролерів AVR та ESP : навч. посіб. / В. М. Теслюк, Ю. В. Опотяк, І. Г. Цмоць та ін. Львів : Вид-во Львів. політехніки, 2024. 216 с. С. 168–216.</li>
+</ol>
+<!-- -->
+<ol start="5" style="counter-reset:list-item 4" type="1">
+<li>Технології Інтернету речей в управлінні пристроями на мікроконтролерах : навч. посіб. / І. Ш. Невлюдов, В. А. Андрусевич, С. П. Новоселов, О. Г. Резніченко. Харків : ХНУРЕ, 2023. 214 с. ISBN 978-966-659-364-4. DOI: https://doi.org/10.30837/978-966-659-364-4. С. 90–146.</li>
+</ol>
+<!-- -->
+<ol start="8" style="counter-reset:list-item 7" type="1">
+<li>Жураковський Б. Ю., Зенів І. О. Технології інтернету речей : навч. посіб. Київ : КПІ ім. Ігоря Сікорського, 2021. 271 с. URL: https://ela.kpi.ua/handle/123456789/42078. С. 133–188.</li>
+</ol>
+<p>Інформаційні ресурси: ESP32 WiFi Networking // Wokwi Docs. URL: https://docs.wokwi.com/guides/esp32-wifi. Arduino-ESP32 // Espressif Systems. URL: https://docs.espressif.com/projects/arduino-esp32/en/latest/.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-11.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #11</span>
+        </a>
+        
+        
+        <a href="sketchi-do-temy-12.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #12</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/166/PMK-12-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #12. Тестування, звіт і захист прототипу (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>114 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/167/PMK-12-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #12. Тестування, звіт і захист прототипу</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>263 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-12.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #12</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

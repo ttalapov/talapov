@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #06. Аналогові датчики: аналоговий вхід — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #06. Аналогові датчики: аналоговий вхід Мета і завдання лекції Ознайомити студ…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s06" class="hover:text-accent">Тема #06. Аналогові датчики: аналоговий вхід</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #06. Аналогові датчики: аналоговий вхід</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/132/PMK-06-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-06.-аналогові-датчики-аналоговий-вхід">Тема #06. Аналогові датчики: аналоговий вхід</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів з аналоговим входом Arduino й аналого-цифровим перетворювачем, потенціометром, фоторезистором, датчиками температури TMP36 і NTC, типом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">float</code>, функцією <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> і гістерезисом; навчити вимірювати напругу, перераховувати її у фізичну величину й керувати виходом за порогом без мерехтіння.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як АЦП перетворює напругу 0…5 В на число 0…1023; чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">n * 5 / 1023</code> дає неправильний результат, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">n * 5.0 / 1023.0</code> — правильний; як працює дільник напруги; що таке поріг і гістерезис; як перерахувати напругу TMP36 і NTC-термістора в градуси; <strong>вміти</strong>: підключити потенціометр, фоторезистор і датчик температури, перераховувати значення функцією <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code>, керувати світлодіодом або нагрівачем за двома порогами.</p>
+<hr/>
+<h2 id="вступ-не-так-чи-ні-а-скільки">1. Вступ: не «так чи ні», а «скільки»</h2>
+<p>Кнопка з Теми #04 відповідає на питання «так чи ні». Але більшість величин навколо нас змінюється плавно: освітленість у кімнаті, температура в теплиці, вологість ґрунту в горщику, концентрація газу на кухні, положення ручки гучності. Датчики таких величин видають <strong>напругу</strong>, пропорційну величині, а мікроконтролер має її виміряти.</p>
+<p>Для цього в Arduino Uno є шість <strong>аналогових входів</strong> A0–A5 і вбудований перетворювач напруги в число. У темі — як читати аналоговий вхід, як перетворювати число на вольти й градуси, і як не дати пристрою «нервувати», коли значення коливається біля порогу.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Аналоговий сигнал</strong> — це напруга, яка може набувати будь-якого значення в діапазоні, наприклад 0…5 В.</p>
+<p><strong>АЦП</strong> (аналого-цифровий перетворювач) — це вузол мікроконтролера, що перетворює напругу на вході на ціле число.</p>
+<p><strong>Роздільна здатність АЦП</strong> — це кількість різних значень, які він видає: в Arduino Uno 10 бітів, тобто числа 0…1023.</p>
+<p><strong>float</strong> — це тип для дробових чисел: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">2.5</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">-10.4</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0.01</code>.</p>
+<p><strong>Дільник напруги</strong> — це два послідовні опори між 5 В і GND; напруга в точці між ними залежить від співвідношення опорів.</p>
+<p><strong>Поріг</strong> — це значення, при переході через яке пристрій змінює стан.</p>
+<p><strong>Гістерезис</strong> — це два різні пороги для ввімкнення й вимкнення, щоб стан не перемикався від дрібних коливань біля порогу.</p>
+<h2 id="аналоговий-вхід-і-потенціометр">3. Аналоговий вхід і потенціометр</h2>
+<h3 id="від-напруги-до-числа">3.1. Від напруги до числа</h3>
+<p>АЦП порівнює напругу на вході з опорною (5 В) і видає число від 0 до 1023. Наближено <strong>N = U / 5 · 1024</strong>, але не більше 1023. Один крок числа — це 5 / 1024 ≈ 4,9 мВ, і менших змін АЦП не помічає. Зворотний перерахунок, яким користуються на практиці: <strong>U = N · 5 / 1023</strong>. Різниця між 1023 і 1024 у знаменнику — менше ніж 0,1%.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Перетворення напруги на число: точки — вимірювання в симуляції; праворуч — сходинки АЦП крупним планом" decoding="async" loading="lazy" src="files/131/fig1.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Перетворення напруги на число: точки — вимірювання в симуляції; праворуч — сходинки АЦП крупним планом</em></p>
+<p><strong>Потенціометр</strong> — змінний резистор із трьома виводами. Крайні під’єднують до 5 В і GND, середній (повзунок) — до аналогового входу. Обертання ручки змінює напругу на повзунку від 0 до 5 В.</p>
+<h3 id="analogread-і-дробові-числа">3.2. analogRead() і дробові числа</h3>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead(A0)</code> запускає перетворення й повертає число 0…1023. Викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode()</code> для неї не треба. Щоб отримати вольти, потрібне <strong>дробове</strong> ділення. Тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">float</code> зберігає дробові числа; у коді дробову частину відділяють крапкою.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Потенціометр: число з АЦП і напруга — у монітор порту</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> POT_PIN <span>=</span> A0<span>;</span>              <span style="color:#5B6B7C;font-style:italic">// середній вивід потенціометра</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span>                <span style="color:#5B6B7C;font-style:italic">// pinMode для analogRead() не потрібен</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>POT_PIN<span>);</span>       <span style="color:#5B6B7C;font-style:italic">// 0…1023</span></span>
+<span>  <span style="color:#1C7293">float</span> u <span>=</span> n <span>*</span> <span style="color:#B35C00">5.0</span> <span>/</span> <span style="color:#B35C00">1023.0</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// 5.0 — дробове число, ділення дробове</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"N="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>n<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" U="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>u<span>,</span> <span style="color:#B35C00">2</span><span>);</span>              <span style="color:#5B6B7C;font-style:italic">// 2 знаки після крапки</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції на вхід подавали 0; 1,25; 2,5; 3,75 і 5 В. Монітор порту показав:</p>
+<pre class="text"><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">N=0 U=0.00
+N=256 U=1.25
+N=512 U=2.50
+N=768 U=3.75
+N=1023 U=5.00</code></pre>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Serial.println(u, 2)</code> друкує число з двома знаками після крапки (за замовчуванням теж два). Перетворення триває близько 0,1 мс, тож <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> можна викликати тисячі разів за секунду.</p>
+<h2 id="map-з-одного-діапазону-в-інший">4. map(): з одного діапазону в інший</h2>
+<p>АЦП дає 0…1023, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> (Тема #02) приймає 0…255. Перерахувати значення з одного діапазону в інший допомагає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map(значення, з_мін, з_макс, у_мін, у_макс)</code>. Наприклад, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map(512, 0, 1023, 0, 255)</code> дає 127.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Регулятор яскравості: потенціометр → map() → ШІМ</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> POT_PIN <span>=</span> A0<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">6</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// вивід ШІМ</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>POT_PIN<span>);</span>                <span style="color:#5B6B7C;font-style:italic">// 0…1023</span></span>
+<span>  <span style="color:#1C7293">int</span> level <span>=</span> map<span>(</span>n<span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1023</span><span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">255</span><span>);</span>        <span style="color:#5B6B7C;font-style:italic">// перерахувати в 0…255</span></span>
+<span>  analogWrite<span>(</span>LED_PIN<span>,</span> level<span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції напруга 0; 1; 2,5; 4 і 5 В дала заповнення ШІМ на D6 0; 20; 50; 80 і 100%. Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> працює з цілими числами: дробову частину відкидає, а значення поза вхідним діапазоном <strong>не обмежує</strong> (розділ 9 лекції). Для обмеження є <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">constrain()</code> (Тема #05). Діапазон можна й перевернути: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map(n, 0, 1023, 255, 0)</code> — що більше напруга, то темніше.</p>
+<h2 id="фоторезистор-і-гістерезис">5. Фоторезистор і гістерезис</h2>
+<h3 id="дільник-напруги">5.1. Дільник напруги</h3>
+<p><strong>Фоторезистор</strong> змінює опір від освітлення: від сотень кілоом і більше в темряві до сотень ом на світлі. Сам по собі опір АЦП не виміряє, тож фоторезистор вмикають у <strong>дільник напруги</strong> з постійним резистором 10 кОм. Напруга в середній точці U = 5 · R₂ / (R₁ + R₂), де R₂ — нижній резистор, до GND. Якщо фоторезистор угорі (до 5 В), а 10 кОм унизу, на світлі напруга більша, у темряві — менша. Якщо поміняти їх місцями, залежність обернеться. У модулі фоторезистора Wokwi, за формулою з його документації, фоторезистор стоїть унизу: більше світла — менша напруга. Отже, перш ніж обирати поріг, варто подивитися на числа в моніторі порту.</p>
+<h3 id="поріг-і-гістерезис">5.2. Поріг і гістерезис</h3>
+<p>Нічник має вмикатися, коли темно: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">light &lt; DARK</code>. Проблема — у сутінках. Освітленість змінюється повільно, а показання коливаються на кілька одиниць через шум і мерехтіння ламп. Поки значення біля порогу, світлодіод перемикається туди й назад.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Нічник: один поріг — світлодіод мерехтить у сутінках</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LDR_PIN <span>=</span> A1<span>;</span>              <span style="color:#5B6B7C;font-style:italic">// дільник: фоторезистор до 5 В, 10 кОм до GND</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DARK <span>=</span> <span style="color:#B35C00">300</span><span>;</span>                <span style="color:#5B6B7C;font-style:italic">// темніше — менше число</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> light <span>=</span> analogRead<span>(</span>LDR_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>light <span>&lt;</span> DARK<span>)</span> <span>{</span></span>
+<span>    digitalWrite<span>(</span>LED_PIN<span>,</span> HIGH<span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    digitalWrite<span>(</span>LED_PIN<span>,</span> LOW<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">50</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції сутінки тривали 20 с: показання плавно падали з 600 до 150 із шумом. Нічник з одним порогом перемкнувся 5 разів, хоча мав увімкнутися один раз.</p>
+<p>Розв’язок — <strong>гістерезис</strong>: увімкнути нижче <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DARK</code>, а вимкнути лише вище <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">BRIGHT</code>. Між порогами стан не змінюється, тому його зберігають у змінній-прапорці (Тема #04).</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Нічник із гістерезисом: увімкнути нижче DARK, вимкнути вище BRIGHT</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LDR_PIN <span>=</span> A1<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DARK <span>=</span> <span style="color:#B35C00">300</span><span>;</span>                <span style="color:#5B6B7C;font-style:italic">// нижче — увімкнути</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BRIGHT <span>=</span> <span style="color:#B35C00">340</span><span>;</span>              <span style="color:#5B6B7C;font-style:italic">// вище — вимкнути</span></span>
+<span><span style="color:#1C7293">bool</span> on <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span>                     <span style="color:#5B6B7C;font-style:italic">// стан нічника</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> light <span>=</span> analogRead<span>(</span>LDR_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>on <span>&amp;&amp;</span> light <span>&lt;</span> DARK<span>)</span> <span>{</span>         <span style="color:#5B6B7C;font-style:italic">// було вимкнено, стало темно</span></span>
+<span>    on <span>=</span> <span style="color:#0B2545;font-weight:bold">true</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>on <span>&amp;&amp;</span> light <span>&gt;</span> BRIGHT<span>)</span> <span>{</span>        <span style="color:#5B6B7C;font-style:italic">// було увімкнено, стало світло</span></span>
+<span>    on <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> on<span>);</span>         <span style="color:#5B6B7C;font-style:italic">// між порогами стан не змінюється</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">50</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>З тими самими сутінками нічник із гістерезисом увімкнувся один раз, на 13,1-й секунді, і більше не перемикався (1 перемикання). Ширина «вікна» між порогами має бути більшою за коливання показань.</p>
+<h2 id="датчики-температури">6. Датчики температури</h2>
+<h3 id="tmp36-tinkercad">6.1. TMP36 (Tinkercad)</h3>
+<p>Датчик <strong>TMP36</strong> має три виводи: 5 В, вихід і GND. Він видає 0,5 В при 0 °C і додає 10 мВ на кожен градус, тож <strong>T = (U − 0,5) · 100</strong>. Наприклад, 0,75 В — це 25 °C.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Датчик температури TMP36 (Tinkercad): 0,5 В при 0 °C, 10 мВ на градус</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TEMP_PIN <span>=</span> A2<span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>TEMP_PIN<span>);</span></span>
+<span>  <span style="color:#1C7293">float</span> u <span>=</span> n <span>*</span> <span style="color:#B35C00">5.0</span> <span>/</span> <span style="color:#B35C00">1023.0</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// напруга, В</span></span>
+<span>  <span style="color:#1C7293">float</span> t <span>=</span> <span>(</span>u <span>-</span> <span style="color:#B35C00">0.5</span><span>)</span> <span>*</span> <span style="color:#B35C00">100.0</span><span>;</span>       <span style="color:#5B6B7C;font-style:italic">// температура, °C</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"T="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>t<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції задавали 25; −10 і 37,5 °C, а скетч показав 24,8; −10,4 і 37,5 °C. Розбіжність до 0,4 °C — це крок АЦП: 4,9 мВ відповідають майже 0,5 °C.</p>
+<h3 id="ntc-термістор-wokwi">6.2. NTC-термістор (Wokwi)</h3>
+<p>У Wokwi є модуль із <strong>NTC-термістором</strong> — резистором, опір якого зменшується з нагріванням. Термістор 10 кОм увімкнено в дільник із резистором 10 кОм. Залежність опору від температури нелінійна, тож формула складніша — її взято з документації Wokwi, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">log()</code> — натуральний логарифм:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Модуль NTC-термістора (Wokwi): формула з документації Wokwi</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TEMP_PIN <span>=</span> A2<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">float</span> BETA <span>=</span> <span style="color:#B35C00">3950</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// коефіцієнт термістора (атрибут beta)</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>TEMP_PIN<span>);</span></span>
+<span>  <span style="color:#1C7293">float</span> t <span>=</span> <span style="color:#B35C00">1</span> <span>/</span> <span>(</span>log<span>(</span><span style="color:#B35C00">1</span> <span>/</span> <span>(</span><span style="color:#B35C00">1023.</span> <span>/</span> n <span>-</span> <span style="color:#B35C00">1</span><span>))</span> <span>/</span> BETA <span>+</span> <span style="color:#B35C00">1.0</span> <span>/</span> <span style="color:#B35C00">298.15</span><span>)</span> <span>-</span> <span style="color:#B35C00">273.15</span><span>;</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"T="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>t<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Для 24; 0 і 60 °C на вході були 2,56; 3,85 і 1,00 В, а скетч показав 24,0; −0,1 і 60,1 °C. Що тепліше, то менша напруга й число N. Атрибут <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beta</code> модуля й константа <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">BETA</code> у скетчі мають збігатися.</p>
+<h2 id="термостат-із-гістерезисом">7. Термостат із гістерезисом</h2>
+<p>Наскрізний приклад теми — <strong>термостат</strong>: нагрівач вмикається нижче 20 °C і вимикається вище 22 °C. Поки що нагрівач — світлодіод; як вмикати справжній через реле — у Темі #08. Обчислення температури винесено у власну функцію <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">readTemp()</code>, що повертає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">float</code>.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Термостат із гістерезисом: TMP36, нагрівач (поки що світлодіод)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TEMP_PIN <span>=</span> A2<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> HEATER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">float</span> T_ON <span>=</span> <span style="color:#B35C00">20.0</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// нижче — увімкнути нагрівач</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">float</span> T_OFF <span>=</span> <span style="color:#B35C00">22.0</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// вище — вимкнути</span></span>
+<span><span style="color:#1C7293">bool</span> heating <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">float</span> readTemp<span>()</span> <span>{</span>                   <span style="color:#5B6B7C;font-style:italic">// власна функція: температура, °C</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>TEMP_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> <span>(</span>n <span>*</span> <span style="color:#B35C00">5.0</span> <span>/</span> <span style="color:#B35C00">1023.0</span> <span>-</span> <span style="color:#B35C00">0.5</span><span>)</span> <span>*</span> <span style="color:#B35C00">100.0</span><span>;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>HEATER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">float</span> t <span>=</span> readTemp<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>heating <span>&amp;&amp;</span> t <span>&lt;</span> T_ON<span>)</span> <span>{</span></span>
+<span>    heating <span>=</span> <span style="color:#0B2545;font-weight:bold">true</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>heating <span>&amp;&amp;</span> t <span>&gt;</span> T_OFF<span>)</span> <span>{</span></span>
+<span>    heating <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  digitalWrite<span>(</span>HEATER_PIN<span>,</span> heating<span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"T="</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span>t<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" heater="</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>heating<span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Перевірка в симуляції — замкнений контур. Кімната охолоджується до 15 °C, нагрівач її гріє, датчик має шум ±0,2 °C, тривалість — 60 с. Термостат із гістерезисом перемкнув нагрівач 6 разів, і температура трималася в межах 20,2…22,2 °C. Той самий термостат з одним порогом 21 °C перемкнув нагрівач 55 разів (рис. 2). Справжнє реле від такого «цокання» швидко зноситься, а компресор холодильника може зламатися.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Термостат у симуляції: один поріг 21 °C (угорі) і гістерезис 20…22 °C (унизу); смуги — нагрівач увімкнено" decoding="async" loading="lazy" src="files/131/fig2.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Термостат у симуляції: один поріг 21 °C (угорі) і гістерезис 20…22 °C (унизу); смуги — нагрівач увімкнено</em></p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead(2)</code> читає A2, а не D2.</strong> Для <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> числа 0–5 означають аналогові входи. Писати краще <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">A2</code> — так зрозуміліше.</li>
+<li><strong>A0–A5 як цифрові виводи.</strong> Їх можна використовувати з <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalRead()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite()</code> (Тема #05).</li>
+<li><strong>Вхід без датчика.</strong> Непідключений аналоговий вхід «висить у повітрі» (Тема #04), тож <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> повертає випадкові числа.</li>
+<li><strong>Напруга понад 5 В</strong> на вході пошкодить мікроконтролер. Датчики живлять від 5 В плати.</li>
+<li><strong>Датчик газу й вологості ґрунту.</strong> Датчик газу (у Tinkercad і Wokwi) та датчик вологості ґрунту (у Tinkercad) читають так само: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> → поріг із гістерезисом. У модулів часто є ще цифровий вихід DO з порогом, який налаштовують на самому модулі. Його читають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalRead()</code>, як кнопку.</li>
+<li><strong>Крок АЦП.</strong> Для TMP36 це майже 0,5 °C. Точніше виміряти допомагає опорна напруга 1,1 В (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogReference(INTERNAL)</code>), але тоді максимум — 1,1 В.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>Цілочисельне ділення.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">n * 5 / 1023</code> — усі числа цілі, тож дробову частину відкинуто: у симуляції замість 1,25, 2,50, 3,75 В монітор показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">U=1.00</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">U=2.00</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">U=3.00</code>. Хоча б одне число має бути дробовим: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">5.0</code>.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> без обмеження.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map(n, 100, 900, 0, 255)</code> для n = 50 дає −15. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> бере з цього числа лише молодший байт, тож світлодіод світив на 94% замість темряви. Для n = 1000 вийшло 286, а світлодіод світив на 12% замість повної яскравості. Рятує <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">constrain(level, 0, 255)</code>.</li>
+<li><strong>Один поріг.</strong> Нічник або термостат «нервує» біля порогу: 55 перемикань за хвилину замість 6 (розділ 7 лекції).</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code> для температури.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int t = (u - 0.5) * 100;</code> відкидає дробову частину: 21,9 °C стає 21.</li>
+<li><strong>Порівняння <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">float</code> через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">==</code>.</strong> Дробові числа обчислюються з похибкою, тож <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">t == 22.0</code> майже ніколи не справджується. Порівнювати через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&lt;</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">&gt;</code>.</li>
+<li><strong>Фоторезистор без постійного резистора.</strong> Без дільника напруга на вході не змінюється від світла.</li>
+</ul>
+<h2 id="для-допитливих-усереднення">10. Для допитливих: усереднення</h2>
+<p>Шум можна зменшити, якщо виміряти кілька разів і взяти <strong>середнє</strong>. Шум від виміру до виміру різний, а при додаванні частково компенсується. Середнє з 16 вимірів має приблизно в 4 рази (√16) менший розкид.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: середнє з 16 вимірів зменшує шум</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> TEMP_PIN <span>=</span> A2<span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SAMPLES <span>=</span> <span style="color:#B35C00">16</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">float</span> readTemp<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> <span>(</span>analogRead<span>(</span>TEMP_PIN<span>)</span> <span>*</span> <span style="color:#B35C00">5.0</span> <span>/</span> <span style="color:#B35C00">1023.0</span> <span>-</span> <span style="color:#B35C00">0.5</span><span>)</span> <span>*</span> <span style="color:#B35C00">100.0</span><span>;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">float</span> readTempAvg<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">float</span> sum <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> SAMPLES<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    sum <span>+=</span> readTemp<span>();</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">return</span> sum <span>/</span> SAMPLES<span>;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>print<span>(</span>readTemp<span>(),</span> <span style="color:#B35C00">1</span><span>);</span>       <span style="color:#5B6B7C;font-style:italic">// один вимір</span></span>
+<span>  Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">" "</span><span>);</span></span>
+<span>  Serial<span>.</span>println<span>(</span>readTempAvg<span>(),</span> <span style="color:#B35C00">1</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// середнє з 16</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">100</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції сталої температури із шумом окремі виміри розкидалися від 20,9 до 22,8 °C (стандартне відхилення 0,45 °C), а середні з 16 — від 21,6 до 22,1 °C (0,12 °C). 16 вимірів тривають близько 2 мс, тож затримки ніхто не помітить.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Аналоговий вхід вимірює напругу 0…5 В: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> повертає число 0…1023 з кроком 4,9 мВ. Напругу обчислюють як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">n * 5.0 / 1023.0</code>, і хоча б одне число має бути дробовим. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">map()</code> перераховує діапазони, але не обмежує результат, тож поруч потрібен <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">constrain()</code>. Фоторезистор і термістор вмикають у дільник напруги, а напругу TMP36 перераховують за формулою T = (U − 0,5) · 100. Біля порогу показання коливаються, тому вмикають і вимикають за двома різними порогами — гістерезисом. У симуляції він зменшив кількість перемикань нагрівача з 55 до 6.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Яке число поверне <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogRead()</code> для напруги 2,5 В?</li>
+<li>Чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">n * 5 / 1023</code> дає неправильну напругу?</li>
+<li>Навіщо фоторезистор вмикають у дільник напруги?</li>
+<li>Що таке гістерезис і навіщо він термостату?</li>
+<li>Як обчислити температуру за напругою TMP36?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Аналоговий вхід</strong> — вхід A0–A5, на якому АЦП вимірює напругу 0…5 В.</li>
+<li><strong>АЦП</strong> — вузол, що перетворює напругу на число 0…1023.</li>
+<li><strong>float</strong> — тип для дробових чисел.</li>
+<li><strong>map()</strong> — перерахунок значення з одного діапазону в інший без обмеження результату.</li>
+<li><strong>Дільник напруги</strong> — два послідовні опори, напруга між якими залежить від їх співвідношення.</li>
+<li><strong>Фоторезистор</strong> — резистор, опір якого зменшується від світла.</li>
+<li><strong>Гістерезис</strong> — два різні пороги для ввімкнення й вимкнення.</li>
+<li><strong>TMP36</strong> — датчик температури: 0,5 В при 0 °C і 10 мВ на градус.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 37–42, 96–98.</li>
+</ol>
+<!-- -->
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 85–89, 113–118.</li>
+</ol>
+<!-- -->
+<ol start="3" style="counter-reset:list-item 2" type="1">
+<li>Проєктування пристроїв ІоТ з використанням мікроконтролерів AVR та ESP : навч. посіб. / В. М. Теслюк, Ю. В. Опотяк, І. Г. Цмоць та ін. Львів : Вид-во Львів. політехніки, 2024. 216 с. С. 121–155.</li>
+</ol>
+<!-- -->
+<ol start="6" style="counter-reset:list-item 5" type="1">
+<li>Бучма І. М. Проєктування та програмування мікропроцесорних пристроїв автоматики : навч. посіб. Львів : Видавець Марченко Т. В., 2026. 161 с. ISBN 978-617-8682-05-7. С. 109–113, 124–141.</li>
+</ol>
+<!-- -->
+<ol start="9" style="counter-reset:list-item 8" type="1">
+<li>Крамар С. С. Arduino для вчителя інформатики: віртуальне моделювання та програмування в TinkerCad : практ. посіб. Київ : ІЦО НАПН України, 2025. 71 с. ISBN 978-617-8330-51-4. URL: https://lib.iitta.gov.ua/id/eprint/745320/. С. 30–39, 61–63.</li>
+</ol>
+<!-- -->
+<ol start="10" style="counter-reset:list-item 9" type="1">
+<li>Проектування мікропроцесорних систем керування : навч. посіб. / І. Р. Козбур, П. О. Марущак, В. Р. Медвідь та ін. Тернопіль : Вид-во ТНТУ ім. І. Пулюя, 2022. 324 с. ISBN 978-966-305-120-8. URL: http://elartu.tntu.edu.ua/handle/lib/39189. С. 254–270.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; wokwi-gas-sensor Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-gas-sensor; wokwi-ntc-temperature-sensor Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-ntc-temperature-sensor; wokwi-photoresistor-sensor Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-photoresistor-sensor.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-05.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #05</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-06-analohovi-datchyky-analohovyi-vkhid.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #06. Аналогові датчики: аналоговий вхід</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/132/PMK-06-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #06. Аналогові датчики: аналоговий вхід (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>110 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/133/PMK-06-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #06. Аналогові датчики: аналоговий вхід</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>263 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-06-analohovi-datchyky-analohovyi-vkhid.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #06. Аналогові датчики: аналоговий вхід</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-06.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #06</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-06.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #06</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

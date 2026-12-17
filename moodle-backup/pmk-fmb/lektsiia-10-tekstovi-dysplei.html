@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #10. Текстові дисплеї — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #10. Текстові дисплеї Мета і завдання лекції Ознайомити студентів із символьни…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s10" class="hover:text-accent">Тема #10. Текстові дисплеї</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #10. Текстові дисплеї</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/156/PMK-10-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-10.-текстові-дисплеї">Тема #10. Текстові дисплеї</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із символьним дисплеєм LCD 16×2, шиною I²C і адресами пристроїв, бібліотеками LiquidCrystal_I2C, Adafruit_LiquidCrystal і Adafruit_SSD1306, власними символами й графічним OLED-дисплеєм; навчити виводити текст, числа й прості графіки, оновлювати показ без «залишків» і під’єднувати кілька пристроїв до однієї шини.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як LCD 16×2 під’єднується двома проводами через I²C; що таке адреса пристрою на шині; як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setCursor()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">write()</code> виводять текст і символи; чому старе число треба стирати; навіщо OLED-дисплею буфер кадру й виклик <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">display()</code>; <strong>вміти</strong>: вивести на LCD текст, числа й власний символ, показати дані датчика на кількох екранах, намалювати графік на OLED і знайти адреси пристроїв на шині I²C.</p>
+<hr/>
+<h2 id="вступ-від-цифр-до-тексту">1. Вступ: від цифр до тексту</h2>
+<p>Семисегментний індикатор (Тема #09) показує цифри, але не напише <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Sensor error</code> чи <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Tmax=31.2</code>. Для тексту потрібен <strong>символьний дисплей</strong>. LCD 16×2 стоїть у касових апаратах, зарядних пристроях, 3D-принтерах і терміналах: 2 рядки по 16 символів. Для графіків і значків є <strong>OLED-дисплей</strong> 128×64 точки.</p>
+<p>Паралельне підключення LCD займає 6 виводів. З модулем-перехідником <strong>I²C</strong> досить двох — і ці самі два проводи обслуговують ще десятки пристроїв: другий дисплей, годинник, акселерометр (Тема #07). Схема роботи знайома з Тем #05–#09: бібліотека → об’єкт → виклики.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>LCD 16×2</strong> — це символьний рідкокристалічний дисплей на контролері HD44780: 2 рядки по 16 знакомісць 5×8 точок.</p>
+<p><strong>I²C</strong> — це двопровідна шина: SDA (дані) і SCL (тактування), на якій пристрої розрізняються адресами.</p>
+<p><strong>Адреса I²C</strong> — це 7-бітне число (0x01…0x7F), за яким плата звертається до конкретного пристрою на шині.</p>
+<p><strong>Перехідник I²C</strong> — це модуль на мікросхемі PCF8574 або MCP23008, що перетворює команди I²C на сигнали паралельного інтерфейсу LCD.</p>
+<p><strong>Курсор</strong> — це позиція (стовпець, рядок), з якої дисплей виводитиме наступний символ.</p>
+<p><strong>Власний символ</strong> — це зображення 5×8 точок, яке програма записує в пам’ять дисплея (до 8 символів).</p>
+<p><strong>OLED SSD1306</strong> — це графічний дисплей 128×64 точки, керований контролером SSD1306.</p>
+<p><strong>Буфер кадру</strong> — це область пам’яті плати, де бібліотека малює зображення перед передаванням на дисплей.</p>
+<h2 id="lcd-162-і-шина-i²c">3. LCD 16×2 і шина I²C</h2>
+<h3 id="шина-i²c">3.1. Шина I²C</h3>
+<p>Шина I²C має два проводи: <strong>SDA</strong> — дані, <strong>SCL</strong> — тактування. На Arduino Uno це A4 і A5 (вони ж продубльовані біля AREF). До тих самих двох проводів під’єднують кілька пристроїв, і кожен має свою <strong>адресу</strong>: модуль LCD — зазвичай 0x27 або 0x3F, OLED — 0x3C. Плата починає кожну передачу з адреси, і відповідає лише той пристрій, якому вона належить. Підтягувальні резистори шини вже стоять на модулях.</p>
+<h3 id="перший-текст">3.2. Перший текст</h3>
+<p>У Wokwi дисплей LCD 16×2 переводять у режим I²C атрибутом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pins</code> = <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">i2c</code>, адреса — 0x27. Бібліотека — <strong>LiquidCrystal I2C</strong> (Library Manager).</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// LCD 16×2 з I²C (Wokwi): текст і секунди від запуску</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Wire.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;LiquidCrystal_I2C.h&gt;</span></span>
+<span></span>
+<span>LiquidCrystal_I2C lcd<span>(</span><span style="color:#B35C00">0x27</span><span>,</span> <span style="color:#B35C00">16</span><span>,</span> <span style="color:#B35C00">2</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// об’єкт: адреса I²C, стовпці, рядки</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  lcd<span>.</span>init<span>();</span>                        <span style="color:#5B6B7C;font-style:italic">// запуск дисплея (близько 1 с)</span></span>
+<span>  lcd<span>.</span>backlight<span>();</span>                   <span style="color:#5B6B7C;font-style:italic">// увімкнути підсвітку</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">0</span><span>);</span>               <span style="color:#5B6B7C;font-style:italic">// стовпець 0, рядок 0</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Hello, PMK!"</span><span>);</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Uptime:"</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">8</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span>millis<span>()</span> <span>/</span> <span style="color:#B35C00">1000</span><span>);</span>        <span style="color:#5B6B7C;font-style:italic">// print() уміє й числа</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">" s"</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.setCursor(стовпець, рядок)</code> рахує з нуля: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">(0, 1)</code> — початок другого рядка. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.print()</code> виводить і текст, і числа. У симуляції текст з’явився через 1,1 с після запуску: стільки триває <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">init()</code>. Наприкінці дисплей показував <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Hello, PMK!</code> / <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Uptime: 3 s</code>, підсвітка увімкнена.</p>
+<p>У Tinkercad модуль LCD з I²C інший — на MCP23008 з адресою 0x20, і бібліотека інша: <strong>Adafruit_LiquidCrystal</strong>. Відрізняються лише три рядки:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// LCD 16×2 з I²C у Tinkercad: інша бібліотека, той самий print()</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Adafruit_LiquidCrystal.h&gt;</span></span>
+<span></span>
+<span>Adafruit_LiquidCrystal lcd<span>(</span><span style="color:#B35C00">0</span><span>);</span>       <span style="color:#5B6B7C;font-style:italic">// модуль I²C Tinkercad: адреса 0x20 (номер 0)</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  lcd<span>.</span>begin<span>(</span><span style="color:#B35C00">16</span><span>,</span> <span style="color:#B35C00">2</span><span>);</span>                  <span style="color:#5B6B7C;font-style:italic">// замість init()</span></span>
+<span>  lcd<span>.</span>setBacklight<span>(</span><span style="color:#B35C00">1</span><span>);</span>               <span style="color:#5B6B7C;font-style:italic">// замість backlight()</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Hello, PMK!"</span><span>);</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Uptime:"</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">8</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span>millis<span>()</span> <span>/</span> <span style="color:#B35C00">1000</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">" s"</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Решта — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setCursor()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">clear()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">createChar()</code> — однакова. У симуляції цей варіант показав той самий текст, а запуск тривав лише 50 мс.</p>
+<h2 id="числа-оновлення-й-власні-символи">4. Числа, оновлення й власні символи</h2>
+<p>LCD запам’ятовує все, що на ньому написано. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print()</code> лише <strong>перезаписує</strong> символи з позиції курсора, а старі символи праворуч лишаються. Якщо після «10» вивести «9», вийде «90» (розділ 9 лекції). Простий захист — дописувати пробіли після числа. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.clear()</code> теж стирає все, але при частих викликах дисплей помітно блимає.</p>
+<p><strong>Власний символ</strong> — це 8 рядків по 5 точок, тобто масив із 8 байтів, як у матриці з Теми #09, але використовуються лише 5 молодших бітів. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.createChar(номер, масив)</code> записує його в пам’ять дисплея (номери 0…7), а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.write(номер)</code> виводить.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Вольтметр: напруга числом і шкалою з власного символу</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Wire.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;LiquidCrystal_I2C.h&gt;</span></span>
+<span></span>
+<span>LiquidCrystal_I2C lcd<span>(</span><span style="color:#B35C00">0x27</span><span>,</span> <span style="color:#B35C00">16</span><span>,</span> <span style="color:#B35C00">2</span><span>);</span></span>
+<span>byte block<span>[</span><span style="color:#B35C00">8</span><span>]</span> <span>=</span> <span>{</span>                    <span style="color:#5B6B7C;font-style:italic">// власний символ 5×8: заповнена клітинка</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111</span></span>
+<span><span>};</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  lcd<span>.</span>init<span>();</span></span>
+<span>  lcd<span>.</span>backlight<span>();</span></span>
+<span>  lcd<span>.</span>createChar<span>(</span><span style="color:#B35C00">0</span><span>,</span> block<span>);</span>          <span style="color:#5B6B7C;font-style:italic">// символ із кодом 0</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">float</span> u <span>=</span> analogRead<span>(</span>A0<span>)</span> <span>*</span> <span style="color:#B35C00">5.0</span> <span>/</span> <span style="color:#B35C00">1023.0</span><span>;</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"U = "</span><span>);</span></span>
+<span>  lcd<span>.</span>print<span>(</span>u<span>,</span> <span style="color:#B35C00">2</span><span>);</span>                   <span style="color:#5B6B7C;font-style:italic">// 2 знаки після крапки</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">" V  "</span><span>);</span>                 <span style="color:#5B6B7C;font-style:italic">// пробіли стирають залишки довшого числа</span></span>
+<span>  <span style="color:#1C7293">int</span> cells <span>=</span> round<span>(</span>u <span>/</span> <span style="color:#B35C00">5.0</span> <span>*</span> <span style="color:#B35C00">16</span><span>);</span>   <span style="color:#5B6B7C;font-style:italic">// 0…16 клітинок шкали</span></span>
+<span>  lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">16</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>i <span>&lt;</span> cells<span>)</span> <span>{</span></span>
+<span>      lcd<span>.</span>write<span>(</span><span style="color:#B35C00">0</span><span>);</span>                  <span style="color:#5B6B7C;font-style:italic">// власний символ — write(), не print()</span></span>
+<span>    <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>      lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">' '</span><span>);</span></span>
+<span>    <span>}</span></span>
+<span>  <span>}</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">200</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції для 1,25 В дисплей показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">U = 1.25 V</code> і 4 заповнені клітинки шкали, для 4,5 В — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">U = 4.50 V</code> і 14 клітинок. Стандартна таблиця символів дисплея (A00) містить латиницю, цифри, знаки й японську катакану, але <strong>не кирилицю</strong>. Тому тексти на дисплеї пишуть латиницею, а знак градуса беруть із таблиці під кодом 223: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.print((char)223)</code>.</p>
+<h2 id="метеостанція">5. Метеостанція</h2>
+<p>Наскрізний приклад теми — <strong>метеостанція</strong>: DHT22 (Тема #07) і LCD. На екрані «зараз» — температура й вологість, на екрані «мін / макс» — найменша й найбільша температура від запуску. Кнопка перемикає екрани. Датчик читається раз на 2 с через <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> (Тема #08), тож кнопка реагує одразу. Малювання винесено у функцію <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">draw()</code>.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Метеостанція: DHT22 + LCD; кнопка перемикає екрани «зараз» і «мін / макс»</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Wire.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;LiquidCrystal_I2C.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;DHT.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span>LiquidCrystal_I2C lcd<span>(</span><span style="color:#B35C00">0x27</span><span>,</span> <span style="color:#B35C00">16</span><span>,</span> <span style="color:#B35C00">2</span><span>);</span></span>
+<span>DHT dht<span>(</span><span style="color:#B35C00">7</span><span>,</span> DHT22<span>);</span></span>
+<span><span style="color:#1C7293">float</span> tMin <span>=</span> <span style="color:#B35C00">1000</span><span>;</span>                   <span style="color:#5B6B7C;font-style:italic">// свідомо «неможливі» початкові значення</span></span>
+<span><span style="color:#1C7293">float</span> tMax <span>=</span> <span>-</span><span style="color:#B35C00">1000</span><span>;</span></span>
+<span><span style="color:#1C7293">float</span> t <span>=</span> NAN<span>;</span></span>
+<span><span style="color:#1C7293">float</span> h <span>=</span> NAN<span>;</span></span>
+<span><span style="color:#1C7293">int</span> screen <span>=</span> <span style="color:#B35C00">0</span><span>;</span>                      <span style="color:#5B6B7C;font-style:italic">// 0 — зараз, 1 — мін / макс</span></span>
+<span><span style="color:#1C7293">int</span> lastState <span>=</span> HIGH<span>;</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> lastRead <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> draw<span>()</span> <span>{</span>                        <span style="color:#5B6B7C;font-style:italic">// перемалювати екран</span></span>
+<span>  lcd<span>.</span>clear<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>isnan<span>(</span>t<span>))</span> <span>{</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Sensor error"</span><span>);</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">return</span><span>;</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>screen <span>==</span> <span style="color:#B35C00">0</span><span>)</span> <span>{</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"T="</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span>t<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>((</span><span style="color:#1C7293">char</span><span>)</span><span style="color:#B35C00">223</span><span>);</span>            <span style="color:#5B6B7C;font-style:italic">// знак градуса з таблиці символів дисплея</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"C"</span><span>);</span></span>
+<span>    lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"H="</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span>h<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"%"</span><span>);</span></span>
+<span>  <span>}</span> <span style="color:#0B2545;font-weight:bold">else</span> <span>{</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Tmin="</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span>tMin<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>    lcd<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Tmax="</span><span>);</span></span>
+<span>    lcd<span>.</span>print<span>(</span>tMax<span>,</span> <span style="color:#B35C00">1</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  lcd<span>.</span>init<span>();</span></span>
+<span>  lcd<span>.</span>backlight<span>();</span></span>
+<span>  dht<span>.</span>begin<span>();</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"Starting..."</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>millis<span>()</span> <span>-</span> lastRead <span>&gt;=</span> <span style="color:#B35C00">2000</span><span>)</span> <span>{</span> <span style="color:#5B6B7C;font-style:italic">// DHT22 — не частіше ніж раз на 2 с</span></span>
+<span>    lastRead <span>=</span> millis<span>();</span></span>
+<span>    t <span>=</span> dht<span>.</span>readTemperature<span>();</span></span>
+<span>    h <span>=</span> dht<span>.</span>readHumidity<span>();</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>isnan<span>(</span>t<span>))</span> <span>{</span></span>
+<span>      tMin <span>=</span> min<span>(</span>tMin<span>,</span> t<span>);</span></span>
+<span>      tMax <span>=</span> max<span>(</span>tMax<span>,</span> t<span>);</span></span>
+<span>    <span>}</span></span>
+<span>    draw<span>();</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#1C7293">int</span> state <span>=</span> digitalRead<span>(</span>BUTTON_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>state <span>==</span> LOW <span>&amp;&amp;</span> lastState <span>==</span> HIGH<span>)</span> <span>{</span></span>
+<span>    screen <span>=</span> <span style="color:#B35C00">1</span> <span>-</span> screen<span>;</span>             <span style="color:#5B6B7C;font-style:italic">// 0 → 1 → 0</span></span>
+<span>    draw<span>();</span></span>
+<span>  <span>}</span></span>
+<span>  lastState <span>=</span> state<span>;</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">20</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Початкові значення <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tMin = 1000</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tMax = -1000</code> свідомо «неможливі»: перше ж вимірювання їх замінить. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">min()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">max()</code> повертають менше й більше з двох чисел. У симуляції датчик показував 24,5 °C, потім 31,2 °C, потім 18,4 °C, а на 7,5-й секунді натиснули кнопку. Дисплей показав по черзі:</p>
+<pre class="text"><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Starting...
+T=24.5°C         | H=40.0%
+T=31.2°C         | H=55.0%
+T=18.4°C         | H=70.0%
+Tmin=18.4        | Tmax=31.2</code></pre>
+<p>Без датчика дисплей показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Sensor error</code> (перевірка <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">isnan()</code>, Тема #07). Рис. 1 — екрани метеостанції в симуляції.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Екрани метеостанції в симуляції: «зараз» і «мін / макс»" decoding="async" loading="lazy" src="files/155/fig1.svg" style="width:92.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Екрани метеостанції в симуляції: «зараз» і «мін / макс»</em></p>
+<h2 id="графічний-oled-дисплей-wokwi">6. Графічний OLED-дисплей (Wokwi)</h2>
+<p>OLED-дисплей SSD1306 128×64 — це вже не знакомісця, а <strong>окремі точки</strong>: текст будь-якого розміру, лінії, кола, графіки. Бібліотеки — <strong>Adafruit SSD1306</strong> і <strong>Adafruit GFX</strong> (малювання). У Wokwi дисплей підключають до SDA і SCL, адреса — 0x3C.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// OLED 128×64 (Wokwi): напруга числом і графік за останні 128 вимірів</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Wire.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Adafruit_GFX.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Adafruit_SSD1306.h&gt;</span></span>
+<span></span>
+<span>Adafruit_SSD1306 display<span>(</span><span style="color:#B35C00">128</span><span>,</span> <span style="color:#B35C00">64</span><span>,</span> <span>&amp;</span>Wire<span>,</span> <span>-</span><span style="color:#B35C00">1</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// ширина, висота, шина, вивід скидання</span></span>
+<span>byte hist<span>[</span><span style="color:#B35C00">128</span><span>];</span>                      <span style="color:#5B6B7C;font-style:italic">// історія: висота стовпчика 0…47</span></span>
+<span><span style="color:#1C7293">int</span> pos <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(!</span>display<span>.</span>begin<span>(</span>SSD1306_SWITCHCAPVCC<span>,</span> <span style="color:#B35C00">0x3C</span><span>))</span> <span>{</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">for</span> <span>(;;)</span> <span>{</span></span>
+<span>    <span>}</span>                                <span style="color:#5B6B7C;font-style:italic">// не вистачило пам’яті або немає дисплея</span></span>
+<span>  <span>}</span></span>
+<span>  display<span>.</span>setTextColor<span>(</span>SSD1306_WHITE<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> n <span>=</span> analogRead<span>(</span>A0<span>);</span></span>
+<span>  hist<span>[</span>pos<span>]</span> <span>=</span> map<span>(</span>n<span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">1023</span><span>,</span> <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">47</span><span>);</span></span>
+<span>  pos <span>=</span> <span>(</span>pos <span>+</span> <span style="color:#B35C00">1</span><span>)</span> <span>%</span> <span style="color:#B35C00">128</span><span>;</span></span>
+<span>  display<span>.</span>clearDisplay<span>();</span>            <span style="color:#5B6B7C;font-style:italic">// малюємо в пам’яті плати…</span></span>
+<span>  display<span>.</span>setTextSize<span>(</span><span style="color:#B35C00">2</span><span>);</span></span>
+<span>  display<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  display<span>.</span>print<span>(</span>n <span>*</span> <span style="color:#B35C00">5.0</span> <span>/</span> <span style="color:#B35C00">1023.0</span><span>,</span> <span style="color:#B35C00">2</span><span>);</span></span>
+<span>  display<span>.</span>print<span>(</span><span style="color:#2E7D32">" V"</span><span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> x <span>=</span> <span style="color:#B35C00">0</span><span>;</span> x <span>&lt;</span> <span style="color:#B35C00">128</span><span>;</span> x<span>++)</span> <span>{</span></span>
+<span>    <span style="color:#1C7293">int</span> y <span>=</span> hist<span>[(</span>pos <span>+</span> x<span>)</span> <span>%</span> <span style="color:#B35C00">128</span><span>];</span></span>
+<span>    display<span>.</span>drawPixel<span>(</span>x<span>,</span> <span style="color:#B35C00">63</span> <span>-</span> y<span>,</span> SSD1306_WHITE<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  display<span>.</span>display<span>();</span>                 <span style="color:#5B6B7C;font-style:italic">// …і лише тепер передаємо кадр на дисплей</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">50</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Бібліотека малює в <strong>буфері кадру</strong> в пам’яті плати: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">clearDisplay()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">drawPixel()</code> нічого не змінюють на екрані, поки не викликано <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">display()</code>. Буфер 128 × 64 / 8 = 1024 байти — половина з 2 КБ оперативної пам’яті Arduino Uno. Тож <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">display.begin()</code> перевіряють: якщо пам’яті не вистачило, він повертає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">false</code>.</p>
+<p>Масив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">hist</code> — <strong>кільцевий буфер</strong>: новий вимір записується на місце найстарішого, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">(pos + x) % 128</code> читає їх від старого до нового. У симуляції напруга на A0 за 6 с піднялася з 0,5 до 4,5 В і впала до 1 В. Останній кадр дисплея показано на рис. 2.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Кадр OLED-дисплея, відновлений із даних, які скетч передав SSD1306 у симуляції" decoding="async" loading="lazy" src="files/155/fig2.svg" style="width:56.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Кадр OLED-дисплея, відновлений із даних, які скетч передав SSD1306 у симуляції</em></p>
+<h2 id="кілька-пристроїв-на-шині-i²c">7. Кілька пристроїв на шині I²C</h2>
+<p>До однієї шини можна під’єднати багато пристроїв, якщо адреси різні. Кожен об’єкт бібліотеки знає свою адресу, а провідники SDA і SCL у всіх спільні.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Два пристрої на одній шині I²C: LCD (0x27) і OLED (0x3C)</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Wire.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;LiquidCrystal_I2C.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Adafruit_GFX.h&gt;</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Adafruit_SSD1306.h&gt;</span></span>
+<span></span>
+<span>LiquidCrystal_I2C lcd<span>(</span><span style="color:#B35C00">0x27</span><span>,</span> <span style="color:#B35C00">16</span><span>,</span> <span style="color:#B35C00">2</span><span>);</span></span>
+<span>Adafruit_SSD1306 oled<span>(</span><span style="color:#B35C00">128</span><span>,</span> <span style="color:#B35C00">64</span><span>,</span> <span>&amp;</span>Wire<span>,</span> <span>-</span><span style="color:#B35C00">1</span><span>);</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  lcd<span>.</span>init<span>();</span></span>
+<span>  lcd<span>.</span>backlight<span>();</span></span>
+<span>  lcd<span>.</span>print<span>(</span><span style="color:#2E7D32">"LCD at 0x27"</span><span>);</span></span>
+<span>  oled<span>.</span>begin<span>(</span>SSD1306_SWITCHCAPVCC<span>,</span> <span style="color:#B35C00">0x3C</span><span>);</span></span>
+<span>  oled<span>.</span>clearDisplay<span>();</span></span>
+<span>  oled<span>.</span>setTextColor<span>(</span>SSD1306_WHITE<span>);</span></span>
+<span>  oled<span>.</span>setTextSize<span>(</span><span style="color:#B35C00">2</span><span>);</span></span>
+<span>  oled<span>.</span>setCursor<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">0</span><span>);</span></span>
+<span>  oled<span>.</span>print<span>(</span><span style="color:#2E7D32">"OLED 0x3C"</span><span>);</span></span>
+<span>  oled<span>.</span>display<span>();</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції обидва дисплеї працювали одночасно: LCD показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LCD at 0x27</code>, OLED — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">OLED 0x3C</code>. Два пристрої з однаковою адресою на одній шині працювати не будуть. Деякі модулі мають перемички для зміни адреси (A0–A2 на перехіднику LCD).</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>A4 і A5 зайняті шиною.</strong> Коли під’єднано I²C, ці виводи вже не можна використовувати як аналогові входи чи кнопки.</li>
+<li><strong>Адреса модуля LCD</strong> — 0x27 або 0x3F залежно від мікросхеми перехідника. Якщо дисплей мовчить, адресу знаходить сканер (розділ 10 лекції).</li>
+<li><strong>Контраст.</strong> На справжньому модулі є потенціометр контрасту. Якщо видно лише прямокутники або нічого, його підкручують.</li>
+<li><strong>OLED 128×32.</strong> У конструкторі об’єкта — висота 32, а буфер удвічі менший.</li>
+<li><strong>Кирилиця.</strong> Стандартна таблиця A00 її не має. Буває таблиця A02 з кирилицею (у Wokwi — атрибут <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">variant</code> = <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">A02</code>), але її коди не збігаються з кодами літер у скетчі. Окремі літери можна намалювати власними символами, але їх лише 8.</li>
+<li><strong>Tinkercad і Wokwi.</strong> У Tinkercad — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Adafruit_LiquidCrystal lcd(0)</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">begin()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setBacklight(1)</code>; у Wokwi — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LiquidCrystal_I2C lcd(0x27, 16, 2)</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">init()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">backlight()</code>. OLED є лише у Wokwi.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>Залишки старого числа.</strong> У симуляції зворотний відлік 12, 11, 10, 9, 8 показав «12», «11», «10», «90», «80». Рятують пробіли після числа або вирівнювання.</li>
+<li><strong>Не та адреса.</strong> Скетч з адресою 0x3F, а модуль на 0x27: дисплей не прийняв жодного байта й лишився порожнім.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.clear()</code> на кожному проході <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code>.</strong> Дисплей блимає. Стирати лише те, що змінилося.</li>
+<li><strong>Забули <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">display.display()</code>.</strong> Кадр лишається в пам’яті плати: у симуляції OLED увесь час був чорним.</li>
+<li><strong>«°» у коді.</strong> У рядку <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">"T=24°C"</code> знак градуса записаний двома байтами UTF-8, тож дисплей показав два незрозумілі знаки замість одного. Правильно — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lcd.print((char)223)</code>.</li>
+<li><strong>Кирилиця в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print()</code>.</strong> Те саме: кожна літера — два байти UTF-8, на екрані — «сміття». Тексти — латиницею.</li>
+</ul>
+<h2 id="для-допитливих-сканер-i²c">10. Для допитливих: сканер I²C</h2>
+<p>Якщо адреса невідома, її знаходить <strong>сканер</strong>: програма по черзі звертається до кожної з адрес 1…126 і перевіряє, чи хтось відповів. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Wire.endTransmission()</code> повертає 0, коли пристрій підтвердив свою адресу.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: сканер шини I²C — які адреси відповідають</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Wire.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  Wire<span>.</span>begin<span>();</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span>byte addr <span>=</span> <span style="color:#B35C00">1</span><span>;</span> addr <span>&lt;</span> <span style="color:#B35C00">127</span><span>;</span> addr<span>++)</span> <span>{</span></span>
+<span>    Wire<span>.</span>beginTransmission<span>(</span>addr<span>);</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>Wire<span>.</span>endTransmission<span>()</span> <span>==</span> <span style="color:#B35C00">0</span><span>)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// 0 — пристрій відповів</span></span>
+<span>      Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">"Found 0x"</span><span>);</span></span>
+<span>      Serial<span>.</span>println<span>(</span>addr<span>,</span> HEX<span>);</span></span>
+<span>    <span>}</span></span>
+<span>  <span>}</span></span>
+<span>  Serial<span>.</span>println<span>(</span><span style="color:#2E7D32">"Done"</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції з LCD і OLED на шині монітор порту показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Found 0x27</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Found 0x3C</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">Done</code>. Сканер варто тримати під рукою: це перший крок, коли новий модуль I²C «не працює».</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>LCD 16×2 показує 2 рядки по 16 символів. Модуль-перехідник I²C зводить підключення до двох проводів — SDA (A4) і SCL (A5). Пристрої на шині розрізняються адресами, тож на тих самих двох проводах працюють кілька дисплеїв і датчиків. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setCursor()</code> ставить курсор, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">print()</code> перезаписує символи, а старі символи праворуч треба стирати пробілами. Власні символи задає масив із 8 байтів. OLED SSD1306 малює точками в буфері кадру (1 КБ пам’яті) і показує його лише після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">display()</code>. Тексти на LCD — латиницею, знак градуса — символ 223.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Які два проводи має шина I²C і до яких виводів Arduino Uno вони під’єднуються?</li>
+<li>Навіщо пристроям на шині I²C адреси?</li>
+<li>Чому після числа 10 на дисплеї може залишитися «90» і як цього уникнути?</li>
+<li>Як створити й вивести власний символ на LCD?</li>
+<li>Навіщо OLED-дисплею виклик <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">display()</code>?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>LCD 16×2</strong> — символьний дисплей на 2 рядки по 16 знакомісць.</li>
+<li><strong>I²C</strong> — двопровідна шина SDA і SCL з адресами пристроїв.</li>
+<li><strong>Адреса I²C</strong> — 7-бітне число, за яким плата звертається до пристрою.</li>
+<li><strong>Перехідник I²C</strong> — модуль, що перетворює команди I²C на сигнали паралельного інтерфейсу LCD.</li>
+<li><strong>Курсор</strong> — позиція, з якої виводиться наступний символ.</li>
+<li><strong>Власний символ</strong> — зображення 5×8 точок у пам’яті дисплея.</li>
+<li><strong>OLED SSD1306</strong> — графічний дисплей 128×64 точки.</li>
+<li><strong>Буфер кадру</strong> — пам’ять плати, де малюється зображення перед передаванням на дисплей.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 112–121.</li>
+</ol>
+<!-- -->
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 205–211, 250–253.</li>
+</ol>
+<!-- -->
+<ol start="3" style="counter-reset:list-item 2" type="1">
+<li>Проєктування пристроїв ІоТ з використанням мікроконтролерів AVR та ESP : навч. посіб. / В. М. Теслюк, Ю. В. Опотяк, І. Г. Цмоць та ін. Львів : Вид-во Львів. політехніки, 2024. 216 с. С. 121–155.</li>
+</ol>
+<!-- -->
+<ol start="4" style="counter-reset:list-item 3" type="1">
+<li>Прокопенко О. В., Попов М. О., Чумак Г. Л. Мова програмування С/С++. Практикум : навч. посіб. Київ : Київський національний університет імені Тараса Шевченка, 2024. 375 с. URL: https://iht.knu.ua/wp-content/uploads/2024/06/C_C-%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC_2024.pdf. С. 108–110.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; LiquidCrystal_I2C // GitHub. URL: https://github.com/johnrickman/LiquidCrystal_I2C; Adafruit_SSD1306 // GitHub. URL: https://github.com/adafruit/Adafruit_SSD1306; wokwi-lcd1602 Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-lcd1602; board-ssd1306 Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/board-ssd1306.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-09.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #09</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-10-tekstovi-dysplei.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #10. Текстові дисплеї</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/156/PMK-10-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #10. Текстові дисплеї (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>103 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/157/PMK-10-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #10. Текстові дисплеї</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>112 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-10-tekstovi-dysplei.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #10. Текстові дисплеї</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-10.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #10</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-10.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #10</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

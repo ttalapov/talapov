@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #02. Яскравість і колір: ШІМ — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #02. Яскравість і колір: ШІМ Мета і завдання лекції Ознайомити студентів із ши…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s02" class="hover:text-accent">Тема #02. Яскравість і колір: ШІМ</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #02. Яскравість і колір: ШІМ</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/108/PMK-02-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-02.-яскравість-і-колір-шім">Тема #02. Яскравість і колір: ШІМ</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із широтно-імпульсною модуляцією, RGB-світлодіодом і лінійкою світлодіодів; навчити керувати яскравістю й кольором за допомогою <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code>, циклу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code> і масивів.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: що таке ШІМ, коефіцієнт заповнення й частота ШІМ; які виводи Arduino Uno мають ШІМ; як RGB-світлодіод змішує колір із трьох каналів і чим відрізняються спільний катод і спільний анод; як працюють цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code> і масив; <strong>вміти</strong>: плавно змінювати яскравість світлодіода, задавати колір RGB-світлодіода таблицею значень, перебирати виводи масиву в циклі, знаходити помилки з типами й межами масиву.</p>
+<hr/>
+<h2 id="вступ-пів-яскравості-з-цифрового-виходу">1. Вступ: «пів яскравості» з цифрового виходу</h2>
+<p>Цифровий вихід Arduino вміє лише два стани: 5 В або 0 В. Але яскравість екрана телефона, швидкість вентилятора чи колір декоративної лампи змінюються плавно. Секрет у тому, що вихід можна дуже швидко вмикати й вимикати: якщо світлодіод половину часу світиться, а половину — ні, око бачить рівне світло половинної яскравості. Цей прийом називають <strong>широтно-імпульсною модуляцією</strong> (ШІМ, англ. PWM — Pulse Width Modulation).</p>
+<p>ШІМ — основний спосіб «аналогового» керування в цифровій техніці: яскравість підсвітки дисплеїв і світлодіодних ламп, швидкість двигунів (Тема #08), звук у найпростіших пристроях (Тема #03). У цій темі ШІМ керує яскравістю одного світлодіода, а три канали ШІМ разом дають будь-який колір RGB-світлодіода.</p>
+<p>Новий шар C++ — <strong>цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code></strong> і <strong>масиви</strong>. Вони знайомі з JavaScript і Python, а тут допомагають плавно змінювати яскравість і перебирати кілька виводів однаковим кодом.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>ШІМ</strong> (широтно-імпульсна модуляція) — це спосіб керування, за якого вихід періодично вмикається й вимикається, а середнє значення задається часткою часу ввімкненого стану.</p>
+<p><strong>Коефіцієнт заповнення</strong> — це частка періоду, протягом якої вихід перебуває в стані <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>; вимірюють у відсотках.</p>
+<p><strong>Частота ШІМ</strong> — це кількість періодів «увімкнено — вимкнено» за секунду; вимірюють у герцах (Гц).</p>
+<p><strong>analogWrite()</strong> — це функція Arduino, яка запускає ШІМ на виводі зі значенням від 0 (завжди <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>) до 255 (завжди <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>).</p>
+<p><strong>RGB-світлодіод</strong> — це три світлодіоди (червоний, зелений, синій) в одному корпусі зі спільним катодом або спільним анодом.</p>
+<p><strong>Цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code></strong> — це інструкція, що повторює тіло задану кількість разів, змінюючи лічильник.</p>
+<p><strong>Масив</strong> — це іменований набір значень одного типу, розташованих поспіль; до елемента звертаються за <strong>індексом</strong>, що починається з 0.</p>
+<h2 id="шім-на-arduino-uno">3. ШІМ на Arduino Uno</h2>
+<h3 id="виводи-з-шім-і-функція-analogwrite">3.1. Виводи з ШІМ і функція analogWrite()</h3>
+<p>ШІМ на Arduino Uno мають лише шість виводів: <strong>3, 5, 6, 9, 10, 11</strong> — на платі біля них стоїть знак «~». Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(вивід, значення)</code> приймає значення від 0 до 255: 0 — вихід постійно <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, 255 — постійно <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>, проміжні — імпульси з відповідним заповненням. Перед <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode(…, OUTPUT)</code> формально не обов’язковий, але для зрозумілості його пишуть.</p>
+<p>Коефіцієнт заповнення й середню напругу оцінюють так: заповнення ≈ значення / 255, середня напруга ≈ 5 В × значення / 255. Світлодіод не встигає згаснути за мілісекунду, а око усереднює спалахи — тому яскравість здається рівною.</p>
+<h3 id="що-показує-симуляція">3.2. Що показує симуляція</h3>
+<p>Скетч по черзі подає на виводи 9 і 5 значення 0, 64, 128, 191 і 255 (по 200 мс на кожне):</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Рівні ШІМ: на виводах 9 і 5 по черзі значення 0, 64, 128, 191, 255</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> PIN_A <span>=</span> <span style="color:#B35C00">9</span><span>;</span>           <span style="color:#5B6B7C;font-style:italic">// ШІМ ≈ 490 Гц</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> PIN_B <span>=</span> <span style="color:#B35C00">5</span><span>;</span>           <span style="color:#5B6B7C;font-style:italic">// ШІМ ≈ 980 Гц</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LEVELS<span>[]</span> <span>=</span> <span>{</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">64</span><span>,</span> <span style="color:#B35C00">128</span><span>,</span> <span style="color:#B35C00">191</span><span>,</span> <span style="color:#B35C00">255</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> N <span>=</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>LEVELS<span>)</span> <span>/</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>LEVELS<span>[</span><span style="color:#B35C00">0</span><span>]);</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>PIN_A<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>PIN_B<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> N<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    analogWrite<span>(</span>PIN_A<span>,</span> LEVELS<span>[</span>i<span>]);</span></span>
+<span>    analogWrite<span>(</span>PIN_B<span>,</span> LEVELS<span>[</span>i<span>]);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">200</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Значення <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code></th>
+<th>Заповнення (вивід 9)</th>
+<th>Середня напруга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0,0%</td>
+<td>0,00 В</td>
+</tr>
+<tr class="even">
+<td>64</td>
+<td>25,3%</td>
+<td>1,26 В</td>
+</tr>
+<tr class="odd">
+<td>128</td>
+<td>50,5%</td>
+<td>2,52 В</td>
+</tr>
+<tr class="even">
+<td>191</td>
+<td>75,1%</td>
+<td>3,75 В</td>
+</tr>
+<tr class="odd">
+<td>255</td>
+<td>100,0%</td>
+<td>5,00 В</td>
+</tr>
+</tbody>
+</table></div>
+<p>Частота ШІМ на виводі 9 — 490,2 Гц, на виводі 5 — 976,6 Гц: виводи 5 і 6 працюють удвічі частіше (розділ 10 лекції). Для світлодіода різниці не видно — обидві частоти набагато вищі за ті 50–60 Гц, коли око ще помічає мерехтіння. При значеннях 0 і 255 імпульсів немає: вихід стоїть у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. ШІМ на виводі 9: заповнення 25%, 50% і 75%" decoding="async" loading="lazy" src="files/107/fig1.svg" style="width:86.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. ШІМ на виводі 9: заповнення 25%, 50% і 75%</em></p>
+<h2 id="цикл-for-плавне-вмикання">4. Цикл for: плавне вмикання</h2>
+<p>Наскрізний приклад теми — <strong>декоративна лампа</strong>. Спершу вона «дихає»: яскравість плавно росте від 0 до 255 і так само спадає. Для цього потрібно 256 разів викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> з різними значеннями — це робота для циклу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code>.</p>
+<p>Цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code> має три частини в дужках, розділені крапкою з комою: <strong>початок</strong> (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int b = 0</code> — створити лічильник), <strong>умову</strong> (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">b &lt;= 255</code> — повторювати, доки вона істинна), <strong>крок</strong> (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">b++</code> — збільшити на 1 після кожного проходу).</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>C++ (Arduino)</th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for (int b = 0; b &lt;= 255; b++)</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for b in range(0, 256):</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for (let b = 0; b &lt;= 255; b++)</code></td>
+</tr>
+<tr class="even">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for (int b = 255; b &gt;= 0; b--)</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for b in range(255, -1, -1):</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for (let b = 255; b &gt;= 0; b--)</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Дихання: світлодіод на виводі 9 плавно вмикається й вимикається</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// вивід із ШІМ (позначка ~ на платі)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEP_MS <span>=</span> <span style="color:#B35C00">8</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// пауза на одному рівні яскравості, мс</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> b <span>=</span> <span style="color:#B35C00">0</span><span>;</span> b <span>&lt;=</span> <span style="color:#B35C00">255</span><span>;</span> b<span>++)</span> <span>{</span>     <span style="color:#5B6B7C;font-style:italic">// яскравість росте 0 → 255</span></span>
+<span>    analogWrite<span>(</span>LED_PIN<span>,</span> b<span>);</span></span>
+<span>    delay<span>(</span>STEP_MS<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> b <span>=</span> <span style="color:#B35C00">255</span><span>;</span> b <span>&gt;=</span> <span style="color:#B35C00">0</span><span>;</span> b<span>--)</span> <span>{</span>     <span style="color:#5B6B7C;font-style:italic">// і спадає 255 → 0</span></span>
+<span>    analogWrite<span>(</span>LED_PIN<span>,</span> b<span>);</span></span>
+<span>    delay<span>(</span>STEP_MS<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції від першого імпульсу до повної яскравості минає 2033 мс — 254 кроки по 8 мс, а весь цикл «вгору — вниз» триває 4103 мс (рис. 2). Через 500 мс від початку яскравість становить 61 із 255 — приблизно чверть. Щоб лампа дихала повільніше, досить збільшити <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">STEP_MS</code>.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Дихання: рівень ШІМ на виводі 9 протягом одного циклу" decoding="async" loading="lazy" src="files/107/fig2.svg" style="width:86.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Дихання: рівень ШІМ на виводі 9 протягом одного циклу</em></p>
+<h2 id="rgb-світлодіод-колір-із-трьох-каналів">5. RGB-світлодіод: колір із трьох каналів</h2>
+<h3 id="підключення">5.1. Підключення</h3>
+<p>RGB-світлодіод має чотири ніжки: три канали кольору й одну спільну. <strong>Спільний катод</strong> (найдовша ніжка) підключають до GND, а кожен канал — через власний резистор до виводу з ШІМ: тоді більше значення — яскравіше. <strong>Спільний анод</strong> підключають до 5V, і логіка обернена: значення 0 — канал світить на повну, 255 — вимкнений, тож у програмі пишуть <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">255 - значення</code>. На кожен канал — свій резистор 220 Ом: спільний резистор на ніжці GND зробив би колір залежним від кількості ввімкнених каналів.</p>
+<h3 id="колір-за-таблицею">5.2. Колір за таблицею</h3>
+<p>Будь-який колір — це суміш трьох каналів: червоний + зелений = жовтий, зелений + синій = блакитний, червоний + синій = пурпуровий, усі три на повну — білий. Таблицю кольорів зручно зберігати в <strong>масивах</strong>: у масиві <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">RED</code> — червоні складові всіх кольорів, у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">GREEN</code> — зелені, у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">BLUE</code> — сині. Тоді колір з номером <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">i</code> — це <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">RED[i]</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">GREEN[i]</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">BLUE[i]</code>:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// RGB-світлодіод зі спільним катодом: кольори з таблиці по черзі</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> R_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span>           <span style="color:#5B6B7C;font-style:italic">// червоний канал</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> G_PIN <span>=</span> <span style="color:#B35C00">10</span><span>;</span>          <span style="color:#5B6B7C;font-style:italic">// зелений канал</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> B_PIN <span>=</span> <span style="color:#B35C00">11</span><span>;</span>          <span style="color:#5B6B7C;font-style:italic">// синій канал</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> HOLD_MS <span>=</span> <span style="color:#B35C00">1000</span><span>;</span>      <span style="color:#5B6B7C;font-style:italic">// скільки світить кожен колір, мс</span></span>
+<span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// Таблиця кольорів: стовпчик i — один колір (червоний, жовтий,</span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// блакитний, пурпуровий)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> RED<span>[]</span>   <span>=</span> <span>{</span><span style="color:#B35C00">255</span><span>,</span> <span style="color:#B35C00">255</span><span>,</span>   <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">160</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> GREEN<span>[]</span> <span>=</span> <span>{</span>  <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">180</span><span>,</span> <span style="color:#B35C00">200</span><span>,</span>   <span style="color:#B35C00">0</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BLUE<span>[]</span>  <span>=</span> <span>{</span>  <span style="color:#B35C00">0</span><span>,</span>   <span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">255</span><span>,</span> <span style="color:#B35C00">255</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> N <span>=</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>RED<span>)</span> <span>/</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>RED<span>[</span><span style="color:#B35C00">0</span><span>]);</span>   <span style="color:#5B6B7C;font-style:italic">// кількість кольорів</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>R_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>G_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>B_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> N<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    analogWrite<span>(</span>R_PIN<span>,</span> RED<span>[</span>i<span>]);</span></span>
+<span>    analogWrite<span>(</span>G_PIN<span>,</span> GREEN<span>[</span>i<span>]);</span></span>
+<span>    analogWrite<span>(</span>B_PIN<span>,</span> BLUE<span>[</span>i<span>]);</span></span>
+<span>    delay<span>(</span>HOLD_MS<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Симуляція підтверджує значення на виводах 9, 10, 11 для кожного кольору:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Колір</th>
+<th>R (вивід 9)</th>
+<th>G (вивід 10)</th>
+<th>B (вивід 11)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>червоний</td>
+<td>255</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>жовтий</td>
+<td>255</td>
+<td>180</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>блакитний</td>
+<td>0</td>
+<td>200</td>
+<td>255</td>
+</tr>
+<tr class="even">
+<td>пурпуровий</td>
+<td>160</td>
+<td>0</td>
+<td>255</td>
+</tr>
+</tbody>
+</table></div>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 3. Кольори лампи за таблицею: значення каналів із симуляції" decoding="async" loading="lazy" src="files/107/fig3.svg" style="width:80.0%;max-width:100%;height:auto;"/><br/><em>Рис. 3. Кольори лампи за таблицею: значення каналів із симуляції</em></p>
+<p>Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sizeof(RED) / sizeof(RED[0])</code> рахує кількість елементів масиву: розмір усього масиву в байтах ділимо на розмір одного елемента. Якщо додати в таблицю п’ятий колір, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">N</code> зміниться сам.</p>
+<h2 id="масиви-лінійка-світлодіодів-і-біжучий-вогонь">6. Масиви: лінійка світлодіодів і біжучий вогонь</h2>
+<p>Третій режим лампи — біжучий вогонь на лінійці з шести світлодіодів (кожен зі своїм резистором, як у Темі #01). Номери виводів записано в масив, тож і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode()</code>, і перебір світлодіодів роблять однакові цикли:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Біжучий вогонь: світлодіоди на виводах із масиву вмикаються по черзі</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LEDS<span>[]</span> <span>=</span> <span>{</span><span style="color:#B35C00">2</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">6</span><span>,</span> <span style="color:#B35C00">7</span><span>};</span>             <span style="color:#5B6B7C;font-style:italic">// виводи лінійки</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> N <span>=</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>LEDS<span>)</span> <span>/</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>LEDS<span>[</span><span style="color:#B35C00">0</span><span>]);</span>      <span style="color:#5B6B7C;font-style:italic">// скільки їх</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEP_MS <span>=</span> <span style="color:#B35C00">150</span><span>;</span>                           <span style="color:#5B6B7C;font-style:italic">// крок вогника, мс</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> N<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    pinMode<span>(</span>LEDS<span>[</span>i<span>],</span> OUTPUT<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> N<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    digitalWrite<span>(</span>LEDS<span>[</span>i<span>],</span> HIGH<span>);</span>     <span style="color:#5B6B7C;font-style:italic">// увімкнути поточний</span></span>
+<span>    delay<span>(</span>STEP_MS<span>);</span></span>
+<span>    digitalWrite<span>(</span>LEDS<span>[</span>i<span>],</span> LOW<span>);</span>      <span style="color:#5B6B7C;font-style:italic">// вимкнути й перейти далі</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції вогник проходить виводи D2 → D3 → D4 → D5 → D6 → D7 → D2 — крок 150 мс, повне коло — 900 мс (рис. 4). Щоб вогник біг у інший бік або через інші виводи, досить змінити масив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LEDS</code>, а не код циклу.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 4. Біжучий вогонь: стан виводів D2…D7 у симуляції" decoding="async" loading="lazy" src="files/107/fig4.svg" style="width:86.0%;max-width:100%;height:auto;"/><br/><em>Рис. 4. Біжучий вогонь: стан виводів D2…D7 у симуляції</em></p>
+<p>Масив у C++ схожий на масив JavaScript і список Python, але має сталу довжину, задану під час оголошення, і всі елементи одного типу. Індекси починаються з 0: у масиві з 6 елементів останній має індекс 5.</p>
+<h2 id="адресні-світлодіоди-neopixel-оглядово">7. Адресні світлодіоди NeoPixel (оглядово)</h2>
+<p>Для гірлянд і світлових стрічок шість виводів ШІМ замало. Адресні світлодіоди WS2812 (торгова назва NeoPixel) мають у кожному корпусі власний контролер: уся стрічка підключається <strong>одним</strong> виводом, а колір кожного світлодіода задає бібліотека Adafruit NeoPixel. Стрічки NeoPixel є і в Tinkercad, і у Wokwi.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Стрічка NeoPixel (WS2812) на виводі 6: 8 світлодіодів, веселка</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;Adafruit_NeoPixel.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STRIP_PIN <span>=</span> <span style="color:#B35C00">6</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> COUNT <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span>Adafruit_NeoPixel strip<span>(</span>COUNT<span>,</span> STRIP_PIN<span>,</span> NEO_GRB <span>+</span> NEO_KHZ800<span>);</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  strip<span>.</span>begin<span>();</span>               <span style="color:#5B6B7C;font-style:italic">// підготувати вивід</span></span>
+<span>  strip<span>.</span>setBrightness<span>(</span><span style="color:#B35C00">60</span><span>);</span>     <span style="color:#5B6B7C;font-style:italic">// загальна яскравість 0…255</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> COUNT<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    <span style="color:#5B6B7C;font-style:italic">// відтінок 0…65535 розподілено по стрічці</span></span>
+<span>    strip<span>.</span>setPixelColor<span>(</span>i<span>,</span> strip<span>.</span>ColorHSV<span>(</span>i <span>*</span> <span style="color:#B35C00">65536</span><span>L</span> <span>/</span> COUNT<span>));</span></span>
+<span>  <span>}</span></span>
+<span>  strip<span>.</span>show<span>();</span>                <span style="color:#5B6B7C;font-style:italic">// передати кольори на стрічку</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">50</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>Скетч компілюється (2792 байтів флеш-пам’яті); у лабораторній цієї теми NeoPixel не обов’язковий — це підготовка до ІНДЗ, де стрічка може стати індикатором.</p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>Виводи 5 і 6.</strong> Частота ШІМ — 976,6 Гц замість 490,2 Гц. Для світлодіода різниці немає.</li>
+<li><strong>Значення 0 і 255.</strong> Імпульсів немає: вихід постійно <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Тому в «диханні» на максимумі світлодіод світить рівно, без ШІМ.</li>
+<li><strong>Спільний анод.</strong> Канал світить, коли на виводі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, тому значення обертають: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(R_PIN, 255 - RED[i])</code>. Без обертання червоний стає блакитним, а білий — вимкненим.</li>
+<li><strong>Максимальна яскравість менша за 255.</strong> Цикл іде до заданого максимуму (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">b &lt;= MAX_B</code>), а не до 255; повний вихід <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> не настає.</li>
+<li><strong>Нульова складова кольору.</strong> Значення 0 вимикає канал повністю — так отримують чисті кольори без домішок.</li>
+<li><strong>Виводи ШІМ і бібліотека Servo.</strong> Сервопривід (Тема #08) забирає таймер виводів 9 і 10 — ШІМ на них зникає. Для RGB тоді беруть 3, 5, 6 або 11.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>ШІМ на виводі без «~».</strong> На виводі 7 <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(7, 100)</code> дає постійний <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(7, 200)</code> — постійний <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>: функція сама переходить на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">digitalWrite()</code> (значення до 127 — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, від 128 — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>). У симуляції при 100 вивід у стані <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0</code>, при 200 — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">1</code>.</li>
+<li><strong>Лічильник типу <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">byte</code> у циклі до 255.</strong> Тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">byte</code> зберігає 0…255, тож умова <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">b &lt;= 255</code> завжди істинна, і цикл ніколи не закінчується. Компілятор попереджає: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e2_byte.ino:8:22: warning: comparison is always true due to limited range of data type [-Wtype-limits]</code>. У симуляції програма так і не доходить до рядка після циклу. Лічильник для 0…255 — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code>.</li>
+<li><strong>Вихід за межі масиву.</strong> Умова <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">i &lt;= 6</code> для масиву з 6 елементів звертається до неіснуючого <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LEDS[6]</code> — у пам’яті там випадкове число, і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pinMode()</code> налаштовує невідомий вивід. Попередження: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e3_index.ino:5:19: warning: iteration 6 invokes undefined behavior [-Waggressive-loop-optimizations]</code>. Правильна умова — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">i &lt; N</code>.</li>
+<li><strong>Один резистор на весь RGB-світлодіод.</strong> Колір «пливе» залежно від кількості ввімкнених каналів — кожен канал має свій резистор.</li>
+<li><strong>Забули <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code> у циклі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code>.</strong> Без паузи 256 кроків минають за кілька мілісекунд — плавності не видно.</li>
+</ul>
+<h2 id="для-допитливих-звідки-береться-частота-шім">10. Для допитливих: звідки береться частота ШІМ</h2>
+<p>ШІМ виробляють апаратні <strong>таймери</strong> мікроконтролера, тож програма між викликами <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> може робити що завгодно. На Arduino Uno: таймер 0 — виводи 5 і 6, таймер 1 — виводи 9 і 10, таймер 2 — виводи 3 і 11. Тактова частота 16 МГц ділиться на 64 (дільник); таймер 0 рахує 0…255 в один бік — 16 000 000 / 64 / 256 ≈ 976,6 Гц, а таймери 1 і 2 рахують угору й униз (0…255…0, 510 кроків) — 16 000 000 / 64 / 510 ≈ 490,2 Гц. Ці числа збігаються з виміряними в симуляції.</p>
+<p>Око сприймає яскравість нелінійно: різниця між 10 і 20 помітна, а між 240 і 250 — ні. Тому в професійних світильниках таблиця значень ШІМ не рівномірна, а «гамма-скоригована» — тут теж стане в пригоді масив.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>ШІМ дає «проміжну» яскравість цифровому виходу: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> на виводах 3, 5, 6, 9, 10, 11 задає заповнення від 0 до 255, і значення 128 дає 50,5% заповнення та в середньому 2,52 В. Цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code> перебирає рівні яскравості — лампа «дихає» з циклом 4103 мс при кроці 8 мс. Масиви зберігають таблиці кольорів і номери виводів, тож RGB-світлодіод і біжучий вогонь керуються однаковим коротким кодом, а змінюються лише дані.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чому світлодіод з ШІМ здається таким, що світить рівно, хоча насправді блимає?</li>
+<li>Чим відрізняється підключення й програма RGB-світлодіода зі спільним катодом і зі спільним анодом?</li>
+<li>Чому для лічильника циклу від 0 до 255 потрібен тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int</code>, а не <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">byte</code>?</li>
+<li>Порівняйте два способи змінити біжучий вогонь: переписати цикл або змінити масив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LEDS</code>. Чому другий кращий?</li>
+<li>Що станеться, якщо викликати <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code> для виводу без позначки «~», і чому?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>ШІМ</strong> — керування, за якого вихід періодично вмикається й вимикається, а середнє значення задається часткою часу ввімкненого стану.</li>
+<li><strong>Коефіцієнт заповнення</strong> — частка періоду, протягом якої вихід у стані HIGH.</li>
+<li><strong>Частота ШІМ</strong> — кількість періодів «увімкнено — вимкнено» за секунду.</li>
+<li><strong>analogWrite()</strong> — функція, що запускає ШІМ на виводі зі значенням від 0 до 255.</li>
+<li><strong>RGB-світлодіод</strong> — три світлодіоди (червоний, зелений, синій) в одному корпусі зі спільним катодом або анодом.</li>
+<li><strong>Цикл for</strong> — інструкція, що повторює тіло задану кількість разів, змінюючи лічильник.</li>
+<li><strong>Масив</strong> — іменований набір значень одного типу, до яких звертаються за індексом від 0.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 37–42, 96–98.</li>
+</ol>
+<!-- -->
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 85–89, 113–118.</li>
+</ol>
+<!-- -->
+<ol start="4" style="counter-reset:list-item 3" type="1">
+<li>Прокопенко О. В., Попов М. О., Чумак Г. Л. Мова програмування С/С++. Практикум : навч. посіб. Київ : Київський національний університет імені Тараса Шевченка, 2024. 375 с. URL: https://iht.knu.ua/wp-content/uploads/2024/06/C_C-%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC_2024.pdf. С. 63–68.</li>
+</ol>
+<!-- -->
+<ol start="6" style="counter-reset:list-item 5" type="1">
+<li>Бучма І. М. Проєктування та програмування мікропроцесорних пристроїв автоматики : навч. посіб. Львів : Видавець Марченко Т. В., 2026. 161 с. ISBN 978-617-8682-05-7. С. 97–101.</li>
+</ol>
+<!-- -->
+<ol start="7" style="counter-reset:list-item 6" type="1">
+<li>Васильєв О. Програмування на С++ в прикладах і задачах : навч. посіб. Київ : Ліра-К, 2026. 382 с. ISBN 978-617-7507-41-2. С. 22–25, 34–42.</li>
+</ol>
+<!-- -->
+<ol start="9" style="counter-reset:list-item 8" type="1">
+<li>Крамар С. С. Arduino для вчителя інформатики: віртуальне моделювання та програмування в TinkerCad : практ. посіб. Київ : ІЦО НАПН України, 2025. 71 с. ISBN 978-617-8330-51-4. URL: https://lib.iitta.gov.ua/id/eprint/745320/. С. 30–39, 61–63.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; Circuits // Tinkercad. URL: https://www.tinkercad.com/circuits; Wokwi Docs. URL: https://docs.wokwi.com/.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-01.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #01</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-02-yaskravist-i-kolir-shim.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #02. Яскравість і колір: ШІМ</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/108/PMK-02-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #02. Яскравість і колір: ШІМ (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>128 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/109/PMK-02-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #02. Яскравість і колір: ШІМ</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>279 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-02-yaskravist-i-kolir-shim.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #02. Яскравість і колір: ШІМ</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-02.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #02</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-02.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #02</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

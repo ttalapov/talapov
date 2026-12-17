@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #01. Оптимізація виробничої програми — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #01. Оптимізація виробничої програми Мета і завдання лекції Ознайомити студент…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s02" class="hover:text-accent">Тема #01. Оптимізація виробничої програми</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #01. Оптимізація виробничої програми</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811287/EPV-01-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-01.-оптимізація-виробничої-програми">Тема #01. Оптимізація виробничої програми</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із задачею лінійного програмування як основною моделлю оптимального використання обмежених ресурсів, з її геометричною інтерпретацією та економічним аналізом розв’язку; навчити будувати математичну модель за економічною постановкою, розв’язувати задачу з двома змінними графічним методом і засобами MS Excel.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: основні поняття лінійного програмування (план, цільова функція, допустима область, оптимальний план, лінія рівня, градієнт), основну теорему лінійного програмування, алгоритм графічного методу, особливі випадки й зміст тіньових цін; <strong>вміти</strong>: будувати математичну модель задачі оптимального планування, знаходити оптимальний план графічним методом, аналізувати використання ресурсів, розпізнавати особливі випадки та розв’язувати задачу за допомогою надбудови «Пошук розв’язання» MS Excel.</p>
+<hr/>
+<h2 id="вступ-звідки-взялося-лінійне-програмування">1. Вступ: звідки взялося лінійне програмування</h2>
+<p>Лінійне програмування (ЛП) — розділ математики, що вивчає пошук найкращого (оптимального) варіанта дій, коли і мета, і обмеження описуються лінійними залежностями. Першим задачі такого типу системно дослідив <strong>Л. В. Канторович</strong> у 1939 році: розподіл робіт між верстатами, розкрій матеріалів, планування перевезень (одну з них — транспортну задачу — розглянемо в Темі #02). У 1947 році американський математик <strong>Дж. Данціг</strong> розробив <strong>симплекс-метод</strong> — загальний алгоритм розв’язання задач лінійного програмування. Того ж року <strong>Дж. фон Нейман</strong> висловив ідею <strong>двоїстості</strong>, яка пов’язала лінійне програмування з теорією ігор.</p>
+<p>Слово «програмування» тут означає не написання програм, а <strong>планування</strong>: «оптимальна програма» — це оптимальний план дій.</p>
+<p>Лінійне програмування — один із найвживаніших інструментів оптимізації в ІТ:</p>
+<ul>
+<li><strong>планування хмарних ресурсів</strong>: скільки віртуальних машин різних типів орендувати, щоб виконати навантаження за мінімальну ціну, не перевищивши квот на процесори й пам’ять;</li>
+<li><strong>розподіл пропускної здатності</strong>: як розподілити трафік між каналами зв’язку з обмеженою ємністю;</li>
+<li><strong>планування робіт ІТ-команди</strong>: скільки годин розробників виділити на різні проєкти, щоб максимізувати цінність за обмеженого часу;</li>
+<li><strong>оптимізація рекламного бюджету</strong> між каналами з різною ефективністю та обмеженнями на витрати.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Задача лінійного програмування (ЗЛП)</strong> — це задача пошуку значень змінних, за яких лінійна функція досягає максимуму або мінімуму за умови виконання системи лінійних обмежень.</p>
+<p><strong>Змінні (план)</strong> <img alt="X = (x_1, x_2, \dots, x_n)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fd6ec6b5e9b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — невідомі величини, значення яких треба визначити, наприклад обсяги випуску продукції кожного виду.</p>
+<p><strong>Цільова функція</strong> <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/> — лінійна функція змінних, що виражає мету задачі (прибуток, витрати, час) і яку треба максимізувати або мінімізувати.</p>
+<p><strong>Обмеження</strong> — лінійні рівності або нерівності, що відображають обмеженість ресурсів чи інші умови задачі. Окремо виділяють <strong>умови невід’ємності</strong> <img alt="x_j \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f43a6713f76.svg" style="height:2.173ex;vertical-align:-0.666ex;"/>.</p>
+<p><strong>Допустимий план</strong> — план, що задовольняє всі обмеження задачі.</p>
+<p><strong>Допустима область</strong> (область допустимих розв’язків, ОДР) — множина всіх допустимих планів. Для задачі з двома змінними — фігура на площині.</p>
+<p><strong>Оптимальний план</strong> — допустимий план, за якого цільова функція досягає найбільшого (у задачі на максимум) або найменшого (у задачі на мінімум) значення.</p>
+<p><strong>Кутова (крайня) точка</strong> — вершина допустимої області, тобто точка перетину двох межових прямих, яка належить допустимій області.</p>
+<p><strong>Лінія рівня</strong> — пряма, на якій цільова функція має стале значення: <img alt="c_1x_1 + c_2x_2 = C" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f80dade581b.svg" style="height:1.934ex;vertical-align:-0.339ex;"/>. Усі лінії рівня однієї функції паралельні між собою.</p>
+<p><strong>Градієнт</strong> <img alt="\nabla Z = (c_1;\, c_2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fce9686fe53.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — вектор із коефіцієнтів цільової функції. Він перпендикулярний до ліній рівня й показує напрямок найшвидшого зростання <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/>.</p>
+<p><strong>Активне обмеження</strong> — обмеження, яке в оптимальному плані виконується як рівність: відповідний ресурс використано повністю. <strong>Залишок ресурсу</strong> — різниця між запасом і витратою ресурсу в оптимальному плані.</p>
+<p><strong>Тіньова ціна ресурсу</strong> (двоїста оцінка) — величина, на яку зросте оптимальне значення цільової функції, якщо запас ресурсу збільшити на одиницю.</p>
+<p><strong>Двоїста задача</strong> — задача лінійного програмування, побудована за даними вихідної (прямої) задачі; її змінні — тіньові ціни ресурсів.</p>
+<h2 id="математична-модель-задачі">3. Математична модель задачі</h2>
+<h3 id="загальний-вигляд">3.1. Загальний вигляд</h3>
+<p>Нехай підприємство випускає <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> видів продукції з <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> видів ресурсів. Відомі: <img alt="a_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f4a2cb8f403.svg" style="height:1.663ex;vertical-align:-0.666ex;"/> — норма витрати ресурсу <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> на одиницю продукції <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>; <img alt="b_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f16355bd796.svg" style="height:1.927ex;vertical-align:-0.357ex;"/> — запас ресурсу <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/>; <img alt="c_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fc872bbc2cb.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> — прибуток від одиниці продукції <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>. Шукаємо обсяги випуску <img alt="x_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f26c57bc5cf.svg" style="height:1.666ex;vertical-align:-0.666ex;"/>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Z = \sum_{j=1}^{n} c_j x_j \to \max" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fa570af7c9d.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sum_{j=1}^{n} a_{ij}\, x_j \le b_i, \quad i = \overline{1,m}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f90866e2ac7.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="x_j \ge 0, \quad j = \overline{1,n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f49decaca15.svg" style="height:2.89ex;vertical-align:-0.666ex;"/></span></p>
+<p>Зміст кожного елемента:</p>
+<ul>
+<li><strong>цільова функція</strong> — сумарний прибуток: прибуток від одиниці продукції кожного виду, помножений на обсяг її випуску;</li>
+<li><strong>обмеження за ресурсами</strong> — сумарна витрата кожного ресурсу на всю продукцію не може перевищувати його запас;</li>
+<li><strong>умови невід’ємності</strong> — випуск не може бути від’ємним.</li>
+</ul>
+<p>Лінійність моделі означає два припущення: <strong>пропорційність</strong> (витрата ресурсу й прибуток пропорційні обсягу випуску) і <strong>адитивність</strong> (витрати й прибутки від різних видів продукції додаються). Якщо, наприклад, на великі обсяги діють знижки, модель стає нелінійною.</p>
+<h3 id="наскрізний-приклад">3.2. Наскрізний приклад</h3>
+<p>Для випуску виробів двох типів A і B використовується сировина трьох видів. Норми витрати, запаси й прибуток наведено в таблиці.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Вид сировини</th>
+<th>Витрата на виріб A</th>
+<th>Витрата на виріб B</th>
+<th>Запас</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>12</td>
+<td>4</td>
+<td>300</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>4</td>
+<td>4</td>
+<td>120</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>3</td>
+<td>12</td>
+<td>252</td>
+</tr>
+<tr class="even">
+<td>Прибуток від одиниці</td>
+<td>30</td>
+<td>40</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Потрібно скласти план виробництва з максимальним прибутком. Позначимо <img alt="x_1" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fcf966ea97a.svg" style="height:1.339ex;vertical-align:-0.339ex;"/> — кількість виробів A, <img alt="x_2" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f23b20b0444.svg" style="height:1.339ex;vertical-align:-0.339ex;"/> — кількість виробів B. Модель:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Z = 30x_1 + 40x_2 \to \max" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f868bc7339f.svg" style="height:1.885ex;vertical-align:-0.339ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{cases} 12x_1 + 4x_2 \le 300 &amp; \text{(I)} \\ 4x_1 + 4x_2 \le 120 &amp; \text{(II)} \\ 3x_1 + 12x_2 \le 252 &amp; \text{(III)} \\ x_1 \ge 0,\; x_2 \ge 0 \end{cases}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f49b3dc71f2.svg" style="height:10.407ex;vertical-align:-4.638ex;"/></span></p>
+<h3 id="форми-запису-задачі">3.3. Форми запису задачі</h3>
+<p>Ту саму задачу можна записати по-різному. Уміння переходити між формами потрібне, бо різні методи й програми вимагають різного запису.</p>
+<ul>
+<li><strong>Загальна форма</strong> — будь-яке поєднання обмежень «≤», «≥», «=» і цільової функції на максимум чи мінімум.</li>
+<li><strong>Стандартна форма</strong> — усі обмеження мають вигляд «≤» (для задачі на максимум), усі змінні невід’ємні. Наш приклад записано саме так.</li>
+<li><strong>Канонічна форма</strong> — усі обмеження є рівностями, усі змінні невід’ємні. Саме з нею працює симплекс-метод.</li>
+</ul>
+<p>Правила переходу:</p>
+<ol type="1">
+<li><strong>Мінімум ↔︎ максимум:</strong> <img alt="\min Z = -\max(-Z)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fa5bae53d62.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, тобто досить змінити знаки коефіцієнтів цільової функції.</li>
+<li><strong>«≥» → «≤»:</strong> обидві частини нерівності множать на <img alt="-1" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/ff0fb810e14.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>.</li>
+<li><strong>Нерівність → рівність:</strong> до лівої частини нерівності «≤» додають невід’ємну <strong>балансову (додаткову) змінну</strong>, яка дорівнює різниці між правою і лівою частинами. Від лівої частини нерівності «≥» балансову змінну віднімають.</li>
+</ol>
+<p>Для наскрізного прикладу канонічна форма така:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{cases} 12x_1 + 4x_2 + s_1 = 300 \\ 4x_1 + 4x_2 + s_2 = 120 \\ 3x_1 + 12x_2 + s_3 = 252 \\ x_1, x_2, s_1, s_2, s_3 \ge 0 \end{cases}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f9efcece352.svg" style="height:10.407ex;vertical-align:-4.638ex;"/></span></p>
+<p><strong>Економічний зміст балансових змінних:</strong> <img alt="s_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f1334847a43.svg" style="height:1.357ex;vertical-align:-0.357ex;"/> — це <strong>залишок ресурсу</strong> <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/>, тобто скільки сировини лишиться невикористаною. У розділі 6.1 ми побачимо, що в оптимальному плані <img alt="s_1 = 84" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fa6b48be96d.svg" style="height:1.871ex;vertical-align:-0.339ex;"/>, а <img alt="s_2 = s_3 = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f39bc8598be.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>: сировину II і III використано повністю.</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Допустима область — опукла множина.</strong> Кожна нерівність задає півплощину, а перетин півплощин завжди опуклий: якщо дві точки належать області, то й увесь відрізок між ними. Для обмеженої області з двома змінними це опуклий многокутник.</p>
+<p><strong>2. Основна теорема лінійного програмування.</strong> Якщо задача має оптимальний план, то він досягається хоча б в одній кутовій точці допустимої області.</p>
+<p><strong>Чому це так.</strong> Лінії рівня цільової функції паралельні. Якщо рухати лінію рівня в напрямку градієнта, значення <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/> зростає. Остання точка, у якій лінія рівня ще торкається опуклого многокутника, — це вершина. Якщо ж лінія рівня паралельна стороні многокутника, вона торкається всієї сторони: тоді оптимальних планів безліч (див. розділ 7).</p>
+<p><strong>3. Наслідок для методів розв’язання.</strong> Шукати оптимум треба лише серед вершин. Графічний метод знаходить потрібну вершину наочно. Симплекс-метод для задач із будь-якою кількістю змінних переходить від вершини до сусідньої вершини, щоразу покращуючи <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/>, доки покращення стане неможливим.</p>
+<h2 id="графічний-метод">5. Графічний метод</h2>
+<h3 id="алгоритм">5.1. Алгоритм</h3>
+<p>Графічний метод застосовують до задач із двома змінними.</p>
+<ol type="1">
+<li><strong>Побудувати межові прямі.</strong> Кожну нерівність замінити рівністю й побудувати пряму. Зручно знайти точки перетину з осями: при <img alt="x_1 = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/feeb1e4c201.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> і при <img alt="x_2 = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f445c0b3885.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>.</li>
+<li><strong>Визначити півплощини.</strong> Для кожної нерівності підставити контрольну точку, найчастіше <img alt="O(0;0)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f60b50ca531.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: якщо нерівність виконується, потрібна півплощина містить цю точку.</li>
+<li><strong>Побудувати допустиму область</strong> як перетин усіх півплощин із першою чвертю (<img alt="x_1 \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fb5de24242a.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>, <img alt="x_2 \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f35d296d6c8.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>).</li>
+<li><strong>Побудувати градієнт</strong> <img alt="\nabla Z = (c_1;\, c_2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fce9686fe53.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і перпендикулярну до нього лінію рівня, наприклад <img alt="Z = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f10466bd579.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</li>
+<li><strong>Пересувати лінію рівня</strong> паралельно самій собі в напрямку градієнта (у задачі на мінімум — проти градієнта) до останньої точки дотику з допустимою областю.</li>
+<li><strong>Знайти координати оптимальної вершини</strong> точно, розв’язавши систему рівнянь двох прямих, що в ній перетинаються. З рисунка координати не зчитують: він лише показує, які саме прямі перетинаються.</li>
+<li><strong>Обчислити</strong> <img alt="Z_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/ffb314c4b75.svg" style="height:1.902ex;vertical-align:-0.357ex;"/> (або <img alt="Z_{\min}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f0915ac2af8.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>).</li>
+</ol>
+<h3 id="приклад">5.2. Приклад</h3>
+<p>Будуємо межові прямі за точками перетину з осями:</p>
+<ul>
+<li>пряма I: <img alt="12x_1 + 4x_2 = 300" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f3a11f957d1.svg" style="height:1.871ex;vertical-align:-0.339ex;"/> проходить через точки <img alt="(25;\,0)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f78244068ec.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="(0;\,75)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/ffeb91e1fd3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>;</li>
+<li>пряма II: <img alt="4x_1 + 4x_2 = 120" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f76f8866652.svg" style="height:1.871ex;vertical-align:-0.339ex;"/> — через <img alt="(30;\,0)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fd9624a76d3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="(0;\,30)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/ff76be85075.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>;</li>
+<li>пряма III: <img alt="3x_1 + 12x_2 = 252" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f6d346f7672.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> — через <img alt="(84;\,0)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f44f8029d7a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="(0;\,21)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fc157fe282b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</li>
+</ul>
+<p>Для всіх трьох нерівностей точка <img alt="O(0;0)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f60b50ca531.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> є допустимою (<img alt="0 \le 300" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fd7154ece6e.svg" style="height:1.819ex;vertical-align:-0.312ex;"/>, <img alt="0 \le 120" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fe06504b221.svg" style="height:1.819ex;vertical-align:-0.312ex;"/>, <img alt="0 \le 252" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f887de48da4.svg" style="height:1.819ex;vertical-align:-0.312ex;"/>), тож потрібні півплощини лежать «під» прямими, з боку початку координат. Допустима область — п’ятикутник <img alt="OABCD" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fe067ec438c.svg" style="height:1.67ex;vertical-align:-0.05ex;"/> (рис. 1).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Графічне розв’язання наскрізного прикладу: допустима область OABCD, градієнт і лінії рівня" decoding="async" loading="lazy" src="files/811286/fig1.svg" style="width:78.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Графічне розв’язання наскрізного прикладу: допустима область OABCD, градієнт і лінії рівня</em></p>
+<p>Градієнт <img alt="\nabla Z = (30;\,40)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f1dfb7b5963.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Пересуваючи лінію рівня <img alt="30x_1 + 40x_2 = C" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fb72cd0268c.svg" style="height:1.934ex;vertical-align:-0.339ex;"/> у напрямку градієнта, бачимо, що остання точка дотику — вершина <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, де перетинаються прямі II і III. Розв’язуємо систему:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{cases} 4x_1 + 4x_2 = 120 \\ 3x_1 + 12x_2 = 252 \end{cases} \;\Rightarrow\; x_1 = 30 - x_2, \quad 3(30 - x_2) + 12x_2 = 252 \;\Rightarrow\; x_2 = 18,\; x_1 = 12" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f2ecc202fd9.svg" style="height:5.428ex;vertical-align:-2.148ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Z_{\max} = 30 \cdot 12 + 40 \cdot 18 = 360 + 720 = 1080" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f068a68fa1b.svg" style="height:1.902ex;vertical-align:-0.357ex;"/></span></p>
+<p><strong>Перевірка перебором вершин.</strong> За основною теоремою оптимум досягається у вершині, тож порівняння значень <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/> у всіх вершинах — надійна перевірка графічного розв’язку:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Вершина</th>
+<th>Координати (x₁; x₂)</th>
+<th>Лежить на прямих</th>
+<th>Z = 30x₁ + 40x₂</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O</td>
+<td>(0; 0)</td>
+<td>x₁ = 0, x₂ = 0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>(0; 21)</td>
+<td>III, x₁ = 0</td>
+<td>840</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td>(12; 18)</td>
+<td>II, III</td>
+<td><strong>1080</strong></td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>(22,5; 7,5)</td>
+<td>I, II</td>
+<td>975</td>
+</tr>
+<tr class="odd">
+<td>D</td>
+<td>(25; 0)</td>
+<td>I, x₂ = 0</td>
+<td>750</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Відповідь.</strong> Оптимально випускати 12 виробів A і 18 виробів B; максимальний прибуток — 1080 грошових одиниць.</p>
+<h2 id="економічний-аналіз-оптимального-розвязку">6. Економічний аналіз оптимального розв’язку</h2>
+<p>Оптимальний план — це не лише числа <img alt="x_1" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fcf966ea97a.svg" style="height:1.339ex;vertical-align:-0.339ex;"/>, <img alt="x_2" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f23b20b0444.svg" style="height:1.339ex;vertical-align:-0.339ex;"/>. Він відповідає на запитання, які ресурси є «вузьким місцем» і скільки варто платити за їх додаткову одиницю.</p>
+<h3 id="використання-ресурсів">6.1. Використання ресурсів</h3>
+<p>Підставимо оптимальний план у кожне обмеження:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Сировина</th>
+<th>Витрата в оптимумі</th>
+<th>Запас</th>
+<th>Залишок</th>
+<th>Обмеження</th>
+<th>Тіньова ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>216</td>
+<td>300</td>
+<td>84</td>
+<td>неактивне</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>120</td>
+<td>120</td>
+<td>0</td>
+<td>активне</td>
+<td>20/3 ≈ 6,67</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>252</td>
+<td>252</td>
+<td>0</td>
+<td>активне</td>
+<td>10/9 ≈ 1,11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сировина II і III використана <strong>повністю</strong>: їхні обмеження активні, саме вони «утримують» оптимум у вершині <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>. Сировини I лишається <strong>84 одиниці</strong>: її запасу більше, ніж потрібно.</p>
+<h3 id="тіньові-ціни">6.2. Тіньові ціни</h3>
+<p>Тіньова ціна показує, на скільки зросте максимальний прибуток, якщо запас ресурсу збільшити на одиницю. Для активних обмежень II і III її знаходять із умови, що градієнт цільової функції розкладається за коефіцієнтами цих обмежень:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{cases} 4y_2 + 3y_3 = 30 \\ 4y_2 + 12y_3 = 40 \end{cases} \;\Rightarrow\; y_3 = \frac{10}{9} \approx 1{,}11, \quad y_2 = \frac{20}{3} \approx 6{,}67" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fc46c46243c.svg" style="height:5.428ex;vertical-align:-2.148ex;"/></span></p>
+<p>Для неактивного обмеження I тіньова ціна <img alt="y_1 = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fc726a8a7aa.svg" style="height:1.971ex;vertical-align:-0.464ex;"/>: додаткова сировина I прибутку не додасть, бо її й так залишається 84 одиниці. Отже, найцінніший ресурс — сировина II: кожна її додаткова одиниця дає близько 6,67 грошових одиниць прибутку. Купувати її вигідно лише дешевше за цю ціну.</p>
+<p>Ці значення підтверджуються безпосередньо: якщо розв’язати задачу із запасом сировини II, збільшеним на одиницю (121 замість 120), максимальний прибуток зросте рівно на <img alt="20/3" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/ff8635626fd.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<h3 id="двоїста-задача">6.3. Двоїста задача</h3>
+<p>Тіньові ціни — це розв’язок <strong>двоїстої задачі</strong>. Для нашого прикладу:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="W = 300y_1 + 120y_2 + 252y_3 \to \min" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fc25b475940.svg" style="height:2.009ex;vertical-align:-0.464ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{cases} 12y_1 + 4y_2 + 3y_3 \ge 30 \\ 4y_1 + 4y_2 + 12y_3 \ge 40 \\ y_1, y_2, y_3 \ge 0 \end{cases}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fa2e62e32e4.svg" style="height:7.692ex;vertical-align:-3.281ex;"/></span></p>
+<p>Зміст: якщо «продати» всі ресурси за цінами <img alt="y_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f401ac90f48.svg" style="height:1.464ex;vertical-align:-0.464ex;"/>, виручка <img alt="W" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f414986b1f0.svg" style="height:1.595ex;vertical-align:-0.05ex;"/> має бути не меншою за прибуток, який дає кожен виріб. Її розв’язок <img alt="y = (0;\; 20/3;\; 10/9)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f0d48ca87e5.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="W_{\min} = 120 \cdot \frac{20}{3} + 252 \cdot \frac{10}{9} = 800 + 280 = 1080 = Z_{\max}" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fd0adc390ae.svg" style="height:4.638ex;vertical-align:-1.602ex;"/></span></p>
+<p>Рівність оптимальних значень прямої і двоїстої задач — зміст <strong>теореми двоїстості</strong>. Саме двоїстість лежить в основі методу потенціалів у транспортній задачі (Тема #02, потенціали — змінні двоїстої задачі).</p>
+<h2 id="особливі-випадки">7. Особливі випадки</h2>
+<p>Не кожна ЗЛП має єдиний оптимальний план. На рисунку 2 показано три особливі випадки.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Особливі випадки: а) альтернативний оптимум; б) необмежена цільова функція; в) несумісна система обмежень" decoding="async" loading="lazy" src="files/811286/fig2.svg" style="width:100.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Особливі випадки: а) альтернативний оптимум; б) необмежена цільова функція; в) несумісна система обмежень</em></p>
+<p><strong>7.1. Альтернативний оптимум.</strong> Якщо лінія рівня паралельна стороні допустимої області, в останній точці дотику вона збігається з усією стороною, і оптимальних планів безліч. Наприклад, якщо прибуток від обох виробів однаковий, <img alt="Z = 40x_1 + 40x_2" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f540b33ca11.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>, лінії рівня паралельні прямій II. Тоді <img alt="Z_{\max} = 1200" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fecfdb41944.svg" style="height:1.902ex;vertical-align:-0.357ex;"/> досягається і у вершині <img alt="B(12;\,18)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fcdc8f58b9d.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, і у вершині <img alt="C(22{,}5;\,7{,}5)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f19d6bbbfa2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, і в усіх точках відрізка <img alt="BC" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/faded6d91eb.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>. На практиці це свобода вибору: можна обрати план, зручніший за іншими, неформалізованими критеріями.</p>
+<p><strong>7.2. Необмежена цільова функція.</strong> Якщо допустима область необмежена в напрямку градієнта, лінію рівня можна пересувати нескінченно, і <img alt="Z" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f53e06b9fcc.svg" style="height:1.545ex;vertical-align:0ex;"/> зростає необмежено. Задача не має розв’язку. Економічно це майже завжди означає <strong>помилку в моделі</strong>: пропущено обмеження на якийсь ресурс.</p>
+<p><strong>7.3. Несумісна система обмежень.</strong> Якщо півплощини не мають спільних точок, допустима область порожня, і допустимого плану не існує. Наприклад, обмеження <img alt="x_1 + x_2 \le 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f448a9f0e85.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> і <img alt="x_1 + x_2 \ge 5" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fe32f7dd6dc.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> суперечать одне одному. Економічно: вимоги до плану неможливо виконати одночасно.</p>
+<p><strong>7.4. Задача на мінімум.</strong> Якщо цільова функція — витрати, лінію рівня пересувають <strong>проти</strong> градієнта, і оптимумом є перша точка дотику з допустимою областю.</p>
+<p><strong>7.5. Обмеження, паралельні осям.</strong> Нерівність з однією змінною, наприклад <img alt="2x_1 \le 200" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f2e731b007d.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>, задає пряму, паралельну осі <img alt="x_2" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f23b20b0444.svg" style="height:1.339ex;vertical-align:-0.339ex;"/>. Саме таке обмеження (сировина IV) трапляється у варіантах практичної роботи #01.</p>
+<p><strong>7.6. Надлишкові обмеження.</strong> Обмеження надлишкове, якщо його пряма взагалі не межує з допустимою областю: вона проходить повністю поза нею, і якщо це обмеження вилучити, допустима область не зміниться. Його все одно треба побудувати на рисунку, щоб переконатися в надлишковості. Економічно це означає, що такого ресурсу вистачає з великим запасом за будь-якого допустимого плану, тож він ніколи не стане «вузьким місцем» і його тіньова ціна дорівнює нулю. Надлишкове обмеження завжди неактивне, але не навпаки: неактивне в оптимумі обмеження може межувати з допустимою областю, як сировина I в наскрізному прикладі (сторона CD). У варіантах практичної роботи #01 у кожному варіанті є надлишкові обмеження.</p>
+<h2 id="розвязання-засобами-ms-excel">8. Розв’язання засобами MS Excel</h2>
+<p>Графічний метод наочний, але придатний лише для двох змінних. Для реальних задач використовують програмні засоби. У MS Excel це надбудова <strong>«Пошук розв’язання»</strong> (англ. Solver Add-In). Після її підключення на вкладці <em>Дані</em> в групі <em>Аналіз</em> з’являється кнопка <strong>«Розв’язувач»</strong>, якою надбудову запускають. У посібниках трапляються й неофіційні назви «Пошук розв’язку» та «Пошук рішень» (калька з російського «Поиск решения»).</p>
+<p><strong>Підключення.</strong> <em>Файл → Параметри → Надбудови → Керування: Надбудови Excel → Перейти</em> → позначити «Пошук розв’язання» (Solver Add-In) → <em>OK</em>. Після цього на вкладці <em>Дані</em>, у групі <em>Аналіз</em>, з’являється кнопка «Розв’язувач».</p>
+<p><strong>Алгоритм.</strong> Для наскрізного прикладу:</p>
+<ol type="1">
+<li>Відвести клітинки під змінні <img alt="x_1" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fcf966ea97a.svg" style="height:1.339ex;vertical-align:-0.339ex;"/>, <img alt="x_2" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f23b20b0444.svg" style="height:1.339ex;vertical-align:-0.339ex;"/> (наприклад, B2 і C2) і залишити їх порожніми.</li>
+<li>Записати коефіцієнти моделі: прибуток, норми витрат і запаси, як у таблиці розділу 3.2.</li>
+<li>У клітинці цільової функції записати формулу прибутку, наприклад <code>=30*B2+40*C2</code>.</li>
+<li>Для кожного обмеження записати формулу витрати ресурсу, наприклад <code>=12*B2+4*C2</code> для сировини I.</li>
+<li>Натиснути кнопку «Розв’язувач» (вкладка <em>Дані</em>): указати клітинку цільової функції й напрямок «Максимум», клітинки змінних, обмеження (витрата ≤ запас), позначити прапорець невід’ємності змінних (англ. «Make Unconstrained Variables Non-Negative»).</li>
+<li>Обрати метод розв’язування для лінійних задач — <strong>симплекс-метод</strong> (англ. «Simplex LP») — і запустити розв’язання.</li>
+</ol>
+<p>Результат має збігтися з графічним: <img alt="x_1 = 12" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fc72acbfc5d.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>, <img alt="x_2 = 18" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/fb3e9b796c0.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>, <img alt="Z = 1080" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f7a16818f50.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>. Після розв’язання надбудова пропонує звіти. У <strong>звіті про стійкість</strong> (англ. Sensitivity Report) наведено тіньові ціни ресурсів (0; 6,67; 1,11) — ті самі, що ми обчислили в розділі 6.2.</p>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>Не та півплощина.</strong> Півплощину визначають підстановкою контрольної точки, а не «на око». Для нерівності «≥» допустима часто протилежна від початку координат.</li>
+<li><strong>Координати вершини з рисунка.</strong> Рисунок лише показує, які прямі перетинаються; координати обчислюють, розв’язуючи систему рівнянь.</li>
+<li><strong>Плутанина з напрямком руху.</strong> У задачі на максимум лінію рівня рухають за градієнтом, на мінімум — проти.</li>
+<li><strong>Градієнт і лінія рівня.</strong> Градієнт <img alt="(c_1;\,c_2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811286/f5c6c1c5dff.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> перпендикулярний до лінії рівня, а не паралельний їй.</li>
+<li><strong>Забуті умови невід’ємності в «Пошуку розв’язання».</strong> Без прапорця невід’ємності змінних розв’язок може містити від’ємний випуск.</li>
+<li><strong>Нелінійний метод розв’язування.</strong> Для ЗЛП потрібен симплекс-метод (Simplex LP); нелінійний метод (GRG Nonlinear) шукає локальний оптимум і подає тіньові ціни в іншому вигляді.</li>
+<li><strong>Залишок ≠ тіньова ціна.</strong> Якщо ресурсу залишилося багато, його тіньова ціна нульова, а не велика.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Задача лінійного програмування — базова модель оптимального використання обмежених ресурсів: мета й обмеження описуються лінійними залежностями, а оптимум, якщо існує, досягається у вершині опуклої допустимої області. Графічний метод робить цю ідею наочною для двох змінних, а надбудова «Пошук розв’язання» дозволяє розв’язувати задачі будь-якого розміру. На наскрізному прикладі оптимальний план (12; 18) дає прибуток 1080, при цьому 84 одиниці сировини I лишаються невикористаними, а найціннішим ресурсом виявляється сировина II з тіньовою ціною 20/3. Двоїстість, що стоїть за тіньовими цінами, пов’язує цю тему з методом потенціалів транспортної задачі та з теорією матричних ігор.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Поясніть зміст цільової функції, обмежень і умов невід’ємності в моделі задачі оптимального планування виробництва.</li>
+<li>Чому оптимальний план задачі лінійного програмування досягається у вершині допустимої області?</li>
+<li>Опишіть алгоритм графічного методу. Як визначити напрямок руху лінії рівня в задачі на максимум і на мінімум?</li>
+<li>Які особливі випадки можливі під час розв’язання задачі лінійного програмування і як їх розпізнати на рисунку?</li>
+<li>Що показують залишок ресурсу й тіньова ціна і як тіньові ціни пов’язані з двоїстою задачею?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Задача лінійного програмування</strong> — задача пошуку екстремуму лінійної функції за лінійних обмежень.</li>
+<li><strong>Допустима область</strong> — множина всіх планів, що задовольняють обмеження задачі.</li>
+<li><strong>Оптимальний план</strong> — допустимий план, за якого цільова функція досягає найбільшого або найменшого значення.</li>
+<li><strong>Кутова точка</strong> — вершина допустимої області; оптимум, якщо існує, досягається хоча б в одній із них.</li>
+<li><strong>Лінія рівня</strong> — пряма, на якій цільова функція має стале значення.</li>
+<li><strong>Градієнт</strong> — вектор коефіцієнтів цільової функції, що вказує напрямок її найшвидшого зростання.</li>
+<li><strong>Тіньова ціна</strong> — приріст оптимального значення цільової функції за збільшення запасу ресурсу на одиницю.</li>
+<li><strong>Двоїста задача</strong> — задача, побудована за даними прямої, змінними якої є тіньові ціни ресурсів.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0.</li>
+<li>Кузьмичов А. І. Оптимізаційні методи і моделі : моделювання засобами MS Excel : навч. посіб. Київ : Ліра-К, 2021. 214 с. ISBN 978-617-520-758-1.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="systema-otsiniuvannia.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Система оцінювання</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-01-optymalna-vyrobnycha-prohrama.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #01. Оптимальна виробнича програма</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811287/EPV-01-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #01. Оптимізація виробничої програми (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>240 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811288/EPV-01-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #01. Оптимізація виробничої програми</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>270 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-01-optymalna-vyrobnycha-prohrama.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #01. Оптимальна виробнича програма</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-01.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #01</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

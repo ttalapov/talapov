@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #05. Метод варіювання зваженої суми критеріїв (лінійна згортка) — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #05. Метод варіювання зваженої суми критеріїв (лінійна згортка) Мета і завданн…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s06" class="hover:text-accent">Тема #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/134/TIPR-05-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-05.-метод-варіювання-зваженої-суми-критеріїв-лінійна-згортка">Тема #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із методом лінійної згортки критеріїв як способом звести багатокритеріальний вибір до одного числового показника — функції цінності, з нормалізацією різнорідних показників та обмеженнями методу; навчити нормалізувати показники з урахуванням напрямку критерію, обчислювати функцію цінності, досліджувати чутливість результату до вагових коефіцієнтів і розпізнавати ситуації, у яких метод дає хибний результат.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: формулу функції цінності й умови на вагові коефіцієнти, формули нормалізації для критеріїв прямої та зворотної залежності, спосіб оцінювання якісних критеріїв, постулат компенсованості, зв’язок методу з множиною Еджворта–Парето й залежність результату від набору альтернатив; <strong>вміти</strong>: будувати таблицю показників, нормалізувати її, обчислювати функцію цінності та впорядковувати альтернативи, варіювати вагові коефіцієнти й визначати, за яких ваг змінюється найкраща альтернатива.</p>
+<hr/>
+<h2 id="вступ-одне-число-замість-багатьох">1. Вступ: одне число замість багатьох</h2>
+<p>У попередніх темах ми або лише відкидали явно гірші альтернативи (Тема #03), або порівнювали критерії по черзі, не зіставляючи їх між собою (Тема #04). Метод зваженої суми робить інше: він <strong>зводить усі критерії до одного числа</strong>, додаючи оцінки за критеріями з вагами, що відображають їхню важливість. Після цього найкраща альтернатива — та, що має найбільше число.</p>
+<p>Ідея дуже давня. У 1772 році Бенджамін Франклін у листі до Джозефа Прістлі описав свою «моральну алгебру»: записати аргументи «за» і «проти» у дві колонки, оцінити вагу кожного, взаємно викреслити рівноцінні й подивитися, яка колонка переважує. Сучасний метод формалізує цю інтуїцію: кожен критерій отримує числову оцінку й ваговий коефіцієнт, і все зводиться до суми добутків. У літературі його також називають методом простого адитивного зважування або лінійною згорткою критеріїв.</p>
+<p>Метод зваженої суми — чи не найпоширеніший спосіб багатокритеріального вибору в ІТ:</p>
+<ul>
+<li><strong>вибір технологій і постачальників</strong>: фреймворку, СУБД, хмарного провайдера — за зваженими оцінками продуктивності, вартості, підтримки, безпеки («матриця рішень»);</li>
+<li><strong>пріоритизація завдань</strong> у розробленні продукту: кожна функція отримує оцінки за цінністю для користувача, трудомісткістю, ризиком, а пріоритет — зважена сума;</li>
+<li><strong>скорингові моделі</strong>: кредитний скоринг, оцінка ризику, ранжування кандидатів — лінійна комбінація ознак із вагами;</li>
+<li><strong>ранжування результатів пошуку й рекомендацій</strong>, де підсумкова оцінка часто є зваженою сумою кількох показників релевантності.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Альтернатива</strong> <img alt="a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f82ae23485b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/>, <img alt="i = \overline{1,n}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f6ba6db1eba.svg" style="height:2.663ex;vertical-align:-0.439ex;"/> — один із варіантів вибору (ноутбук, технологія, постачальник).</p>
+<p><strong>Критерій</strong> — ознака, за якою оцінюють альтернативи. Критеріїв <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/>, їх нумерують <img alt="j = \overline{1,m}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f1fd79a2b09.svg" style="height:2.686ex;vertical-align:-0.462ex;"/>.</p>
+<p><strong>Показник</strong> <img alt="x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f5473fad754.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> — числова оцінка альтернативи <img alt="a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f82ae23485b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/> за критерієм <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/> у власних одиницях критерію (гривні, гігабайти, кілограми, бали).</p>
+<p><strong>Ваговий коефіцієнт</strong> (вага) <img alt="\omega_j" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f03428cdd82.svg" style="height:1.668ex;vertical-align:-0.666ex;"/> — число, що виражає важливість критерію <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/> для особи, яка приймає рішення. Ваги додатні, а їхня сума дорівнює одиниці.</p>
+<p><strong>Функція цінності</strong> (лінійна згортка) <img alt="v_i" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fdccffaafa1.svg" style="height:1.359ex;vertical-align:-0.357ex;"/> — зважена сума оцінок альтернативи <img alt="a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f82ae23485b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/> за всіма критеріями. Найкраща альтернатива — з найбільшим значенням функції цінності.</p>
+<p><strong>Нормалізація</strong> — перетворення показників різних критеріїв до єдиної безрозмірної шкали, як правило від 0 (найгірше значення серед альтернатив) до 1 (найкраще).</p>
+<p><strong>Пряма залежність</strong> — критерій, за яким більше значення краще (обсяг пам’яті, продуктивність). <strong>Зворотна залежність</strong> — критерій, за яким краще менше значення (ціна для покупця, вага ноутбука).</p>
+<p><strong>Бальна оцінка якісного критерію</strong> — число (у цій темі від 0 до 100), яке особа, яка приймає рішення, ставить у відповідність кожному нечисловому значенню критерію («SSD» — 100, «HDD» — 0). Сукупність таких оцінок — <strong>таблиця переваг</strong>.</p>
+<p><strong>Постулат компенсованості</strong> — припущення, що низьку оцінку за одним критерієм можна компенсувати високою оцінкою за іншим. Саме на ньому ґрунтується метод.</p>
+<p><strong>Аналіз чутливості</strong> (варіювання ваг) — дослідження того, як змінюється найкраща альтернатива, якщо змінювати вагові коефіцієнти.</p>
+<h2 id="постановка-задачі">3. Постановка задачі</h2>
+<h3 id="функція-цінності">3.1. Функція цінності</h3>
+<p>Нехай задано множину альтернатив <img alt="A = \{a_1, a_2, \dots, a_n\}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fe53f417e10.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, показники <img alt="x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f5473fad754.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> і вагові коефіцієнти <img alt="\omega_1, \dots, \omega_m" class="lecture-formula" decoding="async" loading="lazy" src="files/133/ffb8932523a.svg" style="height:1.441ex;vertical-align:-0.439ex;"/>. Потрібно обрати альтернативу, що максимізує функцію цінності:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="v_i = \sum_{j=1}^{m} \omega_j x_{ij} \to \max, \qquad \sum_{j=1}^{m} \omega_j = 1, \qquad \omega_j &gt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f7dbfa57bcd.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<p>Сенс кожного елемента: ваги визначають, наскільки кожен критерій впливає на підсумок; умова суми ваг робить значення <img alt="v_i" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fdccffaafa1.svg" style="height:1.359ex;vertical-align:-0.357ex;"/> порівнянними між собою й не змінює результату вибору (помноживши всі ваги на одне число, отримаємо той самий порядок альтернатив), тож важливі лише <strong>співвідношення</strong> ваг.</p>
+<h3 id="проблема-різнорідних-шкал">3.2. Проблема різнорідних шкал</h3>
+<p>Формула працює лише тоді, коли показники мають співмірні шкали. <strong>Приклад.</strong> Ноутбук обирають за двома критеріями: обсяг зовнішньої пам’яті (<img alt="\omega_1 = 0{,}1" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f01858cfee0.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>) і обсяг внутрішньої пам’яті (<img alt="\omega_2 = 0{,}9" class="lecture-formula" decoding="async" loading="lazy" src="files/133/ffaf6368aaf.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>) — тобто внутрішня пам’ять для покупця значно важливіша. Альтернативи: <img alt="a_1" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fffba00dfc9.svg" style="height:1.337ex;vertical-align:-0.339ex;"/> (500; 32), <img alt="a_2" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f23e3f66051.svg" style="height:1.337ex;vertical-align:-0.339ex;"/> (1000; 16), <img alt="a_3" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fd0ae372eeb.svg" style="height:1.372ex;vertical-align:-0.375ex;"/> (1000; 32), <img alt="a_4" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fbf158c85fd.svg" style="height:1.337ex;vertical-align:-0.339ex;"/> (1500; 2) гігабайт. Без нормалізації:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="v_1 = 0{,}1\cdot500 + 0{,}9\cdot32 = 78{,}8; \quad v_2 = 114{,}4; \quad v_3 = 128{,}8; \quad v_4 = 0{,}1\cdot1500 + 0{,}9\cdot2 = 151{,}8" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f1cf98af307.svg" style="height:1.971ex;vertical-align:-0.439ex;"/></span></p>
+<p>Формально найкраща — <img alt="a_4" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fbf158c85fd.svg" style="height:1.337ex;vertical-align:-0.339ex;"/>, хоча в неї лише 2 Гб внутрішньої пам’яті, найважливішої для покупця. Причина: великі абсолютні значення зовнішньої пам’яті «переважили» малий ваговий коефіцієнт. <strong>Вага не виправляє масштаб</strong>: критерій, виміряний у тисячах, завжди переважить критерій, виміряний в одиницях. Після нормалізації (розділ 5.1) результат такий: <img alt="v = (0{,}90;\; 0{,}47;\; 0{,}95;\; 0{,}10)" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f4149408790.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, і найкращою стає <img alt="a_3" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fd0ae372eeb.svg" style="height:1.372ex;vertical-align:-0.375ex;"/> — саме та, яку й очікував покупець.</p>
+<h3 id="наскрізний-приклад">3.3. Наскрізний приклад</h3>
+<p>Покупець обирає ноутбук серед п’яти за вісьмома критеріями, як у лабораторній роботі #05:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ноутбук</th>
+<th>Виробник</th>
+<th>Тип пам’яті</th>
+<th>Пам’ять зовн.</th>
+<th>Пам’ять внутр.</th>
+<th>Діагональ</th>
+<th>Вага</th>
+<th>ОС</th>
+<th>Ціна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td>Lenovo</td>
+<td>SSD</td>
+<td>512 Гб</td>
+<td>8 Гб</td>
+<td>15,6’’</td>
+<td>1,7 кг</td>
+<td>Windows 11 Home</td>
+<td>22 499,00 грн</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>Acer</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>16 Гб</td>
+<td>14,0’’</td>
+<td>1,4 кг</td>
+<td>Linux Mint</td>
+<td>21 499,00 грн</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td>HP</td>
+<td>HDD</td>
+<td>1 000 Гб</td>
+<td>8 Гб</td>
+<td>17,3’’</td>
+<td>2,5 кг</td>
+<td>DOS</td>
+<td>15 999,00 грн</td>
+</tr>
+<tr class="even">
+<td>L4</td>
+<td>Apple</td>
+<td>SSD</td>
+<td>256 Гб</td>
+<td>8 Гб</td>
+<td>13,3’’</td>
+<td>1,24 кг</td>
+<td>macOS</td>
+<td>42 999,00 грн</td>
+</tr>
+<tr class="odd">
+<td>L5</td>
+<td>Asus</td>
+<td>eMMC</td>
+<td>128 Гб</td>
+<td>4 Гб</td>
+<td>11,6’’</td>
+<td>1,1 кг</td>
+<td>Windows 11 Home</td>
+<td>9 999,00 грн</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вагові коефіцієнти й напрямки критеріїв:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Критерій j</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ваговий коефіцієнт ωⱼ</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,2</td>
+<td>0,05</td>
+<td>0,1</td>
+<td>0,05</td>
+<td>0,3</td>
+</tr>
+<tr class="even">
+<td>Напрямок</td>
+<td>пряма</td>
+<td>пряма</td>
+<td>пряма</td>
+<td>пряма</td>
+<td>пряма</td>
+<td>зворотна</td>
+<td>пряма</td>
+<td>зворотна</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для якісних критеріїв (виробник, тип пам’яті, операційна система) використано таблицю переваг лабораторної роботи #05 (спільну для варіантів 16–50): Apple — 100, Dell — 60, Asus і HP — 50, Acer — 45, Lenovo — 40, Prestigio — 30; SSD — 100, eMMC — 50, HDD — 0; macOS — 100, Windows 11 Home — 95, Windows 10 Home — 90, Linux Mint — 60, Endless — 50, DOS — 0.</p>
+<p>Діагональ тут вважаємо критерієм прямої залежності: більший екран зручніший для роботи. Зверніть увагу: це <strong>рішення покупця</strong>, а не властивість ноутбука. Для того, хто цінує мобільність, менший екран кращий, і напрямок був би зворотним (розділ 6.2).</p>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Нормалізовані показники й функція цінності лежать між 0 і 1.</strong> Якщо всі <img alt="p_{ij} \in [0; 1]" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f806aca24b0.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>, а сума ваг дорівнює одиниці, то й <img alt="v_i \in [0; 1]" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f5cf1ca2473.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Альтернатива з <img alt="v = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f0acf8f9593.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> була б найкращою за всіма критеріями одночасно, з <img alt="v = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f94fd776fad.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> — найгіршою за всіма.</p>
+<p><strong>2. Найкраща за зваженою сумою альтернатива належить множині Еджворта–Парето.</strong> Чому: якби її домінувала інша альтернатива, та мала б не менші нормалізовані оцінки за всіма критеріями й більшу хоча б за одним, а з додатними вагами — більше значення <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>. Отже, зважена сума ніколи не обере доміновану альтернативу (Тема #03).</p>
+<p><strong>3. Але не кожну недоміновану альтернативу можна обрати зваженою сумою.</strong> Варіюючи ваги, отримуємо лише ті точки фронту Парето, що лежать на його «опуклій» частині. Для прикладу хмарних конфігурацій з Теми #03 зважена сума нормалізованих ціни й продуктивності обирає V6 за ваги ціни від 0 до 0,32, V4 — від 0,32 до 0,59, V2 — від 0,59 до 0,66 і V1 — від 0,66 до 1. Конфігурацію <strong>V8</strong>, хоча вона недомінована, <strong>не обирає жодний набір ваг</strong>: вона лежить у «западині» фронту. Про це варто пам’ятати: метод може систематично «не бачити» компромісних рішень.</p>
+<p><strong>4. Постулат компенсованості і коефіцієнт заміщення.</strong> Втрата <img alt="\Delta p" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fc44a61a6ed.svg" style="height:2.059ex;vertical-align:-0.439ex;"/> за критерієм <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/> компенсується приростом <img alt="\Delta p \cdot \omega_j / \omega_k" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f1a58722368.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> за критерієм <img alt="k" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f0d0f5e2c9c.svg" style="height:1.595ex;vertical-align:-0.025ex;"/>. Відношення ваг <img alt="\omega_j/\omega_k" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f3ceb593357.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> — це «курс обміну» між критеріями, однаковий за будь-яких значень. Якщо для особи, яка приймає рішення, провал за якимось критерієм неприйнятний за будь-яких інших переваг (скажімо, ноутбук важчий за 3 кг не підходить узагалі), лінійна згортка неадекватна (розділ 6.5).</p>
+<p><strong>5. Результат залежить від набору альтернатив.</strong> Нормалізація використовує мінімум і максимум серед наявних альтернатив, тож додавання чи вилучення альтернативи змінює нормалізовані оцінки всіх інших і може змінити порядок між ними (розділ 6.4).</p>
+<h2 id="метод-зваженої-суми">5. Метод зваженої суми</h2>
+<h3 id="нормалізація">5.1. Нормалізація</h3>
+<p>Для кожного критерію <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/> знаходять <img alt="x_{\max j} = \max_i x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f0750d2e3ca.svg" style="height:1.985ex;vertical-align:-0.666ex;"/> і <img alt="x_{\min j} = \min_i x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fd91a51b55b.svg" style="height:2.179ex;vertical-align:-0.666ex;"/>. Для критерію <strong>прямої</strong> залежності («більше — краще»):</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="p_{ij} = \frac{x_{ij} - x_{\min j}}{x_{\max j} - x_{\min j}}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fdd4af3c4cf.svg" style="height:5.243ex;vertical-align:-2.218ex;"/></span></p>
+<p>Для критерію <strong>зворотної</strong> залежності («менше — краще»):</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="p_{ij} = \frac{x_{\max j} - x_{ij}}{x_{\max j} - x_{\min j}}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f390faee057.svg" style="height:5.243ex;vertical-align:-2.218ex;"/></span></p>
+<p>В обох випадках найкраща альтернатива за критерієм отримує 1, найгірша — 0. <strong>Приклад.</strong> Ціни чотирьох товарів: 1000, 2000, 5000 і 6000 грн. Формула прямої залежності дає 0; 0,2; 0,8; 1 — найдорожчий товар отримує найвищу оцінку, що абсурдно для покупця («купити найдорожче»). Формула зворотної залежності дає 1; 0,8; 0,2; 0 — найдешевший найкращий, як і має бути для покупця. Для продавця, навпаки, правильна перша формула. Отже, <strong>напрямок критерію визначає не сам критерій, а мета особи, яка приймає рішення</strong>.</p>
+<h3 id="алгоритм">5.2. Алгоритм</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Для кожного якісного критерію замінити значення бальними оцінками з таблиці переваг.</li>
+<li>Записати таблицю показників <img alt="x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f5473fad754.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> (числа без одиниць вимірювання).</li>
+<li>Для кожного критерію визначити напрямок (пряма чи зворотна залежність) і знайти <img alt="x_{\min j}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fcc21cfd2d5.svg" style="height:1.666ex;vertical-align:-0.666ex;"/>, <img alt="x_{\max j}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f518f452ea7.svg" style="height:1.666ex;vertical-align:-0.666ex;"/>.</li>
+<li>Обчислити нормалізовані показники <img alt="p_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f5220acabb4.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> за відповідною формулою.</li>
+<li>Перевірити, що сума вагових коефіцієнтів дорівнює одиниці.</li>
+<li>Обчислити <img alt="v_i = \sum_j \omega_j p_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fb1c558b7db.svg" style="height:2.669ex;vertical-align:-0.972ex;"/> для кожної альтернативи й упорядкувати альтернативи за спаданням <img alt="v_i" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fdccffaafa1.svg" style="height:1.359ex;vertical-align:-0.357ex;"/>.</li>
+<li>Дослідити чутливість: чи зміниться найкраща альтернатива за помірної зміни ваг (розділ 5.4).</li>
+</ol>
+<h3 id="приклад">5.3. Приклад</h3>
+<p><strong>Приклад.</strong> Кроки 1–2: показники після заміни якісних значень бальними оцінками (пам’ять — у гігабайтах, діагональ — у дюймах, вага — у кілограмах, ціна — у гривнях):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Ноутбук</th>
+<th>x₁</th>
+<th>x₂</th>
+<th>x₃</th>
+<th>x₄</th>
+<th>x₅</th>
+<th>x₆</th>
+<th>x₇</th>
+<th>x₈</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td>40</td>
+<td>100</td>
+<td>512</td>
+<td>8</td>
+<td>15,6</td>
+<td>1,7</td>
+<td>95</td>
+<td>22499</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>45</td>
+<td>100</td>
+<td>256</td>
+<td>16</td>
+<td>14</td>
+<td>1,4</td>
+<td>60</td>
+<td>21499</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td>50</td>
+<td>0</td>
+<td>1000</td>
+<td>8</td>
+<td>17,3</td>
+<td>2,5</td>
+<td>0</td>
+<td>15999</td>
+</tr>
+<tr class="even">
+<td>L4</td>
+<td>100</td>
+<td>100</td>
+<td>256</td>
+<td>8</td>
+<td>13,3</td>
+<td>1,24</td>
+<td>100</td>
+<td>42999</td>
+</tr>
+<tr class="odd">
+<td>L5</td>
+<td>50</td>
+<td>50</td>
+<td>128</td>
+<td>4</td>
+<td>11,6</td>
+<td>1,1</td>
+<td>95</td>
+<td>9999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Крок 3: мінімуми й максимуми за критеріями:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>x₁</th>
+<th>x₂</th>
+<th>x₃</th>
+<th>x₄</th>
+<th>x₅</th>
+<th>x₆</th>
+<th>x₇</th>
+<th>x₈</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>min</td>
+<td>40</td>
+<td>0</td>
+<td>128</td>
+<td>4</td>
+<td>11,6</td>
+<td>1,1</td>
+<td>0</td>
+<td>9999</td>
+</tr>
+<tr class="even">
+<td>max</td>
+<td>100</td>
+<td>100</td>
+<td>1000</td>
+<td>16</td>
+<td>17,3</td>
+<td>2,5</td>
+<td>100</td>
+<td>42999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Крок 4–6: нормалізовані показники (округлено до тисячних) і функція цінності:</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+<col style="width: 9%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ноутбук</th>
+<th>p₁</th>
+<th>p₂</th>
+<th>p₃</th>
+<th>p₄</th>
+<th>p₅</th>
+<th>p₆</th>
+<th>p₇</th>
+<th>p₈</th>
+<th>v</th>
+<th>Місце</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td>0,000</td>
+<td>1,000</td>
+<td>0,440</td>
+<td>0,333</td>
+<td>0,702</td>
+<td>0,571</td>
+<td>0,950</td>
+<td>0,621</td>
+<td><strong>0,5368</strong></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>0,083</td>
+<td>1,000</td>
+<td>0,147</td>
+<td>1,000</td>
+<td>0,421</td>
+<td>0,786</td>
+<td>0,600</td>
+<td>0,651</td>
+<td><strong>0,6481</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td>0,167</td>
+<td>0,000</td>
+<td>1,000</td>
+<td>0,333</td>
+<td>1,000</td>
+<td>0,000</td>
+<td>0,000</td>
+<td>0,818</td>
+<td><strong>0,4788</strong></td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>L4</td>
+<td>1,000</td>
+<td>1,000</td>
+<td>0,147</td>
+<td>0,333</td>
+<td>0,298</td>
+<td>0,900</td>
+<td>1,000</td>
+<td>0,000</td>
+<td><strong>0,4363</strong></td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>L5</td>
+<td>0,167</td>
+<td>0,500</td>
+<td>0,000</td>
+<td>0,000</td>
+<td>0,000</td>
+<td>1,000</td>
+<td>0,950</td>
+<td>1,000</td>
+<td><strong>0,5142</strong></td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для перевірки обчислимо функцію цінності для L2 вручну:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{aligned} v_2 &amp;= 0{,}1 \cdot 0{,}083 + 0{,}1 \cdot 1{,}000 + 0{,}1 \cdot 0{,}147 + 0{,}2 \cdot 1{,}000 \\ &amp;\quad + 0{,}05 \cdot 0{,}421 + 0{,}1 \cdot 0{,}786 + 0{,}05 \cdot 0{,}600 + 0{,}3 \cdot 0{,}651 \\ &amp;\approx 0{,}648 \end{aligned}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fc3cf6d169d.svg" style="height:8.145ex;vertical-align:-3.507ex;"/></span></p>
+<p>Отже, порядок альтернатив: L2 (0,648) &gt; L1 (0,537) &gt; L5 (0,514) &gt; L3 (0,479) &gt; L4 (0,436). Найкращий — <strong>L2</strong> (Acer): він не найдешевший і не найпотужніший, але має найбільшу внутрішню пам’ять, SSD, невелику вагу й помірну ціну — тобто найкращий <strong>компроміс</strong> за заданих ваг.</p>
+<h3 id="варіювання-ваг-аналіз-чутливості">5.4. Варіювання ваг (аналіз чутливості)</h3>
+<p>Ваги — найсуб’єктивніша частина методу, тому результат завжди перевіряють на стійкість. Змінимо вагу ціни <img alt="\omega_8" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f298aac1d12.svg" style="height:1.377ex;vertical-align:-0.375ex;"/>, пропорційно перерахувавши інші ваги, щоб сума лишалася одиничною:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Вага ціни ω₈</th>
+<th>0,1</th>
+<th>0,2</th>
+<th>0,3</th>
+<th>0,4</th>
+<th>0,5</th>
+<th>0,6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Переможець</td>
+<td>L2</td>
+<td>L2</td>
+<td>L2</td>
+<td>L2</td>
+<td>L5</td>
+<td>L5</td>
+</tr>
+</tbody>
+</table></div>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Функція цінності п’яти ноутбуків залежно від ваги критерію «ціна»" decoding="async" loading="lazy" src="files/133/fig1.svg" style="width:82.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Функція цінності п’яти ноутбуків залежно від ваги критерію «ціна»</em></p>
+<p>Кожна лінія на рисунку — функція цінності одного ноутбука; вона лінійно залежить від ваги ціни. Лінії L2 і L5 перетинаються приблизно за <img alt="\omega_8 \approx 0{,}49" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f26b4a32ad0.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>: доки ціна важить менше, найкращий — L2, коли більше, — найдешевший L5. Для базової ваги 0,3 запас стійкості великий: вагу ціни можна збільшити майже на 0,2, і вибір не зміниться. Якщо ж базова вага лежить поруч із точкою перетину, результат ненадійний, і вибір варто обговорити з особою, яка приймає рішення. Саме в цьому полягає «варіювання» у назві методу: не одне обчислення, а дослідження, як вибір залежить від ваг.</p>
+<h3 id="перевірка-результату">5.5. Перевірка результату</h3>
+<ol type="1">
+<li><strong>Сума ваг дорівнює одиниці</strong>, усі ваги додатні.</li>
+<li><strong>Для кожного критерію правильно обрано формулу</strong> нормалізації: для ціни й ваги — зворотну, для решти критеріїв лабораторної — пряму.</li>
+<li><strong>За кожним критерієм є 1 і 0</strong>: найкраща альтернатива за критерієм має <img alt="p = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fe9d1ca7fb1.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>, найгірша — <img alt="p = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f921938223e.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>. Якщо це не так, помилка в мінімумі, максимумі чи формулі.</li>
+<li><strong>Функцію цінності перевірено вручну</strong> хоча б для однієї альтернативи, як для L2 вище.</li>
+<li><strong>Обчислення з точністю щонайменше до чотирьох знаків</strong>, якщо значення функції цінності двох найкращих альтернатив близькі.</li>
+</ol>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Сталий критерій.</strong> Якщо всі альтернативи мають однакове значення критерію, <img alt="x_{\max j} = x_{\min j}" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f02713821b8.svg" style="height:1.985ex;vertical-align:-0.666ex;"/>, і формула нормалізації дає ділення на нуль. Такий критерій нічого не розрізняє, тому його вилучають із розрахунку (або ставлять усім <img alt="p_{ij} = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fb4033e1205.svg" style="height:2.173ex;vertical-align:-0.666ex;"/>, що не змінює порядку). У варіантах лабораторної роботи #05 сталих критеріїв немає.</p>
+<p><strong>6.2. Неоднозначний напрямок критерію.</strong> Для діагоналі екрана напрямок залежить від покупця. Якщо в наскрізному прикладі вважати менший екран кращим, переможець лишається L2, але друге місце переходить від L1 до L5. У лабораторній роботі #05 зміна напрямку діагоналі змінює переможця у варіантах 3, 4, 8, 9, 10, 11, 21, 24, 25, 26, 28, 30, 32, 36, 47, 49, 50, тому для лабораторної напрямок зафіксовано: <strong>більша діагональ — краще</strong>.</p>
+<p><strong>6.3. Майже рівні значення функції цінності.</strong> Якщо <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> двох найкращих альтернатив різняться менше ніж на 0,01, результат чутливий до округлення й до найменшої зміни ваг. Обчислення ведуть з точністю щонайменше до чотирьох знаків і у висновку зазначають, що перевага мінімальна. У лабораторній роботі #05 це стосується варіантів 3, 9, 11, 15, 22, 34, 40.</p>
+<p><strong>6.4. Зміна рангів після додавання альтернативи.</strong> Додамо до наскрізного прикладу шостий ноутбук L6 (Prestigio, SSD, 2000 Гб, 16 Гб, 13,3’’, 2,0 кг, Endless, 54999 грн). Він дорогий і сам не перемагає, але розширює діапазон ціни й пам’яті, тож змінюються нормалізовані оцінки всіх інших. У результаті L3 і L4 міняються місцями: було <img alt="v_{3} = 0{,}479 &gt; v_{4} = 0{,}436" class="lecture-formula" decoding="async" loading="lazy" src="files/133/fc6326320b2.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>, стало <img alt="0{,}452 &lt; 0{,}508" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f773bc8c1d2.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>. Порядок між двома альтернативами змінився через третю, «сторонню». Це відома вада нормалізації за мінімумом і максимумом; тому набір альтернатив фіксують до розрахунку.</p>
+<p><strong>6.5. Порушення постулату компенсованості.</strong> Якщо для покупця існують <strong>неприйнятні</strong> значення (вага понад 3 кг, пам’ять менше 8 Гб), зважена сума може обрати альтернативу з таким значенням, компенсувавши його перевагами за іншими критеріями. Тоді спершу <strong>відсікають</strong> неприйнятні альтернативи за обмеженнями, а зважену суму застосовують до решти.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Зважена сума без нормалізації.</strong> Критерії в різних одиницях додавати не можна: вирішить критерій із найбільшими числами (розділ 3.2).</li>
+<li><strong>Неправильна формула для зворотного критерію.</strong> Формула прямої залежності для ціни робить найдорожчу альтернативу найкращою.</li>
+<li><strong>Сума ваг не дорівнює одиниці.</strong> Перевіряти перед обчисленням; помилка часто виникає під час перенесення ваг.</li>
+<li><strong>Бальні оцінки якісних критеріїв не нормалізовано</strong> або взято з таблиці переваг іншого варіанта. У лабораторній варіанти 1–15 мають власні таблиці переваг.</li>
+<li><strong>Грубе округлення.</strong> Нормалізовані показники з одним-двома знаками можуть поміняти місцями альтернативи з близькими <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>.</li>
+<li><strong>Вага як «виправлення» масштабу.</strong> Малою вагою не можна компенсувати великі числа критерію; для цього існує нормалізація.</li>
+<li><strong>Результат як «об’єктивна істина».</strong> Ваги суб’єктивні; без аналізу чутливості висновок неповний.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Метод зваженої суми зводить багатокритеріальний вибір до одного числа — функції цінності — і тому надзвичайно поширений, від матриць вибору технологій до скорингових моделей. Його коректне застосування вимагає нормалізації показників із правильним напрямком кожного критерію, додатних ваг з одиничною сумою й перевірки стійкості вибору до ваг. У наскрізному прикладі найкращим компромісом виявився ноутбук L2 з <img alt="v \approx 0{,}648" class="lecture-formula" decoding="async" loading="lazy" src="files/133/f265a052ba0.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>, і цей вибір стійкий, доки вага ціни не перевищує приблизно 0,49. Водночас метод має принципові обмеження: він спирається на постулат компенсованості, «не бачить» частини недомінованих альтернатив і залежить від набору альтернатив через нормалізацію.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Запишіть функцію цінності й поясніть, навіщо потрібна умова, щоб сума вагових коефіцієнтів дорівнювала одиниці.</li>
+<li>Чому зважена сума показників без нормалізації може дати хибний результат навіть за правильно обраних ваг?</li>
+<li>Чим відрізняються формули нормалізації для критеріїв прямої та зворотної залежності і від чого залежить напрямок критерію?</li>
+<li>Що таке постулат компенсованості і чому зважена сума не може обрати деякі недоміновані альтернативи?</li>
+<li>Навіщо варіювати вагові коефіцієнти і як додавання нової альтернативи може змінити порядок уже наявних?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Функція цінності</strong> — зважена сума нормалізованих оцінок альтернативи за всіма критеріями.</li>
+<li><strong>Ваговий коефіцієнт</strong> — число, що виражає важливість критерію; ваги додатні, їхня сума дорівнює одиниці.</li>
+<li><strong>Нормалізація</strong> — перетворення показників різних критеріїв до єдиної безрозмірної шкали від 0 до 1.</li>
+<li><strong>Пряма і зворотна залежність</strong> — властивість критерію, за якого краще відповідно більше або менше значення.</li>
+<li><strong>Таблиця переваг</strong> — бальні оцінки нечислових значень якісного критерію.</li>
+<li><strong>Постулат компенсованості</strong> — припущення, що низьку оцінку за одним критерієм можна компенсувати високою за іншим.</li>
+<li><strong>Аналіз чутливості</strong> — дослідження того, як змінюється найкраща альтернатива за зміни вагових коефіцієнтів.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Мічківський С. М., Подольський Р. Ю., Талапов Т. К. <a class="autolink" href="files/166/MichkivskyiSM_PodolskyiRYu_TalapovTK-Systemy_ta_metody_pryiniattia_rishen.pdf">Системи та методи прийняття рішень : методичні вказівки</a>. Старобільськ : ЛНАУ, 2020. 80 с. Розд. 3, с. 28–48.</li>
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0. § 1.6.</li>
+<li>Катренко А. В., Пасічник В. В. Прийняття рішень : теорія та практика : підручник / за наук. ред. В. В. Пасічника. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 446 с. ISBN 978-966-418-221-5. § 10.1.</li>
+<li>Методи та моделі прийняття рішень у складних системах : навч. посіб. / В. М. Теслюк, В. М. Сеньківський, І. В. Піх, А. В. Кудряшова. Львів : Вид-во Львів. політехніки, 2025. 200 с.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-04.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #04</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-05-metod-variiuvannia-zvazhenoi-sumy-kryteriiv.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #05. Метод варіювання зваженої суми критеріїв</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/134/TIPR-05-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #05. Метод варіювання зваженої суми критеріїв (лінійна згортка) (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>168 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/135/TIPR-05-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #05. Метод варіювання зваженої суми критеріїв (лінійна згортка)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>820 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-05-metod-variiuvannia-zvazhenoi-sumy-kryteriiv.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #05. Метод варіювання зваженої суми критеріїв</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-05.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #05</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

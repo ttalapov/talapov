@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #09. Цифрові індикатори — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #09. Цифрові індикатори Мета і завдання лекції Ознайомити студентів із семисег…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s09" class="hover:text-accent">Тема #09. Цифрові індикатори</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #09. Цифрові індикатори</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/150/PMK-09-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-09.-цифрові-індикатори">Тема #09. Цифрові індикатори</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із семисегментним індикатором, чотирирозрядним модулем TM1637 і світлодіодною матрицею 8×8 на MAX7219, масивом байтів як описом зображення, функціями з параметрами, двійковими літералами, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">bitRead()</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">randomSeed()</code>; навчити показувати цифри, числа, час і прості зображення.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як побудовано семисегментний індикатор і чим спільний анод відрізняється від спільного катода; як байт описує, які сегменти світять; що таке динамічна індикація і навіщо драйвери TM1637 і MAX7219; чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random(1, 7)</code> дає числа від 1 до 6 і навіщо <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">randomSeed()</code>; <strong>вміти</strong>: підключити індикатор, написати функцію, що показує цифру, вивести число й час на TM1637, намалювати зображення на матриці 8×8.</p>
+<hr/>
+<h2 id="вступ-цифри-й-значки">1. Вступ: цифри й значки</h2>
+<p>Цифрові індикатори навколо нас усюди: табло на зупинці, годинник мікрохвильовки, номер поверху в ліфті, лічильник на бензоколонці. Найпростіший з них — <strong>семисегментний</strong>: сім світлодіодних «паличок» складаються в будь-яку цифру. Кілька таких розрядів показують число або час, а <strong>світлодіодна матриця</strong> 8×8 — значки й «біжучий рядок».</p>
+<p>Тема продовжує Теми #01–#03, де світлодіоди вмикалися по одному, і додає нове в C++: <strong>масив байтів</strong> як опис зображення, <strong>функції з параметрами</strong> для показу будь-якої цифри й <strong>випадкові числа</strong>.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Семисегментний індикатор</strong> — це сім світлодіодів-сегментів a–g (і крапка DP), з яких складаються цифри.</p>
+<p><strong>Спільний анод (катод)</strong> — це з’єднання анодів (катодів) усіх сегментів в одному виводі COM; у такому індикаторі сегмент світить від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>).</p>
+<p><strong>Маска сегментів</strong> — це байт, кожен біт якого вмикає один сегмент: біт 0 — a, …, біт 6 — g.</p>
+<p><strong>Двійковий літерал</strong> — це число в коді у двійковому записі з префіксом <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0b</code>, наприклад <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0b01011011</code>.</p>
+<p><strong>Динамічна індикація</strong> — це почергове швидке вмикання розрядів, яке око сприймає як одночасне світіння всіх.</p>
+<p><strong>Драйвер індикатора</strong> — це мікросхема (TM1637, MAX7219), що сама виконує динамічну індикацію й отримує дані через два-три виводи.</p>
+<p><strong>random()</strong> — це функція, що повертає псевдовипадкове ціле число в заданих межах; верхня межа не входить.</p>
+<h2 id="семисегментний-індикатор">3. Семисегментний індикатор</h2>
+<h3 id="сегменти-й-спільний-вивід">3.1. Сегменти й спільний вивід</h3>
+<p>Сегменти позначають літерами за годинниковою стрілкою: a — верхній, b — правий верхній, c — правий нижній, d — нижній, e — лівий нижній, f — лівий верхній, g — середній (рис. 1). Кожен сегмент — це світлодіод, тож кожному потрібен свій резистор 220–330 Ом (Тема #01).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Сегменти a–g; світять сегменти цифри 2 — маска 0b01011011" decoding="async" loading="lazy" src="files/149/fig1.svg" style="width:72.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Сегменти a–g; світять сегменти цифри 2 — маска 0b01011011</em></p>
+<p>В індикаторі <strong>зі спільним анодом</strong> аноди з’єднано у виводі COM, який підключають до 5 В. Сегмент світить, коли на його виводі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>. У <strong>спільного катода</strong> COM підключають до GND, а сегмент світить від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. За замовчуванням і в Tinkercad, і в Wokwi індикатор зі спільним анодом. У Wokwi тип змінює атрибут <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">common</code>.</p>
+<h3 id="масив-байтів-і-функція-з-параметром">3.2. Масив байтів і функція з параметром</h3>
+<p>Для кожної цифри треба знати, які сегменти світять. Цей набір зручно записати <strong>одним байтом</strong>: біт 0 — сегмент a, біт 1 — b, …, біт 6 — g. Префікс <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0b</code> у C++ означає двійкове число, тож маску видно прямо в коді. Десять масок — це масив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DIGITS</code>, а функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">showDigit(n)</code> читає біти маски функцією <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">bitRead()</code> і вмикає сегменти.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Семисегментний індикатор: цифри 0…9 по черзі</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SEG<span>[</span><span style="color:#B35C00">7</span><span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">2</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">6</span><span>,</span> <span style="color:#B35C00">7</span><span>,</span> <span style="color:#B35C00">8</span><span>};</span>  <span style="color:#5B6B7C;font-style:italic">// виводи сегментів a, b, c, d, e, f, g</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ON <span>=</span> LOW<span>;</span>                  <span style="color:#5B6B7C;font-style:italic">// спільний анод: сегмент світить від LOW</span></span>
+<span><span style="color:#1C7293">const</span> byte DIGITS<span>[</span><span style="color:#B35C00">10</span><span>]</span> <span>=</span> <span>{</span>            <span style="color:#5B6B7C;font-style:italic">// біт 0 — сегмент a, …, біт 6 — сегмент g</span></span>
+<span>  <span style="color:#B35C00">0b00111111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 0</span></span>
+<span>  <span style="color:#B35C00">0b00000110</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 1</span></span>
+<span>  <span style="color:#B35C00">0b01011011</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 2</span></span>
+<span>  <span style="color:#B35C00">0b01001111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 3</span></span>
+<span>  <span style="color:#B35C00">0b01100110</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 4</span></span>
+<span>  <span style="color:#B35C00">0b01101101</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 5</span></span>
+<span>  <span style="color:#B35C00">0b01111101</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 6</span></span>
+<span>  <span style="color:#B35C00">0b00000111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 7</span></span>
+<span>  <span style="color:#B35C00">0b01111111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 8</span></span>
+<span>  <span style="color:#B35C00">0b01101111</span>   <span style="color:#5B6B7C;font-style:italic">// 9</span></span>
+<span><span>};</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> showDigit<span>(</span><span style="color:#1C7293">int</span> n<span>)</span> <span>{</span>              <span style="color:#5B6B7C;font-style:italic">// показати цифру n (0…9)</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">7</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    <span style="color:#1C7293">bool</span> lit <span>=</span> bitRead<span>(</span>DIGITS<span>[</span>n<span>],</span> i<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// чи світить сегмент i</span></span>
+<span>    digitalWrite<span>(</span>SEG<span>[</span>i<span>],</span> lit <span>?</span> ON <span>:</span> <span>!</span>ON<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">7</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    pinMode<span>(</span>SEG<span>[</span>i<span>],</span> OUTPUT<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> n <span>=</span> <span style="color:#B35C00">0</span><span>;</span> n <span>&lt;=</span> <span style="color:#B35C00">9</span><span>;</span> n<span>++)</span> <span>{</span></span>
+<span>    showDigit<span>(</span>n<span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">500</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>Константа <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">ON</code> ховає тип індикатора: для спільного катода досить замінити <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lit ? ON : !ON</code> — <strong>тернарний оператор</strong>: якщо <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lit</code> істинне, береться <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">ON</code>, інакше — протилежний рівень. У симуляції індикатор показав по черзі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0123456789</code>.</p>
+<h2 id="гральний-кубик-random">4. Гральний кубик: random()</h2>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random(min, max)</code> повертає ціле число від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">min</code> до <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">max − 1</code>: <strong>верхня межа не входить</strong>. Отже, для кубика — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random(1, 7)</code>. Числа <strong>псевдовипадкові</strong>: їх обчислює формула від попереднього значення. Тому після кожного запуску послідовність та сама, поки її початок не задано <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">randomSeed()</code>. Звичний прийом — зчитати непідключений аналоговий вхід: він «висить у повітрі» (Тема #06), і число щоразу інше.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Гральний кубик: кнопка — «обертання» і випадкове число 1…6</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> SEG<span>[</span><span style="color:#B35C00">7</span><span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">2</span><span>,</span> <span style="color:#B35C00">3</span><span>,</span> <span style="color:#B35C00">4</span><span>,</span> <span style="color:#B35C00">5</span><span>,</span> <span style="color:#B35C00">6</span><span>,</span> <span style="color:#B35C00">7</span><span>,</span> <span style="color:#B35C00">8</span><span>};</span>  <span style="color:#5B6B7C;font-style:italic">// виводи сегментів a, b, c, d, e, f, g</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ON <span>=</span> LOW<span>;</span>                  <span style="color:#5B6B7C;font-style:italic">// спільний анод: сегмент світить від LOW</span></span>
+<span><span style="color:#1C7293">const</span> byte DIGITS<span>[</span><span style="color:#B35C00">10</span><span>]</span> <span>=</span> <span>{</span>            <span style="color:#5B6B7C;font-style:italic">// біт 0 — сегмент a, …, біт 6 — сегмент g</span></span>
+<span>  <span style="color:#B35C00">0b00111111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 0</span></span>
+<span>  <span style="color:#B35C00">0b00000110</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 1</span></span>
+<span>  <span style="color:#B35C00">0b01011011</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 2</span></span>
+<span>  <span style="color:#B35C00">0b01001111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 3</span></span>
+<span>  <span style="color:#B35C00">0b01100110</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 4</span></span>
+<span>  <span style="color:#B35C00">0b01101101</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 5</span></span>
+<span>  <span style="color:#B35C00">0b01111101</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 6</span></span>
+<span>  <span style="color:#B35C00">0b00000111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 7</span></span>
+<span>  <span style="color:#B35C00">0b01111111</span><span>,</span>  <span style="color:#5B6B7C;font-style:italic">// 8</span></span>
+<span>  <span style="color:#B35C00">0b01101111</span>   <span style="color:#5B6B7C;font-style:italic">// 9</span></span>
+<span><span>};</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> showDigit<span>(</span><span style="color:#1C7293">int</span> n<span>)</span> <span>{</span>              <span style="color:#5B6B7C;font-style:italic">// показати цифру n (0…9)</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">7</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    <span style="color:#1C7293">bool</span> lit <span>=</span> bitRead<span>(</span>DIGITS<span>[</span>n<span>],</span> i<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// чи світить сегмент i</span></span>
+<span>    digitalWrite<span>(</span>SEG<span>[</span>i<span>],</span> lit <span>?</span> ON <span>:</span> <span>!</span>ON<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUTTON_PIN <span>=</span> <span style="color:#B35C00">9</span><span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">7</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    pinMode<span>(</span>SEG<span>[</span>i<span>],</span> OUTPUT<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  pinMode<span>(</span>BUTTON_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  randomSeed<span>(</span>analogRead<span>(</span>A0<span>));</span>        <span style="color:#5B6B7C;font-style:italic">// A0 нікуди не під’єднано — «шум» для початку послідовності</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">10</span><span>;</span> i<span>++)</span> <span>{</span>   <span style="color:#5B6B7C;font-style:italic">// «обертання»: 10 випадкових цифр</span></span>
+<span>      showDigit<span>(</span>random<span>(</span><span style="color:#B35C00">1</span><span>,</span> <span style="color:#B35C00">7</span><span>));</span></span>
+<span>      delay<span>(</span><span style="color:#B35C00">50</span><span>);</span></span>
+<span>    <span>}</span></span>
+<span>    <span style="color:#1C7293">int</span> value <span>=</span> random<span>(</span><span style="color:#B35C00">1</span><span>,</span> <span style="color:#B35C00">7</span><span>);</span>        <span style="color:#5B6B7C;font-style:italic">// 1…6: верхня межа не входить</span></span>
+<span>    showDigit<span>(</span>value<span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>value<span>);</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">while</span> <span>(</span>digitalRead<span>(</span>BUTTON_PIN<span>)</span> <span>==</span> LOW<span>)</span> <span>{</span></span>
+<span>    <span>}</span>                                <span style="color:#5B6B7C;font-style:italic">// чекати, поки кнопку відпустять</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції A0 мав шум, кнопку натискали тричі. Два запуски з різним шумом дали різні кидки: 3, 5, 6 і 6, 3, 1. Порожній цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">while</code> чекає, поки кнопку відпустять, тож одне натискання дає один кидок.</p>
+<p>Чи рівноймовірні грані, перевіряє скетч, що кидає кубик 6000 разів і лічить випадання кожної грані:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Скільки разів випала кожна грань за 6000 кидків</span></span>
+<span><span style="color:#1C7293">int</span> counts<span>[</span><span style="color:#B35C00">7</span><span>];</span>                       <span style="color:#5B6B7C;font-style:italic">// counts[1]…counts[6]</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  Serial<span>.</span>begin<span>(</span><span style="color:#B35C00">9600</span><span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">6000</span><span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    counts<span>[</span>random<span>(</span><span style="color:#B35C00">1</span><span>,</span> <span style="color:#B35C00">7</span><span>)]++;</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> f <span>=</span> <span style="color:#B35C00">1</span><span>;</span> f <span>&lt;=</span> <span style="color:#B35C00">6</span><span>;</span> f<span>++)</span> <span>{</span></span>
+<span>    Serial<span>.</span>print<span>(</span>f<span>);</span></span>
+<span>    Serial<span>.</span>print<span>(</span><span style="color:#2E7D32">": "</span><span>);</span></span>
+<span>    Serial<span>.</span>println<span>(</span>counts<span>[</span>f<span>]);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span><span>}</span></span></code></pre>
+<p>Грані 1–6 випали 966, 1017, 988, 1060, 971 і 998 разів — близько 1000 кожна, як і має бути.</p>
+<h2 id="чотири-розряди-й-tm1637">5. Чотири розряди й TM1637</h2>
+<h3 id="динамічна-індикація">5.1. Динамічна індикація</h3>
+<p>Чотири семисегментні розряди — це 4 × 8 = 32 світлодіоди. Щоб не займати 32 виводи, однойменні сегменти всіх розрядів з’єднують разом, а кожен розряд має свій спільний вивід. Вийде 8 + 4 = 12 виводів. Програма вмикає розряди <strong>по черзі</strong>: показує першу цифру кілька мілісекунд, потім другу і так далі. Око не помічає перемикання й бачить усі чотири цифри одночасно. Це <strong>динамічна індикація</strong>. Вона займає програму постійно, тож на практиці її доручають драйверу.</p>
+<h3 id="модуль-tm1637-wokwi">5.2. Модуль TM1637 (Wokwi)</h3>
+<p>Модуль на мікросхемі <strong>TM1637</strong> сам виконує динамічну індикацію. До Arduino він під’єднується двома виводами — CLK і DIO — за власним протоколом, схожим на I²C. Бібліотека — <strong>TM1637</strong> (Avishay Orpaz), клас <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">TM1637Display</code>; у Wokwi її додають через Library Manager. У Tinkercad такого модуля немає.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Чотирирозрядний індикатор TM1637 (Wokwi): лічильник і час</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;TM1637Display.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> CLK_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DIO_PIN <span>=</span> <span style="color:#B35C00">3</span><span>;</span></span>
+<span>TM1637Display display<span>(</span>CLK_PIN<span>,</span> DIO_PIN<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// об’єкт: виводи CLK і DIO</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  display<span>.</span>setBrightness<span>(</span><span style="color:#B35C00">5</span><span>);</span>          <span style="color:#5B6B7C;font-style:italic">// яскравість 0…7</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> n <span>=</span> <span style="color:#B35C00">7</span><span>;</span> n <span>&lt;=</span> <span style="color:#B35C00">12</span><span>;</span> n<span>++)</span> <span>{</span>    <span style="color:#5B6B7C;font-style:italic">// число без нулів попереду</span></span>
+<span>    display<span>.</span>showNumberDec<span>(</span>n<span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">300</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span>  display<span>.</span>showNumberDecEx<span>(</span><span style="color:#B35C00">905</span><span>,</span> <span style="color:#B35C00">0b01000000</span><span>,</span> <span style="color:#0B2545;font-weight:bold">true</span><span>);</span>  <span style="color:#5B6B7C;font-style:italic">// 09:05 — двокрапка й нулі попереду</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">showNumberDec(n)</code> показує число, вирівняне праворуч. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">showNumberDecEx(905, 0b01000000, true)</code> — число з двокрапкою (біт 6 другого аргументу) і нулями попереду (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">true</code>), тобто <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">09:05</code>. У симуляції індикатор показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">7</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">8</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">9</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">10</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">11</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">12</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">09:05</code>, яскравість — 5 з 7.</p>
+<h2 id="кухонний-таймер">6. Кухонний таймер</h2>
+<p>Наскрізний приклад теми — <strong>кухонний таймер</strong>. Кнопка «+10 с» додає час, кнопка «старт / пауза» запускає й зупиняє відлік. Індикатор показує ММ:СС, а наприкінці звучать три сигнали. Кнопки — це фронти натискання з Теми #04, відлік секунд — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">millis()</code> з Теми #08, звук — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> з Теми #03.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Кухонний таймер: +10 с, старт/пауза, відлік ММ:СС, сигнал наприкінці</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;TM1637Display.h&gt;</span></span>
+<span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> CLK_PIN <span>=</span> <span style="color:#B35C00">2</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DIO_PIN <span>=</span> <span style="color:#B35C00">3</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> ADD_PIN <span>=</span> <span style="color:#B35C00">4</span><span>;</span>               <span style="color:#5B6B7C;font-style:italic">// кнопка «+10 с»</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> START_PIN <span>=</span> <span style="color:#B35C00">5</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// кнопка «старт / пауза»</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span>TM1637Display display<span>(</span>CLK_PIN<span>,</span> DIO_PIN<span>);</span></span>
+<span><span style="color:#1C7293">int</span> seconds <span>=</span> <span style="color:#B35C00">0</span><span>;</span>                     <span style="color:#5B6B7C;font-style:italic">// скільки лишилося</span></span>
+<span><span style="color:#1C7293">bool</span> running <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span><span style="color:#1C7293">unsigned</span> <span style="color:#1C7293">long</span> lastTick <span>=</span> <span style="color:#B35C00">0</span><span>;</span></span>
+<span><span style="color:#1C7293">int</span> lastAdd <span>=</span> HIGH<span>;</span></span>
+<span><span style="color:#1C7293">int</span> lastStart <span>=</span> HIGH<span>;</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> show<span>(</span><span style="color:#1C7293">int</span> s<span>)</span> <span>{</span>                   <span style="color:#5B6B7C;font-style:italic">// ММ:СС на індикаторі</span></span>
+<span>  display<span>.</span>showNumberDecEx<span>((</span>s <span>/</span> <span style="color:#B35C00">60</span><span>)</span> <span>*</span> <span style="color:#B35C00">100</span> <span>+</span> s <span>%</span> <span style="color:#B35C00">60</span><span>,</span> <span style="color:#B35C00">0b01000000</span><span>,</span> <span style="color:#0B2545;font-weight:bold">true</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>ADD_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  pinMode<span>(</span>START_PIN<span>,</span> INPUT_PULLUP<span>);</span></span>
+<span>  display<span>.</span>setBrightness<span>(</span><span style="color:#B35C00">5</span><span>);</span></span>
+<span>  show<span>(</span>seconds<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#1C7293">int</span> add <span>=</span> digitalRead<span>(</span>ADD_PIN<span>);</span></span>
+<span>  <span style="color:#1C7293">int</span> start <span>=</span> digitalRead<span>(</span>START_PIN<span>);</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>add <span>==</span> LOW <span>&amp;&amp;</span> lastAdd <span>==</span> HIGH <span>&amp;&amp;</span> <span>!</span>running<span>)</span> <span>{</span>     <span style="color:#5B6B7C;font-style:italic">// фронт натискання (Тема #04)</span></span>
+<span>    seconds <span>=</span> min<span>(</span>seconds <span>+</span> <span style="color:#B35C00">10</span><span>,</span> <span style="color:#B35C00">5999</span><span>);</span></span>
+<span>    show<span>(</span>seconds<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>start <span>==</span> LOW <span>&amp;&amp;</span> lastStart <span>==</span> HIGH <span>&amp;&amp;</span> seconds <span>&gt;</span> <span style="color:#B35C00">0</span><span>)</span> <span>{</span></span>
+<span>    running <span>=</span> <span>!</span>running<span>;</span></span>
+<span>    lastTick <span>=</span> millis<span>();</span></span>
+<span>  <span>}</span></span>
+<span>  lastAdd <span>=</span> add<span>;</span></span>
+<span>  lastStart <span>=</span> start<span>;</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>running <span>&amp;&amp;</span> millis<span>()</span> <span>-</span> lastTick <span>&gt;=</span> <span style="color:#B35C00">1000</span><span>)</span> <span>{</span>        <span style="color:#5B6B7C;font-style:italic">// ще одна секунда (Тема #08)</span></span>
+<span>    lastTick <span>+=</span> <span style="color:#B35C00">1000</span><span>;</span></span>
+<span>    seconds<span>--;</span></span>
+<span>    show<span>(</span>seconds<span>);</span></span>
+<span>    <span style="color:#0B2545;font-weight:bold">if</span> <span>(</span>seconds <span>==</span> <span style="color:#B35C00">0</span><span>)</span> <span>{</span></span>
+<span>      running <span>=</span> <span style="color:#0B2545;font-weight:bold">false</span><span>;</span></span>
+<span>      <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> <span style="color:#B35C00">3</span><span>;</span> i<span>++)</span> <span>{</span>                    <span style="color:#5B6B7C;font-style:italic">// три сигнали</span></span>
+<span>        tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">2000</span><span>,</span> <span style="color:#B35C00">200</span><span>);</span></span>
+<span>        delay<span>(</span><span style="color:#B35C00">400</span><span>);</span></span>
+<span>      <span>}</span></span>
+<span>    <span>}</span></span>
+<span>  <span>}</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">20</span><span>);</span>                                           <span style="color:#5B6B7C;font-style:italic">// проти брязкоту</span></span>
+<span><span>}</span></span></code></pre>
+<p>Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">show(s)</code> перетворює секунди на ММ:СС: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">(s / 60) * 100 + s % 60</code> — хвилини стають сотнями, секунди — одиницями. Наприклад, 125 с дають 205, тобто <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">02:05</code>. Рядок <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lastTick += 1000</code> (а не <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">= millis()</code>) не дає похибці накопичуватися.</p>
+<p>Перевірка в симуляції: двічі «+10 с», старт на 1,2-й секунді, пауза на 8,2-й і продовження на 10,2-й. Індикатор показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">00:10</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">00:20</code>, а після старту — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">00:19</code>, далі щосекунди на одиницю менше. Під час паузи він тримав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">00:14</code> з 7,2-ї по 11,2-ту секунду, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">00:00</code> показав на 24,2-й секунді. Три сигнали пролунали на 24,2; 24,6 і 25,0-й секундах.</p>
+<h2 id="матриця-88-і-max7219-wokwi">7. Матриця 8×8 і MAX7219 (Wokwi)</h2>
+<p><strong>Світлодіодна матриця</strong> 8×8 — це 64 світлодіоди на 8 рядках і 8 стовпцях. Мікросхема <strong>MAX7219</strong> виконує для неї динамічну індикацію й отримує дані трьома виводами: DIN, CLK і CS. Бібліотека — <strong>LedControl</strong>.</p>
+<p>Зображення 8×8 — це <strong>масив із 8 байтів</strong>: байт — рядок, біт — світлодіод. У двійковому записі малюнок видно прямо в коді.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Матриця 8×8 на MAX7219 (Wokwi): усмішка й серце по черзі</span></span>
+<span><span style="color:#7B3FA0">#include </span><span style="color:#7B3FA0">&lt;LedControl.h&gt;</span></span>
+<span></span>
+<span>LedControl lc<span>(</span><span style="color:#B35C00">11</span><span>,</span> <span style="color:#B35C00">13</span><span>,</span> <span style="color:#B35C00">10</span><span>,</span> <span style="color:#B35C00">1</span><span>);</span>        <span style="color:#5B6B7C;font-style:italic">// DIN, CLK, CS, кількість модулів</span></span>
+<span><span style="color:#1C7293">const</span> byte SMILE<span>[</span><span style="color:#B35C00">8</span><span>]</span> <span>=</span> <span>{</span></span>
+<span>  <span style="color:#B35C00">0b00111100</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b01000010</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b10100101</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b10000001</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b10100101</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b10011001</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b01000010</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b00111100</span></span>
+<span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> byte HEART<span>[</span><span style="color:#B35C00">8</span><span>]</span> <span>=</span> <span>{</span></span>
+<span>  <span style="color:#B35C00">0b00000000</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b01100110</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b11111111</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b01111110</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b00111100</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b00011000</span><span>,</span></span>
+<span>  <span style="color:#B35C00">0b00000000</span></span>
+<span><span>};</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> showImage<span>(</span><span style="color:#1C7293">const</span> byte img<span>[</span><span style="color:#B35C00">8</span><span>])</span> <span>{</span>  <span style="color:#5B6B7C;font-style:italic">// масив байтів — рядки зображення</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> row <span>=</span> <span style="color:#B35C00">0</span><span>;</span> row <span>&lt;</span> <span style="color:#B35C00">8</span><span>;</span> row<span>++)</span> <span>{</span></span>
+<span>    lc<span>.</span>setRow<span>(</span><span style="color:#B35C00">0</span><span>,</span> row<span>,</span> img<span>[</span>row<span>]);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  lc<span>.</span>shutdown<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#0B2545;font-weight:bold">false</span><span>);</span>             <span style="color:#5B6B7C;font-style:italic">// MAX7219 стартує вимкненим — увімкнути</span></span>
+<span>  lc<span>.</span>setIntensity<span>(</span><span style="color:#B35C00">0</span><span>,</span> <span style="color:#B35C00">8</span><span>);</span>             <span style="color:#5B6B7C;font-style:italic">// яскравість 0…15</span></span>
+<span>  lc<span>.</span>clearDisplay<span>(</span><span style="color:#B35C00">0</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  showImage<span>(</span>SMILE<span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>  showImage<span>(</span>HEART<span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LedControl lc(11, 13, 10, 1)</code> — об’єкт із виводами DIN, CLK, CS і кількістю модулів (їх можна з’єднувати в ланцюжок). Після ввімкнення живлення MAX7219 перебуває в режимі вимкнення, тож <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lc.shutdown(0, false)</code> обов’язкова. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lc.setRow(0, row, байт)</code> записує рядок. Зображення, які отримала MAX7219 у симуляції, показано на рис. 2.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. Зображення на матриці 8×8, відновлені з даних, які скетч надіслав MAX7219 у симуляції" decoding="async" loading="lazy" src="files/149/fig2.svg" style="width:62.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. Зображення на матриці 8×8, відновлені з даних, які скетч надіслав MAX7219 у симуляції</em></p>
+<h2 id="особливі-випадки">8. Особливі випадки</h2>
+<ul>
+<li><strong>Тип індикатора.</strong> І в Tinkercad, і в Wokwi за замовчуванням спільний анод. Справжній індикатор перевіряють за маркуванням або мультиметром (режим перевірки діодів).</li>
+<li><strong>Резистор на кожен сегмент.</strong> Один спільний резистор у виводі COM дає різну яскравість: цифра «1» (2 сегменти) світить яскравіше за «8» (7 сегментів).</li>
+<li><strong>Крапка DP</strong> — восьмий біт маски. Її підключають, якщо потрібен десятковий дріб.</li>
+<li><strong>Модулі TM1637 і MAX7219 — лише у Wokwi.</strong> У Tinkercad динамічну індикацію чотирьох розрядів роблять власним кодом або з регістром зсуву (розділ 10 лекції).</li>
+<li><strong>Орієнтація матриці.</strong> Модулі MAX7219 бувають повернуті або віддзеркалені. Якщо значок «лежить на боці», міняють порядок рядків або бітів у масиві.</li>
+<li><strong>Яскравість:</strong> TM1637 — 0…7, MAX7219 — 0…15. Що вища яскравість, то більший струм.</li>
+</ul>
+<h2 id="типові-помилки">9. Типові помилки</h2>
+<ul>
+<li><strong>Неправильний тип індикатора.</strong> З <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">ON = HIGH</code> для спільного анода світять саме ті сегменти, що мали бути погашені: у симуляції замість «0» вийшла риска «-», замість «1» — літера «E».</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random(1, 6)</code> для кубика.</strong> Верхня межа не входить: за 6000 кидків шістка випала 0 разів.</li>
+<li><strong>Немає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">randomSeed()</code>.</strong> Після кожного запуску ті самі кидки: два запуски з різним шумом на A0 дали однакові кидки 1, 2, 3.</li>
+<li><strong>Не викликали <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">lc.shutdown(0, false)</code>.</strong> Дані в MAX7219 записано, але матриця темна: у симуляції регістр вимкнення лишився в стані «вимкнено».</li>
+<li><strong>Переплутано порядок сегментів</strong> у масиві виводів. Цифри перетворюються на незрозумілі знаки. Перевіряють так: показують маску з одним бітом і дивляться, який сегмент засвітився.</li>
+</ul>
+<h2 id="для-допитливих-регістр-зсуву-74hc595">10. Для допитливих: регістр зсуву 74HC595</h2>
+<p>Сім виводів на один індикатор — забагато. Мікросхема <strong>74HC595</strong> (регістр зсуву) приймає байт послідовно, біт за бітом, трьома виводами і видає його на 8 паралельних виходів Q0–Q7. Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">shiftOut()</code> «засуває» байт, а імпульс на ST_CP (latch) переписує його на виходи одночасно.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Для допитливих: індикатор через регістр зсуву 74HC595 — три виводи замість семи</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DATA_PIN <span>=</span> <span style="color:#B35C00">11</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// DS</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> CLOCK_PIN <span>=</span> <span style="color:#B35C00">12</span><span>;</span>            <span style="color:#5B6B7C;font-style:italic">// SH_CP</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LATCH_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span>             <span style="color:#5B6B7C;font-style:italic">// ST_CP</span></span>
+<span><span style="color:#1C7293">const</span> byte DIGITS<span>[</span><span style="color:#B35C00">10</span><span>]</span> <span>=</span> <span>{</span><span style="color:#B35C00">0x3F</span><span>,</span> <span style="color:#B35C00">0x06</span><span>,</span> <span style="color:#B35C00">0x5B</span><span>,</span> <span style="color:#B35C00">0x4F</span><span>,</span> <span style="color:#B35C00">0x66</span><span>,</span> <span style="color:#B35C00">0x6D</span><span>,</span> <span style="color:#B35C00">0x7D</span><span>,</span> <span style="color:#B35C00">0x07</span><span>,</span> <span style="color:#B35C00">0x7F</span><span>,</span> <span style="color:#B35C00">0x6F</span><span>};</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> showDigit<span>(</span><span style="color:#1C7293">int</span> n<span>)</span> <span>{</span>              <span style="color:#5B6B7C;font-style:italic">// Q0 — сегмент a, …, Q6 — сегмент g; спільний катод</span></span>
+<span>  digitalWrite<span>(</span>LATCH_PIN<span>,</span> LOW<span>);</span></span>
+<span>  shiftOut<span>(</span>DATA_PIN<span>,</span> CLOCK_PIN<span>,</span> MSBFIRST<span>,</span> DIGITS<span>[</span>n<span>]);</span></span>
+<span>  digitalWrite<span>(</span>LATCH_PIN<span>,</span> HIGH<span>);</span>     <span style="color:#5B6B7C;font-style:italic">// переписати біти на виходи разом</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>DATA_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>CLOCK_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LATCH_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> n <span>=</span> <span style="color:#B35C00">0</span><span>;</span> n <span>&lt;=</span> <span style="color:#B35C00">9</span><span>;</span> n<span>++)</span> <span>{</span></span>
+<span>    showDigit<span>(</span>n<span>);</span></span>
+<span>    delay<span>(</span><span style="color:#B35C00">300</span><span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції індикатор через регістр показав <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">0123456789</code>. Регістри можна з’єднувати в ланцюжок (вихід Q7’ одного — на вхід DS наступного), і ті самі три виводи керуватимуть 16, 24 і більше виходами. 74HC595 є і в Tinkercad, і в Wokwi.</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Семисегментний індикатор складає цифру із семи сегментів. У спільного анода сегмент світить від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code>, у спільного катода — від <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code>. Набір сегментів цифри — це байт-маска, а десять масок — масив <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DIGITS</code>. Функція з параметром показує будь-яку цифру, читаючи біти <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">bitRead()</code>. Кілька розрядів і матриці потребують динамічної індикації, яку виконують драйвери TM1637 і MAX7219 з бібліотеками. Зображення 8×8 — масив із 8 байтів. <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random(1, 7)</code> дає числа від 1 до 6, а <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">randomSeed()</code> робить послідовність щоразу іншою.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чим індикатор зі спільним анодом відрізняється від індикатора зі спільним катодом?</li>
+<li>Як байт-маска описує, які сегменти світять?</li>
+<li>Що таке динамічна індикація і навіщо драйвер TM1637?</li>
+<li>Які числа повертає <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">random(1, 7)</code> і навіщо <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">randomSeed()</code>?</li>
+<li>Як масив із 8 байтів описує зображення на матриці 8×8?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Семисегментний індикатор</strong> — сім світлодіодів-сегментів a–g, з яких складаються цифри.</li>
+<li><strong>Спільний анод</strong> — аноди сегментів з’єднано в COM на 5 В; сегмент світить від LOW.</li>
+<li><strong>Маска сегментів</strong> — байт, кожен біт якого вмикає один сегмент.</li>
+<li><strong>Двійковий літерал</strong> — число у двійковому записі з префіксом 0b.</li>
+<li><strong>Динамічна індикація</strong> — почергове швидке вмикання розрядів, яке око бачить як одночасне.</li>
+<li><strong>TM1637</strong> — драйвер чотирирозрядного індикатора з виводами CLK і DIO.</li>
+<li><strong>MAX7219</strong> — драйвер матриці 8×8 або восьми розрядів із виводами DIN, CLK, CS.</li>
+<li><strong>random()</strong> — псевдовипадкове ціле число; верхня межа не входить.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 104–108, 153–166.</li>
+</ol>
+<!-- -->
+<ol start="2" style="counter-reset:list-item 1" type="1">
+<li>Засорнов О. С., Засорнова І. О. Програмування мікроконтролерних та робототехнічних систем : навч. посіб. Київ : Кондор, 2023. 280 с. ISBN 978-617-8244-97-2. С. 90–95, 119–121.</li>
+</ol>
+<!-- -->
+<ol start="4" style="counter-reset:list-item 3" type="1">
+<li>Прокопенко О. В., Попов М. О., Чумак Г. Л. Мова програмування С/С++. Практикум : навч. посіб. Київ : Київський національний університет імені Тараса Шевченка, 2024. 375 с. URL: https://iht.knu.ua/wp-content/uploads/2024/06/C_C-%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC_2024.pdf. С. 77–107.</li>
+</ol>
+<!-- -->
+<ol start="10" style="counter-reset:list-item 9" type="1">
+<li>Проектування мікропроцесорних систем керування : навч. посіб. / І. Р. Козбур, П. О. Марущак, В. Р. Медвідь та ін. Тернопіль : Вид-во ТНТУ ім. І. Пулюя, 2022. 324 с. ISBN 978-966-305-120-8. URL: http://elartu.tntu.edu.ua/handle/lib/39189. С. 166–167, 233–238.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; wokwi-7segment Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-7segment; wokwi-tm1637-7segment Reference // Wokwi Docs. URL: https://docs.wokwi.com/parts/wokwi-tm1637-7segment; TM1637 // GitHub. URL: https://github.com/avishorp/TM1637; LedControl // GitHub. URL: https://github.com/wayoda/LedControl.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-08.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #08</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-09-tsyfrovi-indykatory.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #09. Цифрові індикатори</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/150/PMK-09-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #09. Цифрові індикатори (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>122 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/151/PMK-09-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #09. Цифрові індикатори</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>212 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-09-tsyfrovi-indykatory.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #09. Цифрові індикатори</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-09.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #09</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-09.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #09</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

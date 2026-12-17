@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #02. Транспортна задача — Економіка і планування виробництва</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #02. Транспортна задача Мета і завдання лекції Ознайомити студентів із транспо…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 80 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 80 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Економіка і планування виробництва</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Економіка і планування виробництва (ФМБ)</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s03" class="hover:text-accent">Тема #02. Транспортна задача</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #02. Транспортна задача</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/811293/EPV-02-lecture.pdf" rel="noopener" target="_blank">📄 Завантажити лекцію у форматі PDF</a> — для автономного перегляду й друку.</p>
+<h1 id="тема-02.-транспортна-задача">Тема #02. Транспортна задача</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із транспортною задачею як важливим класом задач лінійного програмування, з її економічною постановкою, математичною моделлю та властивостями; навчити будувати початковий опорний план чотирма методами й знаходити оптимальний план методом потенціалів.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: основні поняття транспортної задачі (тариф, план перевезень, опорний, вироджений і оптимальний план, потенціали), умову збалансованості, методи побудови опорного плану та критерій оптимальності; <strong>вміти</strong>: будувати математичну модель транспортної задачі, зводити відкриту задачу до закритої, будувати опорний план методами північно-західного кута, мінімальної вартості, подвійної переваги й апроксимації Фогеля та знаходити оптимальний план методом потенціалів.</p>
+<hr/>
+<h2 id="вступ-звідки-взялася-транспортна-задача">1. Вступ: звідки взялася транспортна задача</h2>
+<p>Транспортна задача — одна з перших задач, для яких було створено математичні методи оптимального планування. У 1939 році радянський математик <strong>Л. В. Канторович</strong> у праці «Математичні методи організації та планування виробництва» сформулював низку задач розподілу ресурсів, серед них і задачу перевезень. У 1941 році американський математик <strong>Ф. Л. Гічкок</strong> незалежно опублікував класичну постановку задачі розподілу продукту з кількох джерел у багато пунктів призначення. Згодом <strong>Т. Купманс</strong> застосував її до планування морських перевезень. За внесок у теорію оптимального розподілу ресурсів Канторович і Купманс отримали Нобелівську премію з економіки 1975 року.</p>
+<p>Сьогодні транспортна задача — це не лише про вантажівки й склади. Та сама математична модель описує будь-яку ситуацію, де однорідний ресурс треба розподілити від «джерел» до «споживачів» з мінімальними витратами:</p>
+<ul>
+<li><strong>розподіл навантаження</strong> між центрами обробки даних: запити з різних регіонів (споживачі) обслуговуються серверами з обмеженою потужністю (постачальники), а «тарифом» є затримка чи вартість трафіку;</li>
+<li><strong>призначення виконавців на задачі</strong>, розподіл обчислювальних завдань між вузлами кластера;</li>
+<li><strong>логістика доставки</strong> в електронній комерції;</li>
+<li>у машинному навчанні — <strong>відстань Васерштейна</strong> (Earth Mover’s Distance), за якою порівнюють розподіли, зображення чи тексти: її обчислення зводиться саме до транспортної задачі.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Транспортна задача</strong> — задача лінійного програмування, у якій потрібно скласти план перевезення однорідного продукту від постачальників до споживачів так, щоб вивезти всі запаси, задовольнити весь попит і мінімізувати сумарну вартість перевезень.</p>
+<p><strong>Постачальник</strong> (пункт відправлення) <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/>, <img alt="i = \overline{1,m}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f00ed4b23dd.svg" style="height:2.663ex;vertical-align:-0.439ex;"/> — пункт, у якому зосереджено запас продукту <img alt="a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f82ae23485b.svg" style="height:1.355ex;vertical-align:-0.357ex;"/>.</p>
+<p><strong>Споживач</strong> (пункт призначення) <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/>, <img alt="j = \overline{1,n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fdd425d4257.svg" style="height:2.686ex;vertical-align:-0.462ex;"/> — пункт, що має попит <img alt="b_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f8000c2c0cf.svg" style="height:2.236ex;vertical-align:-0.666ex;"/> на продукт.</p>
+<p><strong>Тариф</strong> <img alt="c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc1d5b37d6d.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> — вартість перевезення одиниці продукту від постачальника <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> до споживача <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/>. Тарифи утворюють <strong>матрицю тарифів</strong> <img alt="C = (c_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f863aa74877.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> розміру <img alt="m \times n" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f73ab08baf6.svg" style="height:1.136ex;vertical-align:-0.025ex;"/>.</p>
+<p><strong>План перевезень</strong> <img alt="X = (x_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe6964ed229.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> — матриця, де <img alt="x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f5473fad754.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> — кількість продукту, що перевозиться від <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> до <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/>.</p>
+<p><strong>Допустимий план</strong> — план, що задовольняє всі обмеження задачі: вивозить усі запаси, задовольняє весь попит і не містить від’ємних перевезень.</p>
+<p><strong>Базисні (заповнені) клітинки</strong> — клітинки транспортної таблиці, що входять до базису плану; <strong>вільні (порожні) клітинки</strong> — решта.</p>
+<p><strong>Опорний план</strong> — допустимий план, у якому кількість базисних клітинок дорівнює <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> і з них неможливо утворити замкнений цикл.</p>
+<p><strong>Вироджений план</strong> — опорний план, у якому кількість ненульових перевезень менша за <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>. Щоб зберегти базис, у такому плані одну або кілька клітинок вважають базисними з нульовим перевезенням.</p>
+<p><strong>Оптимальний план</strong> — допустимий план, за якого сумарна вартість перевезень мінімальна.</p>
+<p><strong>Закрита (збалансована) задача</strong> — задача, у якій сумарні запаси дорівнюють сумарному попиту. <strong>Відкрита (незбалансована)</strong> — задача, у якій ця рівність порушується.</p>
+<p><strong>Потенціали</strong> <img alt="u_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f763e660ae2.svg" style="height:1.357ex;vertical-align:-0.357ex;"/> і <img alt="v_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/feef15f764e.svg" style="height:1.668ex;vertical-align:-0.666ex;"/> — числа, що ставляться у відповідність постачальникам і споживачам та використовуються для перевірки плану на оптимальність. Економічно їх можна трактувати як умовні «ціни» продукту в пунктах відправлення й призначення.</p>
+<p><strong>Оцінка вільної клітинки</strong> <img alt="\Delta_{ij} = u_i + v_j - c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f84f0a78431.svg" style="height:2.286ex;vertical-align:-0.666ex;"/> — число, що показує, на скільки зміниться вартість перевезення однієї одиниці продукту, якщо ввести цю клітинку в план.</p>
+<p><strong>Цикл перерахунку</strong> — замкнена ламана лінія, що починається у вільній клітинці, проходить лише через базисні клітинки і має вершини, по черзі з’єднані горизонтальними та вертикальними ланками.</p>
+<h2 id="математична-модель-транспортної-задачі">3. Математична модель транспортної задачі</h2>
+<p>Змінні задачі — обсяги перевезень <img alt="x_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f5473fad754.svg" style="height:1.666ex;vertical-align:-0.666ex;"/>. Цільова функція — сумарна вартість усіх перевезень, яку треба мінімізувати:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Z = \sum_{i=1}^{m}\sum_{j=1}^{n} c_{ij}\,x_{ij} \to \min" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f780016d004.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<p><strong>Обмеження за запасами:</strong> кожен постачальник вивозить увесь свій запас:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sum_{j=1}^{n} x_{ij} = a_i, \quad i = \overline{1,m}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fb17d012216.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<p><strong>Обмеження за попитом:</strong> кожен споживач отримує рівно стільки, скільки йому потрібно:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sum_{i=1}^{m} x_{ij} = b_j, \quad j = \overline{1,n}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f22b699a9a0.svg" style="height:6.354ex;vertical-align:-2.819ex;"/></span></p>
+<p><strong>Умова невід’ємності:</strong> продукт не можна перевезти у зворотному напрямку:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="x_{ij} \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fb5eb07af7e.svg" style="height:2.173ex;vertical-align:-0.666ex;"/></span></p>
+<p><strong>Умова збалансованості</strong> (задача закрита):</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\sum_{i=1}^{m} a_i = \sum_{j=1}^{n} b_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f75bcef4545.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<h3 id="наскрізний-приклад">Наскрізний приклад</h3>
+<p>Далі всі методи демонструються на одному прикладі. Три постачальники мають запаси 60, 40 і 35 одиниць продукту, чотири споживачі — попит 40, 25, 20 і 50 одиниць. Тарифи наведено в таблиці.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5</td>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4</td>
+<td>2</td>
+<td>6</td>
+<td>3</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сумарні запаси <img alt="60 + 40 + 35 = 135" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f507011be8c.svg" style="height:1.717ex;vertical-align:-0.186ex;"/> дорівнюють сумарному попиту <img alt="40 + 25 + 20 + 50 = 135" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f7c84f26ff3.svg" style="height:1.717ex;vertical-align:-0.186ex;"/>, отже задача закрита. Її модель:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="Z = 5x_{11} + 4x_{12} + x_{13} + 2x_{14} + 4x_{21} + 2x_{22} + 6x_{23} + 3x_{24} + 7x_{31} + 3x_{32} + 5x_{33} + 4x_{34} \to \min" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f082b1da982.svg" style="height:1.92ex;vertical-align:-0.375ex;"/></span></p>
+<p>за умов <img alt="x_{11} + x_{12} + x_{13} + x_{14} = 60" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f8eccb00470.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>, <img alt="x_{21} + x_{22} + x_{23} + x_{24} = 40" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f9c1f230d4e.svg" style="height:1.906ex;vertical-align:-0.375ex;"/>, <img alt="x_{31} + x_{32} + x_{33} + x_{34} = 35" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe86816adb6.svg" style="height:1.881ex;vertical-align:-0.375ex;"/> (запаси), <img alt="x_{11} + x_{21} + x_{31} = 40" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/ff934fd822e.svg" style="height:1.906ex;vertical-align:-0.375ex;"/>, <img alt="x_{12} + x_{22} + x_{32} = 25" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f6459f68c07.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>, <img alt="x_{13} + x_{23} + x_{33} = 20" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/ff6691aa264.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>, <img alt="x_{14} + x_{24} + x_{34} = 50" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f4e8e6ea96f.svg" style="height:1.881ex;vertical-align:-0.375ex;"/> (попит), <img alt="x_{ij} \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f2c567758bb.svg" style="height:2.173ex;vertical-align:-0.666ex;"/>.</p>
+<h2 id="властивості-транспортної-задачі">4. Властивості транспортної задачі</h2>
+<p><strong>1. Закрита транспортна задача завжди має оптимальний розв’язок.</strong> Допустимий план існує завжди: наприклад, <img alt="x_{ij} = a_i b_j / S" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f94ac73298f.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>, де <img alt="S" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f3f7d7ab548.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> — сумарний обсяг. А оскільки всі <img alt="x_{ij} \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f2c567758bb.svg" style="height:2.173ex;vertical-align:-0.666ex;"/> і тарифи невід’ємні, цільова функція обмежена знизу, тож мінімум досягається.</p>
+<p><strong>2. Опорний план містить рівно <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> базисних клітинок.</strong> Система обмежень містить <img alt="m + n" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f36f45ebb35.svg" style="height:1.505ex;vertical-align:-0.186ex;"/> рівнянь, але вони лінійно залежні: сума всіх рівнянь за запасами дорівнює сумі всіх рівнянь за попитом (обидві дорівнюють <img alt="S" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f3f7d7ab548.svg" style="height:1.645ex;vertical-align:-0.05ex;"/>). Тому одне рівняння завжди «зайве», і ранг системи дорівнює <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>. Для нашого прикладу <img alt="m + n - 1 = 3 + 4 - 1 = 6" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa1b2a4c683.svg" style="height:1.717ex;vertical-align:-0.186ex;"/>.</p>
+<p><strong>3. Цілочисловість.</strong> Якщо всі запаси й попит — цілі числа, то будь-який опорний план, а отже й оптимальний, також цілочисловий. Тому в транспортній задачі не виникає «дробових вантажівок».</p>
+<p><strong>4. Спеціальна структура.</strong> Кожна змінна входить рівно в два обмеження з коефіцієнтом 1. Саме тому для транспортної задачі існують спеціальні методи, простіші за загальний симплекс-метод: вони працюють безпосередньо з таблицею.</p>
+<h2 id="побудова-початкового-опорного-плану">5. Побудова початкового опорного плану</h2>
+<p>Розв’язання складається з двох етапів: спершу будують <strong>початковий опорний план</strong>, потім <strong>покращують</strong> його до оптимального. Розглянемо чотири методи першого етапу. У таблицях нижче в кожній клітинці зліва стоїть тариф, справа — перевезення; прочерк означає вільну клітинку.</p>
+<h3 id="метод-північно-західного-кута">5.1. Метод північно-західного кута</h3>
+<p><strong>Алгоритм.</strong> Заповнення починають з лівої верхньої («північно-західної») клітинки <img alt="x_{11}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f22a83f3738.svg" style="height:1.339ex;vertical-align:-0.339ex;"/>, записуючи в неї <img alt="\min(a_1, b_1)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fab7e814c70.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Якщо вичерпано запас постачальника, переходять униз, на наступний рядок; якщо задоволено попит споживача — праворуч, на наступний стовпець. Процес повторюють, доки не буде вичерпано всі запаси.</p>
+<p>Метод <strong>не враховує тарифів</strong>, тому дає план, зазвичай далекий від оптимального. Зате він найпростіший і завжди дає опорний план.</p>
+<p><strong>Приклад.</strong> Послідовність заповнення: x11 = 40; x12 = 20; x22 = 5; x23 = 20; x24 = 15; x34 = 35.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ <strong>40</strong></td>
+<td>4 │ <strong>20</strong></td>
+<td>1 │ —</td>
+<td>2 │ —</td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ —</td>
+<td>2 │ <strong>5</strong></td>
+<td>6 │ <strong>20</strong></td>
+<td>3 │ <strong>15</strong></td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ —</td>
+<td>3 │ —</td>
+<td>5 │ —</td>
+<td>4 │ <strong>35</strong></td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Z = 5·40 + 4·20 + 2·5 + 6·20 + 3·15 + 4·35 = 595" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fce6f0a85c2.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</p>
+<h3 id="метод-мінімальної-вартості">5.2. Метод мінімальної вартості</h3>
+<p><strong>Алгоритм.</strong> На кожному кроці серед незаповнених клітинок обирають клітинку з <strong>найменшим тарифом</strong> і записують у неї максимально можливе перевезення <img alt="\min(a_i, b_j)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f98c9ca3e37.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>. Рядок чи стовпець, запас чи попит якого вичерпано, викреслюють. Якщо однакових мінімальних тарифів кілька, беруть будь-який (у прикладі — перший за порядком).</p>
+<p><strong>Приклад.</strong> Найменший тариф <img alt="c_{13} = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f89e43ba574.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>, тож першою заповнюємо <img alt="x_{13}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/ffe0aab6e13.svg" style="height:1.375ex;vertical-align:-0.375ex;"/>. Послідовність: x13 = 20; x14 = 40; x22 = 25; x24 = 10; x21 = 5; x31 = 35.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>1 │ <strong>20</strong></td>
+<td>2 │ <strong>40</strong></td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ <strong>5</strong></td>
+<td>2 │ <strong>25</strong></td>
+<td>6 │ —</td>
+<td>3 │ <strong>10</strong></td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ <strong>35</strong></td>
+<td>3 │ —</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Z = 1·20 + 2·40 + 4·5 + 2·25 + 3·10 + 7·35 = 445" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/ffd4b165b0d.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</p>
+<h3 id="метод-подвійної-переваги">5.3. Метод подвійної переваги</h3>
+<p><strong>Алгоритм.</strong> Перед заповненням у кожному рядку позначають клітинку з мінімальним тарифом, а потім так само в кожному стовпці. Клітинки, позначені двічі (мінімальні і в рядку, і в стовпці), заповнюють першими; потім — позначені один раз; решту — за методом мінімальної вартості.</p>
+<p><strong>Приклад.</strong> Двічі позначені клітинки <img alt="(1,3)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/ff5195fd6cc.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> з тарифом 1 і <img alt="(2,2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fbc6fb60bf8.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> з тарифом 2. Один раз позначені <img alt="(1,4)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fcfd9564442.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="(2,1)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/faa730cffa9.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="(3,2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fcb99129d52.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Послідовність: x13 = 20; x22 = 25; x14 = 40; x21 = 15; x34 = 10; x31 = 25.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>1 │ <strong>20</strong></td>
+<td>2 │ <strong>40</strong></td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ <strong>15</strong></td>
+<td>2 │ <strong>25</strong></td>
+<td>6 │ —</td>
+<td>3 │ —</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ <strong>25</strong></td>
+<td>3 │ —</td>
+<td>5 │ —</td>
+<td>4 │ <strong>10</strong></td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Z = 1·20 + 2·40 + 4·15 + 2·25 + 7·25 + 4·10 = 425" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fdf1b21eb4c.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</p>
+<h3 id="метод-апроксимації-фогеля">5.4. Метод апроксимації Фогеля</h3>
+<p><strong>Алгоритм.</strong> Для кожного рядка й стовпця обчислюють <strong>штраф</strong> — різницю між двома найменшими тарифами. Штраф показує, скільки ми «втратимо» на кожній одиниці продукту, якщо не використаємо найдешевший маршрут цього рядка чи стовпця. Обирають рядок або стовпець із <strong>найбільшим</strong> штрафом і заповнюють у ньому клітинку з найменшим тарифом. Після кожного кроку штрафи перераховують для незакреслених рядків і стовпців.</p>
+<p><strong>Приклад.</strong> На першому кроці штрафи рядків дорівнюють 1, 1, 1, а стовпців — 1, 1, 4, 1. Найбільший штраф 4 має стовпець B3, і в ньому найменший тариф <img alt="c_{13} = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f89e43ba574.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>. Послідовність: x13 = 20; x14 = 40; x21 = 40; x31 = 0; x34 = 10; x32 = 25.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>1 │ <strong>20</strong></td>
+<td>2 │ <strong>40</strong></td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ <strong>40</strong></td>
+<td>2 │ —</td>
+<td>6 │ —</td>
+<td>3 │ —</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ <strong>0</strong></td>
+<td>3 │ <strong>25</strong></td>
+<td>5 │ —</td>
+<td>4 │ <strong>10</strong></td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Z = 1·20 + 2·40 + 4·40 + 3·25 + 4·10 = 375" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fd8d7da2cbd.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</p>
+<p>Зверніть увагу: цей план <strong>вироджений</strong>. Ненульових перевезень лише 5, а має бути <img alt="m + n - 1 = 6" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f3d017994c9.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>. На кроці, коли одночасно вичерпуються і запас, і попит, клітинку <img alt="(3,1)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f506bf32856.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> внесено в базис з нульовим перевезенням (виділено <strong>0</strong>). Без неї неможливо обчислити потенціали (розділ 7.2).</p>
+<h3 id="порівняння-методів">5.5. Порівняння методів</h3>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Метод</th>
+<th>Z</th>
+<th>Відхилення від оптимуму</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Північно-західного кута</td>
+<td>595</td>
+<td>+220 (59 %)</td>
+</tr>
+<tr class="even">
+<td>Мінімальної вартості</td>
+<td>445</td>
+<td>+70 (19 %)</td>
+</tr>
+<tr class="odd">
+<td>Подвійної переваги</td>
+<td>425</td>
+<td>+50 (13 %)</td>
+</tr>
+<tr class="even">
+<td>Апроксимації Фогеля</td>
+<td>375</td>
+<td>0 — план одразу оптимальний</td>
+</tr>
+</tbody>
+</table></div>
+<p>Що краще метод враховує тарифи, то ближчий до оптимуму початковий план і то менше ітерацій знадобиться на другому етапі. Проте жоден із методів не гарантує оптимальності, тому план обов’язково перевіряють методом потенціалів. В інших задачах порядок методів за якістю може бути іншим.</p>
+<h2 id="метод-потенціалів">6. Метод потенціалів</h2>
+<h3 id="звідки-беруться-потенціали">6.1. Звідки беруться потенціали</h3>
+<p>До транспортної задачі, як до будь-якої задачі лінійного програмування, можна записати <strong>двоїсту задачу</strong> (див. Тему #02). Її змінні — це саме потенціали <img alt="u_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f763e660ae2.svg" style="height:1.357ex;vertical-align:-0.357ex;"/> (для кожного обмеження за запасами) і <img alt="v_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/feef15f764e.svg" style="height:1.668ex;vertical-align:-0.666ex;"/> (для кожного обмеження за попитом). Обмеження двоїстої задачі мають вигляд <img alt="u_i + v_j \le c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f2dd34f946c.svg" style="height:2.105ex;vertical-align:-0.666ex;"/>.</p>
+<p>За теорією двоїстості план оптимальний тоді й лише тоді, коли:</p>
+<ul>
+<li>для <strong>базисних</strong> клітинок виконується рівність <img alt="u_i + v_j = c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe963c3310a.svg" style="height:1.985ex;vertical-align:-0.666ex;"/>;</li>
+<li>для <strong>вільних</strong> клітинок виконується нерівність <img alt="u_i + v_j \le c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f2dd34f946c.svg" style="height:2.105ex;vertical-align:-0.666ex;"/>, тобто <img alt="\Delta_{ij} \le 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f7e3328078f.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>.</li>
+</ul>
+<p>Отже, <strong>критерій оптимальності</strong>: опорний план оптимальний, якщо всі оцінки вільних клітинок <img alt="\Delta_{ij} = u_i + v_j - c_{ij} \le 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fba46fa5623.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>.</p>
+<h3 id="алгоритм">6.2. Алгоритм</h3>
+<ol type="1">
+<li><strong>Обчислити потенціали.</strong> Для <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> базисних клітинок записати рівняння <img alt="u_i + v_j = c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe963c3310a.svg" style="height:1.985ex;vertical-align:-0.666ex;"/>. Невідомих <img alt="m + n" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f36f45ebb35.svg" style="height:1.505ex;vertical-align:-0.186ex;"/>, а рівнянь на одне менше, тож один потенціал задають довільно (зазвичай <img alt="u_1 = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fd1a9a3c93f.svg" style="height:1.846ex;vertical-align:-0.339ex;"/>), решту знаходять послідовно.</li>
+<li><strong>Обчислити оцінки</strong> <img alt="\Delta_{ij} = u_i + v_j - c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f84f0a78431.svg" style="height:2.286ex;vertical-align:-0.666ex;"/> для всіх вільних клітинок.</li>
+<li><strong>Перевірити критерій.</strong> Якщо всі <img alt="\Delta_{ij} \le 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f7e3328078f.svg" style="height:2.286ex;vertical-align:-0.666ex;"/> — план оптимальний, кінець.</li>
+<li><strong>Вибрати клітинку для введення</strong> — вільну клітинку з найбільшою додатною оцінкою.</li>
+<li><strong>Побудувати цикл перерахунку</strong> від цієї клітинки через базисні. Вершинам циклу по черзі присвоюють знаки «+» і «−», починаючи з «+» у введеній клітинці.</li>
+<li><strong>Знайти</strong> <img alt="\theta" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f546d35e11e.svg" style="height:1.618ex;vertical-align:-0.023ex;"/> — найменше перевезення серед клітинок зі знаком «−». Додати <img alt="\theta" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f546d35e11e.svg" style="height:1.618ex;vertical-align:-0.023ex;"/> до «плюсових» клітинок і відняти від «мінусових». Клітинка, що стала нульовою, виходить з базису.</li>
+<li>Повернутися до кроку 1.</li>
+</ol>
+<p>Кожна ітерація зменшує вартість рівно на <img alt="\Delta_{ij} \cdot \theta" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f97c30b3eea.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>. Це зручна перевірка правильності обчислень.</p>
+<h3 id="приклад-покращення-плану-мінімальної-вартості">6.3. Приклад: покращення плану мінімальної вартості</h3>
+<p>Візьмемо опорний план методу мінімальної вартості (<img alt="Z = 445" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fac4e2a0354.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>).</p>
+<p><strong>Ітерація 1.</strong> Покладаємо <img alt="u_1 = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fd1a9a3c93f.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> і з базисних клітинок знаходимо: <img alt="v_3 = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa534e3bc77.svg" style="height:1.881ex;vertical-align:-0.375ex;"/>, <img alt="v_4 = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe685100978.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> (з клітинок 13 і 14), <img alt="u_2 = 3 - 2 = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f4acf27d1f3.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> (з 24), <img alt="v_1 = 4 - 1 = 3" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa5fdd7b7c6.svg" style="height:1.871ex;vertical-align:-0.339ex;"/>, <img alt="v_2 = 2 - 1 = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f553095053f.svg" style="height:1.846ex;vertical-align:-0.339ex;"/> (з 21 і 22), <img alt="u_3 = 7 - 3 = 4" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa50e6371bf.svg" style="height:1.906ex;vertical-align:-0.375ex;"/> (з 31). Отже, <img alt="u = (0, 1, 4)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa97b145a2b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="v = (3, 1, 1, 2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fd085a66651.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+<th>uᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>1 │ <strong>20</strong></td>
+<td>2 │ <strong>40</strong></td>
+<td>60</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ <strong>5</strong></td>
+<td>2 │ <strong>25</strong></td>
+<td>6 │ —</td>
+<td>3 │ <strong>10</strong></td>
+<td>40</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ <strong>35</strong></td>
+<td>3 │ —</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>35</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>vⱼ</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Оцінки вільних клітинок: Δ11 = -2, Δ12 = -3, Δ23 = -4, Δ32 = 2, Δ33 = 0, Δ34 = 2. Додатні оцінки мають клітинки 32 і 34 (обидві по 2), тож план <strong>не оптимальний</strong>. Вводимо клітинку <strong>x32</strong>. Цикл: x32 → x31 → x21 → x22 зі знаками +, −, +, −. Серед «мінусових» клітинок найменше перевезення <img alt="\theta = 25" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f6d68b830c9.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>, і клітинка x22 виходить з базису. Нова вартість: <img alt="Z = 445 - 2 \cdot 25 = 395" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f8585bd7734.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</p>
+<p><strong>Ітерація 2.</strong> Нові потенціали: <img alt="u = (0, 1, 4)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa97b145a2b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="v = (3, -1, 1, 2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f709fb8bd2e.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+<th>uᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>1 │ <strong>20</strong></td>
+<td>2 │ <strong>40</strong></td>
+<td>60</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ <strong>30</strong></td>
+<td>2 │ —</td>
+<td>6 │ —</td>
+<td>3 │ <strong>10</strong></td>
+<td>40</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ <strong>10</strong></td>
+<td>3 │ <strong>25</strong></td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>35</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>vⱼ</td>
+<td>3</td>
+<td>-1</td>
+<td>1</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Оцінки: Δ11 = -2, Δ12 = -5, Δ22 = -2, Δ23 = -4, Δ33 = 0, Δ34 = 2. Єдина додатна оцінка <img alt="\Delta_{34} = 2" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f8183d5dc53.svg" style="height:1.994ex;vertical-align:-0.375ex;"/>, тож вводимо клітинку <strong>x34</strong>. Цикл: x34 → x31 → x21 → x24, <img alt="\theta = 10" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f4f71e3e932.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>, з базису виходить x24. Нова вартість: <img alt="Z = 395 - 2 \cdot 10 = 375" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f56ff1a5e88.svg" style="height:1.731ex;vertical-align:-0.186ex;"/>.</p>
+<p><strong>Ітерація 3 (перевірка).</strong> Потенціали: <img alt="u = (0, -1, 2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f7b91e3d644.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="v = (5, 1, 1, 2)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fb45177a622.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Оцінки: Δ11 = 0, Δ12 = -3, Δ22 = -2, Δ23 = -6, Δ24 = -2, Δ33 = -2. Усі <img alt="\Delta_{ij} \le 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f7e3328078f.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>, отже план <strong>оптимальний</strong>:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>Запас aᵢ</th>
+<th>uᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 │ —</td>
+<td>4 │ —</td>
+<td>1 │ <strong>20</strong></td>
+<td>2 │ <strong>40</strong></td>
+<td>60</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>4 │ <strong>40</strong></td>
+<td>2 │ —</td>
+<td>6 │ —</td>
+<td>3 │ —</td>
+<td>40</td>
+<td>-1</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>7 │ <strong>0</strong></td>
+<td>3 │ <strong>25</strong></td>
+<td>5 │ —</td>
+<td>4 │ <strong>10</strong></td>
+<td>35</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Попит bⱼ</td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>50</td>
+<td>135</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>vⱼ</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Z_{\min} = 1·20 + 2·40 + 4·40 + 3·25 + 4·10 = 375" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f751cbfcade.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>.</p>
+<p><strong>Відповідь.</strong> Постачальник A1 відправляє 20 одиниць споживачу B3 і 40 — споживачу B4; A2 відправляє 40 одиниць споживачу B1; A3 відправляє 25 одиниць споживачу B2 і 10 — споживачу B4. Мінімальна вартість перевезень — 375 грошових одиниць.</p>
+<p>Зверніть увагу на оцінку <img alt="\Delta_{11} = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f55fbb9fe02.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> у фінальній таблиці. Зазвичай нульова оцінка вільної клітинки вказує на <strong>альтернативний оптимум</strong> — інший план з тією самою вартістю. Але тут план вироджений: цикл для клітинки 11 (x11 → x14 → x34 → x31) проходить через базисну клітинку x31 з нульовим перевезенням, тому <img alt="\theta = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe034345b65.svg" style="height:1.781ex;vertical-align:-0.186ex;"/> і план не зміниться. Отже, у виродженому плані нульова оцінка ще не доводить існування альтернативного оптимуму; у цій задачі оптимальний план єдиний.</p>
+<h2 id="особливі-випадки">7. Особливі випадки</h2>
+<h3 id="відкрита-транспортна-задача">7.1. Відкрита транспортна задача</h3>
+<p>Якщо <strong>запаси перевищують попит</strong> (<img alt="\sum a_i &gt; \sum b_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f44c2347291.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>), уводять фіктивного споживача <img alt="B_{n+1}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f7cac24ad7c.svg" style="height:2.016ex;vertical-align:-0.471ex;"/> з попитом <img alt="\sum a_i - \sum b_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f5071955b80.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> і нульовими тарифами. Перевезення до нього означає, що продукт залишився на складі постачальника.</p>
+<p>Якщо <strong>попит перевищує запаси</strong> (<img alt="\sum b_j &gt; \sum a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/ffefcff7cad.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>), уводять фіктивного постачальника <img alt="A_{m+1}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f56770932c1.svg" style="height:2.09ex;vertical-align:-0.471ex;"/> із запасом <img alt="\sum b_j - \sum a_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f9a397f4e9a.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> і нульовими тарифами. Перевезення від нього означає незадоволений попит.</p>
+<p>Після цього задача стає закритою й розв’язується звичайними методами. Приблизно третина варіантів практичної роботи #02 — відкриті задачі.</p>
+<h3 id="виродження">7.2. Виродження</h3>
+<p>План вироджений, якщо ненульових перевезень менше за <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>. Це трапляється, коли на якомусь кроці одночасно вичерпуються і запас постачальника, і попит споживача. Щоб можна було обчислити потенціали, у базис вносять <strong>нульове перевезення</strong> в одну з клітинок, так щоб не утворився цикл. Наприклад, у плані Фогеля (розділ 5.4) таку роль виконує клітинка <img alt="(3,1)" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f506bf32856.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<p>Виродження може виникнути й під час методу потенціалів, якщо в циклі кілька «мінусових» клітинок мають однакове найменше значення. Тоді одна з них виходить з базису, а решта лишаються в ньому з нулем. Можлива навіть ітерація з <img alt="\theta = 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fe034345b65.svg" style="height:1.781ex;vertical-align:-0.186ex;"/>: план змінюється лише формально, а вартість не зменшується. Так, якщо в нашому прикладі починати з плану північно-західного кута, знадобиться чотири ітерації: <img alt="595 \to 455 \to 455 \to 425 \to 375" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f190a5d7993.svg" style="height:1.581ex;vertical-align:-0.05ex;"/>, і друга з них вироджена.</p>
+<h3 id="заборонені-маршрути">7.3. Заборонені маршрути</h3>
+<p>Якщо перевезення за маршрутом <img alt="A_i \to B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fd720377658.svg" style="height:2.286ex;vertical-align:-0.666ex;"/> неможливе (немає дороги, заборона, відсутність каналу зв’язку), відповідному тарифу надають дуже велике значення <img alt="M" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f0f282be1f9.svg" style="height:1.545ex;vertical-align:0ex;"/>. Тоді оптимізація сама «уникатиме» цієї клітинки. Якщо ж в оптимальному плані така клітинка все-таки має ненульове перевезення, задача не має допустимого розв’язку без забороненого маршруту.</p>
+<h3 id="обмеження-пропускної-здатності">7.4. Обмеження пропускної здатності</h3>
+<p>Якщо маршрут має обмежену пропускну здатність <img alt="x_{ij} \le d_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc7575386c4.svg" style="height:2.236ex;vertical-align:-0.666ex;"/>, задачу вже не можна розв’язати звичайним методом потенціалів. Для неї застосовують модифіковані методи або розв’язують її як загальну задачу лінійного програмування, наприклад засобами MS Excel — надбудовою «Пошук розв’язання» (Тема #01).</p>
+<h3 id="задача-на-максимум">7.5. Задача на максимум</h3>
+<p>Якщо <img alt="c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc1d5b37d6d.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> означають не витрати, а прибуток, задачу розв’язують на максимум. Для цього або змінюють знаки тарифів на протилежні й розв’язують задачу на мінімум, або в методі потенціалів змінюють критерій: план оптимальний, коли всі <img alt="\Delta_{ij} \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f8a79ffd2db.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>.</p>
+<h2 id="типові-помилки">8. Типові помилки</h2>
+<ul>
+<li><strong>Не перевірено збалансованість</strong> перед побудовою плану. Методи побудови опорного плану працюють лише для закритої задачі.</li>
+<li><strong>Не враховано виродження.</strong> Якщо базисних клітинок менше за <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>, частину потенціалів неможливо обчислити.</li>
+<li><strong>Неправильний знак оцінки.</strong> Оцінка <img alt="\Delta_{ij} = u_i + v_j - c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f84f0a78431.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>, а не <img alt="c_{ij} - u_i - v_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f3350ee362e.svg" style="height:1.985ex;vertical-align:-0.666ex;"/>. Переплутаний знак змушує вводити в план невигідні клітинки.</li>
+<li><strong>Цикл, що проходить через вільну клітинку.</strong> Усі вершини циклу, крім початкової, мають бути базисними.</li>
+<li><strong>θ взято з «плюсової» клітинки.</strong> Мінімум шукають лише серед клітинок зі знаком «−».</li>
+<li><strong>Відсутність перевірки.</strong> Після кожної ітерації варто звірити: <img alt="Z_1 = Z_0 - \Delta_{ij} \cdot \theta" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f76d69e0527.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>, де <img alt="Z_0" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f0cf913867c.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> — вартість до ітерації, <img alt="Z_1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fa86c836462.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> — після неї.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Транспортна задача — окремий випадок задачі лінійного програмування зі спеціальною структурою обмежень, завдяки якій її розв’язують простіше, ніж загальним симплекс-методом, безпосередньо в таблиці. Розв’язання складається з двох етапів: побудови опорного плану одним із чотирьох методів і його покращення методом потенціалів, чий критерій оптимальності випливає з теорії двоїстості. Наскрізний приклад показав, що якість початкового плану суттєво впливає на обсяг обчислень: план північно-західного кута на 59 % дорожчий за оптимум, тоді як метод Фогеля в цьому прикладі одразу дав оптимальний план. Модель транспортної задачі застосовна далеко за межами логістики: від розподілу навантаження в комп’ютерних мережах до порівняння розподілів у машинному навчанні.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Сформулюйте економічну постановку транспортної задачі та поясніть зміст її обмежень.</li>
+<li>Чому опорний план закритої транспортної задачі містить рівно <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> базисних клітинок?</li>
+<li>Порівняйте методи північно-західного кута, мінімальної вартості, подвійної переваги й апроксимації Фогеля. Який з них у загальному випадку дає план, ближчий до оптимального, і чому?</li>
+<li>Сформулюйте критерій оптимальності плану через потенціали й поясніть його зв’язок із двоїстою задачею.</li>
+<li>Як розв’язують відкриту транспортну задачу й задачу з виродженим планом?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Транспортна задача</strong> — задача лінійного програмування про план перевезень однорідного продукту від постачальників до споживачів з мінімальними витратами.</li>
+<li><strong>Тариф</strong> — вартість перевезення одиниці продукту від постачальника до споживача.</li>
+<li><strong>Опорний план</strong> — допустимий план з <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/> базисними клітинками, з яких неможливо утворити цикл.</li>
+<li><strong>Вироджений план</strong> — опорний план, у якому ненульових перевезень менше за <img alt="m + n - 1" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/fc70f1ab563.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>.</li>
+<li><strong>Потенціали</strong> — змінні двоїстої задачі <img alt="u_i" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f763e660ae2.svg" style="height:1.357ex;vertical-align:-0.357ex;"/>, <img alt="v_j" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/feef15f764e.svg" style="height:1.668ex;vertical-align:-0.666ex;"/>, що використовуються для перевірки плану на оптимальність.</li>
+<li><strong>Оцінка вільної клітинки</strong> — величина <img alt="\Delta_{ij} = u_i + v_j - c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/811292/f84f0a78431.svg" style="height:2.286ex;vertical-align:-0.666ex;"/>; додатна оцінка свідчить, що план можна покращити.</li>
+<li><strong>Цикл перерахунку</strong> — замкнена ламана через вільну клітинку й базисні клітинки для переходу до нового опорного плану.</li>
+<li><strong>Фіктивний постачальник (споживач)</strong> — умовний пункт з нульовими тарифами, що зводить відкриту задачу до закритої.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0.</li>
+<li>Кузьмичов А. І. Оптимізаційні методи і моделі : моделювання засобами MS Excel : навч. посіб. Київ : Ліра-К, 2021. 214 с. ISBN 978-617-520-758-1.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-praktychnoi-roboty-01.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до практичної роботи #01</span>
+        </a>
+        
+        
+        <a href="praktychna-robota-02-optymalnyi-plan-perevezen.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Практична робота #02. Оптимальний план перевезень</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811293/EPV-02-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #02. Транспортна задача (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>222 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/811294/EPV-02-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #02. Транспортна задача</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>82 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="praktychna-robota-02-optymalnyi-plan-perevezen.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Практична робота #02. Оптимальний план перевезень</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-praktychnoi-roboty-02.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до практичної роботи #02</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

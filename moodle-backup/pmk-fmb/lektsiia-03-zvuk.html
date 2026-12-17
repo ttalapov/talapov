@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #03. Звук — Програмування мікроконтролерів</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #03. Звук Мета і завдання лекції Ознайомити студентів із п’єзовипромінювачем, …">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(31 79 143)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 31 79 143; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Програмування мікроконтролерів</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Програмування мікроконтролерів</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s03" class="hover:text-accent">Тема #03. Звук</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #03. Звук</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/114/PMK-03-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-03.-звук">Тема #03. Звук</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів із п’єзовипромінювачем, функціями <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone()</code>, записом мелодії масивами нот і власними функціями C++; навчити створювати звукові сигнали, мелодії й сирену зі світловою індикацією.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: як п’єзовипромінювач перетворює імпульси на звук і як частота пов’язана з висотою тону; що роблять <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone()</code> і чому <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> не чекає завершення звуку; як записати мелодію двома масивами; як оголосити й викликати власну функцію з параметрами; <strong>вміти</strong>: підключити п’єзовипромінювач, відтворити мелодію з таблиці нот, написати функцію для повторюваних дій, знайти помилки з паузами й аргументами функцій.</p>
+<hr/>
+<h2 id="вступ-звук-у-пристроях">1. Вступ: звук у пристроях</h2>
+<p>Мікрохвильова піч пищить, коли страва готова, парктронік частішає сигнал біля перешкоди, сигналізація вмикає сирену, а дверний дзвінок грає мелодію. Звук — найпростіший спосіб привернути увагу людини, навіть коли вона не дивиться на пристрій. Для цього досить п’єзовипромінювача за кілька гривень і однієї функції Arduino — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code>.</p>
+<p>Звук — це коливання повітря. Чим частіше коливання, тим вищий тон: 440 коливань за секунду (440 Гц) — нота «ля» першої октави, за якою налаштовують музичні інструменти. Людина чує приблизно від 20 Гц до 20 000 Гц.</p>
+<p>Новий шар C++ — <strong>власні функції</strong>. Мелодія чи сирена складається з однакових кроків «зіграти ноту — почекати», і замість того щоб повторювати ці рядки, їх збирають у функцію з параметрами — так само, як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">function</code> у JavaScript чи <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">def</code> у Python.</p>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>П’єзовипромінювач</strong> — це пластинка з п’єзокераміки, що вигинається від напруги й так створює звук; пасивний звучить із частотою сигналу, який на нього подають.</p>
+<p><strong>Частота звуку</strong> — це кількість коливань за секунду, що визначає висоту тону; вимірюють у герцах (Гц).</p>
+<p><strong>tone()</strong> — це функція Arduino, що подає на вивід прямокутні імпульси заданої частоти; з третім параметром звук сам вимикається через задану кількість мілісекунд.</p>
+<p><strong>noTone()</strong> — це функція, що зупиняє звук, запущений <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code>.</p>
+<p><strong>Нота</strong> — це звук певної частоти; у скетчі її задають константою з частотою в герцах.</p>
+<p><strong>Функція</strong> — це іменований фрагмент коду, який виконується під час виклику; може приймати параметри й повертати значення.</p>
+<p><strong>Параметр</strong> — це змінна в оголошенні функції, що отримує значення (аргумент) під час виклику.</p>
+<h2 id="пєзовипромінювач-і-функція-tone">3. П’єзовипромінювач і функція tone()</h2>
+<h3 id="підключення">3.1. Підключення</h3>
+<p>Пасивний п’єзовипромінювач має два виводи: «+» (довша ніжка або позначка на корпусі) підключають до цифрового виводу Arduino, «−» — до GND. У Tinkercad компонент називається Piezo, у Wokwi — Buzzer (вивід 1 — «−», вивід 2 — «+»). Резистор не обов’язковий: п’єзовипромінювач споживає мало струму. Активний «зумер» із вбудованим генератором пищить сам від постійної напруги й однієї частоти — для мелодій потрібен пасивний.</p>
+<h3 id="функція-tone">3.2. Функція tone()</h3>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone(вивід, частота)</code> запускає звук і повертає керування одразу — звук триває, поки його не зупинить <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone(вивід)</code> або новий <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code>. Форма <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone(вивід, частота, тривалість)</code> сама вимикає звук через задану кількість мілісекунд, але <strong>теж не чекає</strong>: програма йде далі, тож паузу між нотами задають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>.</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Тон 440 Гц (нота «ля» першої октави) на виводі 8: 1 с звучить, 1 с тиша</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span>    <span style="color:#5B6B7C;font-style:italic">// п’єзовипромінювач: «+» — D8, «−» — GND</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUZZER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  tone<span>(</span>BUZZER_PIN<span>,</span> <span style="color:#B35C00">440</span><span>);</span>       <span style="color:#5B6B7C;font-style:italic">// почати звук 440 Гц</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span>  noTone<span>(</span>BUZZER_PIN<span>);</span>          <span style="color:#5B6B7C;font-style:italic">// зупинити звук</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1000</span><span>);</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції на виводі 8 — прямокутні імпульси частотою 440,1 Гц протягом 1000 мс: вивід 1136 мкс у стані <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">HIGH</code> і стільки ж у <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">LOW</code> (рис. 1). Мембрана п’єзовипромінювача вигинається в такт імпульсам — і ми чуємо «ля».</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Сигнал tone(8, 440) у симуляції: перші 6 мс" decoding="async" loading="lazy" src="files/113/fig1.svg" style="width:86.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Сигнал tone(8, 440) у симуляції: перші 6 мс</em></p>
+<h2 id="мелодія-з-масивів">4. Мелодія з масивів</h2>
+<h3 id="дверний-дзвінок">4.1. Дверний дзвінок</h3>
+<p>Наскрізний приклад теми — <strong>дверний дзвінок</strong>, що поступово «розумнішає»: дві ноти, мелодія, сирена зі світлом. Найпростіший дзвінок «дінь-дон» — дві ноти й пауза:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Дверний дзвінок «дінь-дон»: дві ноти й пауза</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> NOTE_E5 <span>=</span> <span style="color:#B35C00">659</span><span>;</span>       <span style="color:#5B6B7C;font-style:italic">// мі другої октави, Гц</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> NOTE_C5 <span>=</span> <span style="color:#B35C00">523</span><span>;</span>       <span style="color:#5B6B7C;font-style:italic">// до другої октави, Гц</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUZZER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  tone<span>(</span>BUZZER_PIN<span>,</span> NOTE_E5<span>,</span> <span style="color:#B35C00">300</span><span>);</span>   <span style="color:#5B6B7C;font-style:italic">// «дінь» 300 мс</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">350</span><span>);</span>                       <span style="color:#5B6B7C;font-style:italic">// tone() не чекає — чекаємо самі</span></span>
+<span>  tone<span>(</span>BUZZER_PIN<span>,</span> NOTE_C5<span>,</span> <span style="color:#B35C00">500</span><span>);</span>   <span style="color:#5B6B7C;font-style:italic">// «дон» 500 мс</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">550</span><span>);</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">2000</span><span>);</span>                      <span style="color:#5B6B7C;font-style:italic">// тиша до наступного дзвінка</span></span>
+<span><span>}</span></span></code></pre>
+<p>Симуляція: «дінь» — 661,4 Гц протягом 298 мс, «дон» — 523,0 Гц протягом 499 мс, повтор — через 2900 мс. Частота «дінь» не рівно 659 Гц: таймер мікроконтролера ділить 16 МГц на ціле число, тож частота береться найближча можлива — відхилення менше за 0,5%, вухо його не чує.</p>
+<h3 id="таблиця-нот-і-два-масиви">4.2. Таблиця нот і два масиви</h3>
+<p>Частоти нот першої октави (округлено до цілих, як у файлі <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">pitches.h</code> прикладів Arduino):</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Нота</th>
+<th>до (C4)</th>
+<th>ре (D4)</th>
+<th>мі (E4)</th>
+<th>фа (F4)</th>
+<th>соль (G4)</th>
+<th>ля (A4)</th>
+<th>сі (B4)</th>
+<th>до (C5)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Частота, Гц</td>
+<td>262</td>
+<td>294</td>
+<td>330</td>
+<td>349</td>
+<td>392</td>
+<td>440</td>
+<td>494</td>
+<td>523</td>
+</tr>
+</tbody>
+</table></div>
+<p>Мелодію записують двома масивами однакової довжини: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NOTES</code> — частоти, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DURS</code> — тривалості в мілісекундах. Нота з номером <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">i</code> — це пара <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">NOTES[i]</code>, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">DURS[i]</code>, а цикл <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">for</code> (Тема #02) програє їх по черзі:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Мелодія з масивів: перша фраза «Оди до радості» (Л. ван Бетховен)</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> NOTE_C4 <span>=</span> <span style="color:#B35C00">262</span><span>,</span> NOTE_D4 <span>=</span> <span style="color:#B35C00">294</span><span>,</span> NOTE_E4 <span>=</span> <span style="color:#B35C00">330</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> NOTE_F4 <span>=</span> <span style="color:#B35C00">349</span><span>,</span> NOTE_G4 <span>=</span> <span style="color:#B35C00">392</span><span>;</span></span>
+<span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// ноти й тривалості — два масиви однакової довжини</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> NOTES<span>[]</span> <span>=</span> <span>{</span>NOTE_E4<span>,</span> NOTE_E4<span>,</span> NOTE_F4<span>,</span> NOTE_G4<span>,</span></span>
+<span>                     NOTE_G4<span>,</span> NOTE_F4<span>,</span> NOTE_E4<span>,</span> NOTE_D4<span>,</span></span>
+<span>                     NOTE_C4<span>,</span> NOTE_C4<span>,</span> NOTE_D4<span>,</span> NOTE_E4<span>,</span></span>
+<span>                     NOTE_E4<span>,</span> NOTE_D4<span>,</span> NOTE_D4<span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> DURS<span>[]</span>  <span>=</span> <span>{</span><span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span></span>
+<span>                     <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">300</span><span>,</span> <span style="color:#B35C00">450</span><span>,</span> <span style="color:#B35C00">150</span><span>,</span> <span style="color:#B35C00">600</span><span>};</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> N <span>=</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>NOTES<span>)</span> <span>/</span> <span style="color:#0B2545;font-weight:bold">sizeof</span><span>(</span>NOTES<span>[</span><span style="color:#B35C00">0</span><span>]);</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> GAP_MS <span>=</span> <span style="color:#B35C00">50</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// коротка тиша між нотами</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUZZER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> i <span>=</span> <span style="color:#B35C00">0</span><span>;</span> i <span>&lt;</span> N<span>;</span> i<span>++)</span> <span>{</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> NOTES<span>[</span>i<span>],</span> DURS<span>[</span>i<span>]);</span></span>
+<span>    delay<span>(</span>DURS<span>[</span>i<span>]</span> <span>+</span> GAP_MS<span>);</span></span>
+<span>  <span>}</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">1500</span><span>);</span>                 <span style="color:#5B6B7C;font-style:italic">// пауза перед повтором</span></span>
+<span><span>}</span></span></code></pre>
+<p>У симуляції прозвучало 15 нот, від першої до останньої — 5497 мс; рис. 2 показує частоту кожної ноти в часі. Між нотами — тиша 50 мс (<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">GAP_MS</code>), без неї дві однакові ноти зливаються в одну довгу.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 2. «Ода до радості»: частоти нот у симуляції" decoding="async" loading="lazy" src="files/113/fig2.svg" style="width:90.0%;max-width:100%;height:auto;"/><br/><em>Рис. 2. «Ода до радості»: частоти нот у симуляції</em></p>
+<h2 id="власні-функції">5. Власні функції</h2>
+<h3 id="оголошення-й-виклик">5.1. Оголошення й виклик</h3>
+<p>Функція в C++ складається з <strong>типу результату</strong>, <strong>імені</strong>, <strong>параметрів</strong> у дужках і <strong>тіла</strong> у фігурних дужках. Тип <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">void</code> означає «нічого не повертає». <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">setup()</code> і <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">loop()</code> — теж функції, лише їх викликає сама плата.</p>
+<div class="table-wrap"><table class="generaltable">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>C++ (Arduino)</th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">void beep(int freq, int ms) { … }</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">def beep(freq, ms):</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">function beep(freq, ms) { … }</code></td>
+</tr>
+<tr class="even">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beep(1500, 100);</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beep(1500, 100)</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beep(1500, 100);</code></td>
+</tr>
+<tr class="odd">
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">int twice(int x) { return 2 * x; }</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">def twice(x): return 2 * x</code></td>
+<td><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">function twice(x) { return 2 * x; }</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>На відміну від Python і JavaScript, у C++ для кожного параметра вказують тип, а кількість аргументів під час виклику має точно збігатися з кількістю параметрів. Функцію оголошують <strong>вище</strong> за місце, де її викликають, — тоді скетч компілюється в будь-якому середовищі (Arduino IDE вміє й інакше, але це не правило C++).</p>
+<h3 id="сирена-зі-світлом">5.2. Сирена зі світлом</h3>
+<p>Третій режим дзвінка — сирена: частота плавно росте від 600 до 1200 Гц і спадає назад, а світлодіод світить, поки тон росте. Повторювані дії зібрано у дві функції: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sweep()</code> змінює частоту в заданому напрямку, <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beep()</code> — короткий сигнал:</p>
+<pre style="background:#F4F7FA;border-left:3px solid #1C7293;padding:6px 9px;margin:8px 0;font-family:'Liberation Mono','Courier New',monospace;line-height:1.35;font-size:13px;white-space:pre;overflow-x:auto;"><code><span><span style="color:#5B6B7C;font-style:italic">// Сирена зі світлом: власні функції sweep() і beep()</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> BUZZER_PIN <span>=</span> <span style="color:#B35C00">8</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> LED_PIN <span>=</span> <span style="color:#B35C00">13</span><span>;</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> F_LOW <span>=</span> <span style="color:#B35C00">600</span><span>;</span>         <span style="color:#5B6B7C;font-style:italic">// нижня частота, Гц</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> F_HIGH <span>=</span> <span style="color:#B35C00">1200</span><span>;</span>       <span style="color:#5B6B7C;font-style:italic">// верхня частота, Гц</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEP_HZ <span>=</span> <span style="color:#B35C00">20</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// крок зміни частоти, Гц</span></span>
+<span><span style="color:#1C7293">const</span> <span style="color:#1C7293">int</span> STEP_MS <span>=</span> <span style="color:#B35C00">10</span><span>;</span>        <span style="color:#5B6B7C;font-style:italic">// тривалість одного кроку, мс</span></span>
+<span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// Плавно змінити частоту від from до to; світлодіод — стан led</span></span>
+<span><span style="color:#1C7293">void</span> sweep<span>(</span><span style="color:#1C7293">int</span> from<span>,</span> <span style="color:#1C7293">int</span> to<span>,</span> <span style="color:#1C7293">int</span> led<span>)</span> <span>{</span></span>
+<span>  digitalWrite<span>(</span>LED_PIN<span>,</span> led<span>);</span></span>
+<span>  <span style="color:#1C7293">int</span> step <span>=</span> <span>(</span>to <span>&gt;</span> from<span>)</span> <span>?</span> STEP_HZ <span>:</span> <span>-</span>STEP_HZ<span>;</span>   <span style="color:#5B6B7C;font-style:italic">// угору чи вниз</span></span>
+<span>  <span style="color:#0B2545;font-weight:bold">for</span> <span>(</span><span style="color:#1C7293">int</span> f <span>=</span> from<span>;</span> f <span>!=</span> to<span>;</span> f <span>+=</span> step<span>)</span> <span>{</span></span>
+<span>    tone<span>(</span>BUZZER_PIN<span>,</span> f<span>);</span></span>
+<span>    delay<span>(</span>STEP_MS<span>);</span></span>
+<span>  <span>}</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#5B6B7C;font-style:italic">// Короткий сигнал: частота freq, тривалість ms</span></span>
+<span><span style="color:#1C7293">void</span> beep<span>(</span><span style="color:#1C7293">int</span> freq<span>,</span> <span style="color:#1C7293">int</span> ms<span>)</span> <span>{</span></span>
+<span>  tone<span>(</span>BUZZER_PIN<span>,</span> freq<span>);</span></span>
+<span>  delay<span>(</span>ms<span>);</span></span>
+<span>  noTone<span>(</span>BUZZER_PIN<span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> setup<span>()</span> <span>{</span></span>
+<span>  pinMode<span>(</span>BUZZER_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  pinMode<span>(</span>LED_PIN<span>,</span> OUTPUT<span>);</span></span>
+<span>  beep<span>(</span><span style="color:#B35C00">1500</span><span>,</span> <span style="color:#B35C00">100</span><span>);</span>             <span style="color:#5B6B7C;font-style:italic">// сигнал увімкнення</span></span>
+<span>  delay<span>(</span><span style="color:#B35C00">300</span><span>);</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span style="color:#1C7293">void</span> loop<span>()</span> <span>{</span></span>
+<span>  sweep<span>(</span>F_LOW<span>,</span> F_HIGH<span>,</span> HIGH<span>);</span>  <span style="color:#5B6B7C;font-style:italic">// угору — світлодіод світить</span></span>
+<span>  sweep<span>(</span>F_HIGH<span>,</span> F_LOW<span>,</span> LOW<span>);</span>   <span style="color:#5B6B7C;font-style:italic">// униз — не світить</span></span>
+<span><span>}</span></span></code></pre>
+<p>Вираз <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">(to &gt; from) ? STEP_HZ : -STEP_HZ</code> — <strong>умовний оператор</strong>: якщо <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">to &gt; from</code>, береться <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">STEP_HZ</code>, інакше <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">-STEP_HZ</code>. Тож одна функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sweep()</code> вміє і вгору, і вниз.</p>
+<p>Симуляція: сигнал увімкнення — 1506,1 Гц, 100 мс; далі частота росте приблизно на 100 Гц кожні 50 мс (кроки по 20 Гц через 10 мс) до верхньої частоти <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">F_HIGH</code> і так само спадає; світлодіод перемикається кожні 305 мс — на початку кожного проходу (рис. 3).</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 3. Сирена: частота тону й стан світлодіода в симуляції" decoding="async" loading="lazy" src="files/113/fig3.svg" style="width:90.0%;max-width:100%;height:auto;"/><br/><em>Рис. 3. Сирена: частота тону й стан світлодіода в симуляції</em></p>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<ul>
+<li><strong>Пауза в мелодії.</strong> Ноти «тиша» в <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> немає: для паузи в масиві частот ставлять 0 і в циклі замість <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> викликають <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone()</code> (або просто <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>).</li>
+<li><strong>Дві однакові ноти поспіль.</strong> Без короткої тиші між ними вони зливаються в одну довгу — потрібен <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">GAP_MS</code>.</li>
+<li><strong>Одночасно звучить лише один вивід.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> на іншому виводі не працює, доки не викликано <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone()</code> для першого.</li>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> і ШІМ на виводах 3 і 11.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> використовує таймер 2 — ШІМ на виводах 3 і 11 зникає. У симуляції світлодіод на D11 зі значенням <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite(11, 64)</code> після першого <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> гасне: заповнення 64 → 0.</li>
+<li><strong>Низькі частоти.</strong> Найнижча частота <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> на Arduino Uno — 31 Гц; п’єзовипромінювач і так погано відтворює звуки нижче кількох сотень герц.</li>
+<li><strong>Крок сирени не ділить діапазон.</strong> Якщо (верхня − нижня частота) не ділиться на крок, умова <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">f != to</code> ніколи не стане хибною — цикл не закінчиться. Тоді умову пишуть як <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">f &lt; to</code> (угору) або <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">f &gt; to</code> (униз).</li>
+</ul>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> із тривалістю без <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>.</strong> Наступний <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> одразу перериває попередній: у симуляції скетча з двома <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> поспіль звучить лише друга нота — 523,0 Гц, 499 мс, а першої не чути зовсім.</li>
+<li><strong>Неправильна кількість аргументів.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beep(1000)</code> для функції з двома параметрами: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">e2_args.ino:14:12: error: too few arguments to function 'void beep(int, int)'</code>.</li>
+<li><strong>Масиви нот і тривалостей різної довжини.</strong> Цикл іде за довжиною масиву нот, і для «зайвих» нот береться випадкове значення за межами масиву тривалостей (Тема #02) — масиви записують парами, рядок під рядком.</li>
+<li><strong>Пасивний і активний зумер.</strong> Активний зумер на <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> дає хрипіння замість мелодії — для мелодій потрібен пасивний п’єзовипромінювач.</li>
+<li><strong>Звук не вимикається.</strong> <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> без тривалості звучить, доки не викликано <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone()</code>; забутий <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">noTone()</code> дає безперервний писк.</li>
+</ul>
+<h2 id="для-допитливих-як-tone-рахує-частоту">8. Для допитливих: як tone() рахує частоту</h2>
+<p><code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> налаштовує таймер 2 так, щоб він викликав переривання двічі за період, і в перериванні перемикає вивід. Половина періоду для 440 Гц — 1 000 000 / 440 / 2 ≈ 1136 мкс — це ціле число тактів таймера, тому частота виходить не довільна, а найближча можлива; для 659 Гц у симуляції вийшло 661,4 Гц.</p>
+<p>Сусідні ноти рівномірно темперованого строю відрізняються в 2^(1/12) ≈ 1,0595 раза, октава — удвічі: «ля» першої октави 440 Гц, «ля» другої — 880 Гц. Тому таблицю нот можна не писати вручну, а обчислити: частота ноти, віддаленої від «ля» на n півтонів, — 440 × 2^(n/12).</p>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>П’єзовипромінювач звучить від прямокутних імпульсів: <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone(8, 440)</code> дає на виводі 440,1 Гц. Функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> не чекає завершення звуку, тому мелодію будують парами «<code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code> — <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>», а ноти й тривалості зберігають у двох масивах: «Ода до радості» з 15 нот триває 5497 мс. Власні функції з параметрами прибирають повтори: одна <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sweep()</code> веде сирену і вгору, і вниз, а світлодіод показує напрямок.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Чому після <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone(вивід, частота, тривалість)</code> потрібен <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">delay()</code>, хоча тривалість уже задано?</li>
+<li>Як записати мелодію двома масивами і що станеться, якщо масиви матимуть різну довжину?</li>
+<li>Порівняйте функцію <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">beep()</code> у C++ і аналогічну функцію в Python: що в C++ потрібно вказати обов’язково?</li>
+<li>Чому світлодіод на виводі 11, керований <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">analogWrite()</code>, гасне після першого виклику <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">tone()</code>?</li>
+<li>Як одна функція <code style="font-family:'Liberation Mono','Courier New',monospace;background:#F4F7FA;padding:0 2px;">sweep()</code> змінює частоту і вгору, і вниз?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>П’єзовипромінювач</strong> — пластинка з п’єзокераміки, що вигинається від напруги й так створює звук.</li>
+<li><strong>Частота звуку</strong> — кількість коливань за секунду, що визначає висоту тону.</li>
+<li><strong>tone()</strong> — функція, що подає на вивід прямокутні імпульси заданої частоти.</li>
+<li><strong>noTone()</strong> — функція, що зупиняє звук, запущений tone().</li>
+<li><strong>Нота</strong> — звук певної частоти, у скетчі — константа з частотою в герцах.</li>
+<li><strong>Функція</strong> — іменований фрагмент коду, що виконується під час виклику.</li>
+<li><strong>Параметр</strong> — змінна в оголошенні функції, що отримує значення під час виклику.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Денисюк В. О., Цирульник С. М. Мікропроцесорні системи управління : навч. посіб. Вінниця : ТВОРИ, 2021. 204 с. ISBN 978-966-949-833-5. URL: https://pdf.lib.vntu.edu.ua/books/2024/Denysjuk_2021_204.pdf. С. 62–68, 145–147.</li>
+</ol>
+<!-- -->
+<ol start="4" style="counter-reset:list-item 3" type="1">
+<li>Прокопенко О. В., Попов М. О., Чумак Г. Л. Мова програмування С/С++. Практикум : навч. посіб. Київ : Київський національний університет імені Тараса Шевченка, 2024. 375 с. URL: https://iht.knu.ua/wp-content/uploads/2024/06/C_C-%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC_2024.pdf. С. 63–68, 77–107.</li>
+</ol>
+<!-- -->
+<ol start="5" style="counter-reset:list-item 4" type="1">
+<li>Технології Інтернету речей в управлінні пристроями на мікроконтролерах : навч. посіб. / І. Ш. Невлюдов, В. А. Андрусевич, С. П. Новоселов, О. Г. Резніченко. Харків : ХНУРЕ, 2023. 214 с. ISBN 978-966-659-364-4. DOI: https://doi.org/10.30837/978-966-659-364-4. С. 17–38.</li>
+</ol>
+<!-- -->
+<ol start="6" style="counter-reset:list-item 5" type="1">
+<li>Бучма І. М. Проєктування та програмування мікропроцесорних пристроїв автоматики : навч. посіб. Львів : Видавець Марченко Т. В., 2026. 161 с. ISBN 978-617-8682-05-7. С. 127–131, 135–137.</li>
+</ol>
+<!-- -->
+<ol start="7" style="counter-reset:list-item 6" type="1">
+<li>Васильєв О. Програмування на С++ в прикладах і задачах : навч. посіб. Київ : Ліра-К, 2026. 382 с. ISBN 978-617-7507-41-2. С. 22–25, 34–42, 52–55.</li>
+</ol>
+<!-- -->
+<ol start="9" style="counter-reset:list-item 8" type="1">
+<li>Крамар С. С. Arduino для вчителя інформатики: віртуальне моделювання та програмування в TinkerCad : практ. посіб. Київ : ІЦО НАПН України, 2025. 71 с. ISBN 978-617-8330-51-4. URL: https://lib.iitta.gov.ua/id/eprint/745320/. С. 49–53.</li>
+</ol>
+<p>Інформаційні ресурси: Language Reference // Arduino Documentation. URL: https://docs.arduino.cc/language-reference/; Circuits // Tinkercad. URL: https://www.tinkercad.com/circuits; Wokwi Docs. URL: https://docs.wokwi.com/.</p>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="sketchi-do-temy-02.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Скетчі до Теми #02</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-03-zvuk.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #03. Звук</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/114/PMK-03-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #03. Звук (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>100 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/115/PMK-03-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #03. Звук</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>216 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-03-zvuk.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #03. Звук</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-03.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #03</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-yellow-50 text-yellow-700 ring-yellow-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="sketchi-do-temy-03.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Скетчі до Теми #03</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Тека з файлами</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

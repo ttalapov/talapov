@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекція #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійного програмування — Теорія ігор та прийняття рішень (Дослідження операцій)</title>
+  <meta name="description" content="📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку. Тема #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійн…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="rgb(33 79 140)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased" style="--accent: 33 79 140; --accent-soft: 234 241 250;">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur no-print">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      
+  <a href="index.html" class="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg><span class="truncate">Теорія ігор та прийняття рішень (Дослідження операцій)</span></a>
+  <span class="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">ФМБ і бакалаври</span>
+
+    </div>
+  </header>
+
+  
+  <div class="border-b border-amber-200 bg-amber-50 no-print" role="status">
+    <div class="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-sm text-amber-900 sm:px-6">
+      <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <p><strong class="font-semibold">Moodle тимчасово недоступний.</strong> Це копія матеріалів курсу. Роботи виконуйте зараз, звіти зберігайте у себе й завантажте в Moodle, коли він запрацює.</p>
+    </div>
+  </div>
+  
+
+  <main id="main" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:pt-12">
+    
+  <nav class="no-print text-sm text-slate-500" aria-label="Навігація">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <!--PORTAL--><li><a href="../index.html" class="hover:text-accent">Усі курси</a></li><li aria-hidden="true">/</li><!--/PORTAL-->
+      
+      
+      <li><a href="index.html" class="hover:text-accent">Дослідження операцій</a></li>
+      <li aria-hidden="true">/</li><li><a href="index.html#s10" class="hover:text-accent">Тема #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійного програмування</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 grid gap-8  lg:grid-cols-[1fr_300px]  ">
+    <article class="reveal min-w-0">
+      <header>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg> Лекція</span>
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Лекція #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійного програмування</h1>
+      </header>
+
+      
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-100 sm:p-8">
+        
+          <div class="mc prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-accent prose-img:rounded-none"><p><a href="files/155/TIPR-09-lecture.pdf">📄 Завантажити лекцію у форматі PDF — для автономного перегляду й друку.</a></p><h1 id="тема-09.-матричні-ігри.-сідлова-точка.-мішані-стратегії.-зведення-до-задачі-лінійного-програмування">Тема #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійного програмування</h1>
+<h2 id="мета-і-завдання-лекції">Мета і завдання лекції</h2>
+<p>Ознайомити студентів з антагоністичними матричними іграми двох осіб, принципами максиміну й мінімаксу, сідловою точкою, мішаними стратегіями та основною теоремою теорії матричних ігор; навчити знаходити нижню й верхню ціну гри, виявляти сідлову точку, спрощувати гру правилом домінування, розв’язувати гру графічним методом і зводити її до пари двоїстих задач лінійного програмування.</p>
+<p>Після вивчення теми студент повинен <strong>знати</strong>: поняття гри, стратегії, платіжної матриці, нижньої й верхньої ціни гри, сідлової точки, мішаної стратегії, зміст теореми фон Неймана й принципу вирівнювання, правило домінування, схему зведення гри до лінійного програмування; <strong>вміти</strong>: обчислювати α і β, знаходити сідлові точки, вилучати доміновані стратегії, розв’язувати ігри 2×n графічно, будувати й розв’язувати задачі ЛП для обох гравців і перевіряти оптимальність знайдених стратегій.</p>
+<hr/>
+<h2 id="вступ-рішення-проти-розумного-суперника">1. Вступ: рішення проти розумного суперника</h2>
+<p>У попередніх темах рішення приймали в середовищі, яке «не протидіє»: ціни, ресурси, оцінки експертів були заданими. У багатьох ситуаціях результат залежить ще й від дій <strong>іншої сторони</strong>, яка має власні цілі й теж діє розумно: конкурент на ринку, суперник у грі, зловмисник, що атакує систему. Теорія ігор вивчає такі <strong>конфліктні ситуації</strong>.</p>
+<p>Основи теорії ігор заклав <strong>Дж. фон Нейман</strong>, який у 1928 році довів теорему про мінімакс — основну теорему теорії матричних ігор. У 1944 році він разом з О. Моргенштерном видав книгу «Теорія ігор і економічна поведінка», з якої теорія ігор стала самостійною наукою. Пізніше <strong>Дж. Неш</strong> узагальнив поняття рівноваги на ігри з довільною кількістю гравців і ненульовою сумою (Нобелівська премія з економіки 1994 року). Уже в Темі #02 ми бачили, що ідея двоїстості в лінійному програмуванні пов’язана з теорією ігор; у цій темі цей зв’язок стане явним.</p>
+<p>Теорія ігор широко застосовується в ІТ:</p>
+<ul>
+<li><strong>кібербезпека</strong>: захисник розподіляє обмежені ресурси, а зловмисник обирає ціль атаки — класична антагоністична гра (наскрізний приклад лекції);</li>
+<li><strong>ігровий штучний інтелект</strong>: алгоритм мінімаксу, на якому ґрунтуються програми для шахів та інших ігор, реалізує принцип «обрати хід, найкращий за найгіршої відповіді суперника»;</li>
+<li><strong>машинне навчання</strong>: генеративно-змагальні мережі навчаються як гра двох нейромереж з протилежними цілями;</li>
+<li><strong>розподіл ресурсів і аукціони</strong> в мережах і онлайн-рекламі.</li>
+</ul>
+<h2 id="основні-поняття-та-визначення">2. Основні поняття та визначення</h2>
+<p><strong>Гра</strong> — математична модель конфліктної ситуації; <strong>гравці</strong> — сторони конфлікту.</p>
+<p><strong>Стратегія</strong> (чиста) — один із можливих варіантів дій гравця. Гравець <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> має <img alt="m" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe805cbc17e.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> стратегій <img alt="A_1, \dots, A_m" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f1fd37bf7a9.svg" style="height:2.059ex;vertical-align:-0.439ex;"/>, гравець <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> — <img alt="n" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fdd35e1d4c4.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> стратегій <img alt="B_1, \dots, B_n" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f34eddbecab.svg" style="height:1.984ex;vertical-align:-0.439ex;"/>.</p>
+<p><strong>Антагоністична гра</strong> (гра з нульовою сумою) — гра двох осіб, у якій виграш одного гравця дорівнює програшу іншого.</p>
+<p><strong>Платіжна матриця</strong> <img alt="C = (c_{ij})" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f863aa74877.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> — матриця розміру <img alt="m \times n" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f73ab08baf6.svg" style="height:1.136ex;vertical-align:-0.025ex;"/>, елемент <img alt="c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fc1d5b37d6d.svg" style="height:1.666ex;vertical-align:-0.666ex;"/> якої — виграш гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> (і програш гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>), якщо <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> обрав стратегію <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/>, а <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> — стратегію <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/>. Гравець <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> обирає <strong>рядок</strong> і прагне максимізувати виграш, гравець <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> обирає <strong>стовпець</strong> і прагне мінімізувати програш.</p>
+<p><strong>Нижня ціна гри</strong> (максимін) <img alt="\alpha = \max_i \min_j c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9ad55ef64f.svg" style="height:2.179ex;vertical-align:-0.666ex;"/> — виграш, який гравець <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> гарантує собі за будь-яких дій <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>.</p>
+<p><strong>Верхня ціна гри</strong> (мінімакс) <img alt="\beta = \min_j \max_i c_{ij}" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f6c8a97dc4c.svg" style="height:2.261ex;vertical-align:-0.666ex;"/> — програш, більше якого гравець <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> гарантовано не віддасть.</p>
+<p><strong>Сідлова точка</strong> — елемент матриці, найменший у своєму рядку й найбільший у своєму стовпці. Існує тоді й лише тоді, коли <img alt="\alpha = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fdb391bdf04.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>.</p>
+<p><strong>Ціна гри</strong> <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> — виграш гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> за оптимальної поведінки обох гравців.</p>
+<p><strong>Мішана стратегія</strong> — розподіл імовірностей на чистих стратегіях: <img alt="p = (p_1, \dots, p_m)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fb35373c988.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> для <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>, <img alt="q = (q_1, \dots, q_n)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f89055f3fb2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> для <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, де всі ймовірності невід’ємні, а їхні суми дорівнюють одиниці.</p>
+<p><strong>Оптимальна стратегія</strong> — стратегія, що гарантує гравцю результат, не гірший за ціну гри, за будь-якої поведінки суперника.</p>
+<p><strong>Домінування</strong> — ситуація, коли одна стратегія не гірша за іншу за будь-якої відповіді суперника; доміновану стратегію можна вилучити з гри.</p>
+<h2 id="постановка-задачі">3. Постановка задачі</h2>
+<h3 id="матрична-гра">3.1. Матрична гра</h3>
+<p>Задано платіжну матрицю <img alt="C" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f8dc3866aca.svg" style="height:1.645ex;vertical-align:-0.05ex;"/> розміру <img alt="m \times n" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f73ab08baf6.svg" style="height:1.136ex;vertical-align:-0.025ex;"/>. Потрібно знайти ціну гри <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> та оптимальні (у загальному випадку мішані) стратегії обох гравців. Гравці ходять одночасно й не знають вибору суперника, але знають матрицю.</p>
+<p>Очікуваний виграш гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>, якщо гравці застосовують мішані стратегії <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> і <img alt="q" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe214d52fca.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="H(p, q) = \sum_{i=1}^{m} \sum_{j=1}^{n} c_{ij}\, p_i\, q_j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9ad14d60c6.svg" style="height:6.549ex;vertical-align:-3.014ex;"/></span></p>
+<h3 id="наскрізний-приклад">3.2. Наскрізний приклад</h3>
+<p>Адміністратор мережі (гравець <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>) обирає спосіб захисту: <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — посилений міжмережевий екран, <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — система виявлення вторгнень, <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> — лише антивірусний захист. Зловмисник (гравець <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>) обирає тип атаки: <img alt="B_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f06bb143e55.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> — DDoS-атака, <img alt="B_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f740aaac987.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> — фішинг, <img alt="B_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3760efc111.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> — SQL-ін’єкція, <img alt="B_4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f247d421ca5.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> — підбір пароля. Елемент матриці — оцінка захищеності системи в балах (виграш адміністратора, який зловмисник прагне зменшити):</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>min рядка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A1</strong></td>
+<td>7</td>
+<td>2</td>
+<td>5</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>A2</strong></td>
+<td>3</td>
+<td>6</td>
+<td>4</td>
+<td>7</td>
+<td>3 ← α</td>
+</tr>
+<tr class="odd">
+<td><strong>A3</strong></td>
+<td>2</td>
+<td>5</td>
+<td>3</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>max стовпця</strong></td>
+<td>7</td>
+<td>6</td>
+<td>5 ← β</td>
+<td>8</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="теоретичні-положення">4. Теоретичні положення</h2>
+<p><strong>1. Завжди <img alt="\alpha \le \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/ff9e365147c.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>.</strong> Нехай <img alt="\alpha" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f4b48300e40.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> досягається в рядку <img alt="i^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f827d0f164a.svg" style="height:1.59ex;vertical-align:-0.025ex;"/>, а <img alt="\beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fceef820749.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> — у стовпці <img alt="j^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f1f79f3cafb.svg" style="height:2.027ex;vertical-align:-0.462ex;"/>. Тоді <img alt="\alpha = \min_j c_{i^* j} \le c_{i^* j^*} \le \max_i c_{i j^*} = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe2c7dcfe3b.svg" style="height:2.261ex;vertical-align:-0.666ex;"/>. Отже, гарантований виграш <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> ніколи не перевищує гарантованого програшу <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>.</p>
+<p><strong>2. Сідлова точка — рівновага.</strong> Якщо <img alt="\alpha = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fdb391bdf04.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, елемент на перетині максимінного рядка й мінімаксного стовпця є сідловою точкою: гравцеві <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> невигідно відхилятися від свого рядка (у стовпці цей елемент найбільший), а гравцеві <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> — від свого стовпця (у рядку він найменший). Ціна гри <img alt="v = \alpha = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fff26763c8d.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, оптимальні стратегії чисті. Якщо сідлових точок кілька, усі вони мають <strong>однакове</strong> значення.</p>
+<p><strong>3. Мішані стратегії.</strong> Якщо <img alt="\alpha &lt; \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f885e9a2dd2.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, будь-яка передбачувана чиста стратегія може бути використана суперником. Гравцям вигідно діяти <strong>випадково</strong> з певними ймовірностями — так суперник не може передбачити вибір.</p>
+<p><strong>4. Основна теорема (Дж. фон Нейман).</strong> Будь-яка скінченна матрична гра має розв’язок у мішаних стратегіях: існують ціна гри <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> і оптимальні стратегії <img alt="p^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f676b69ab51.svg" style="height:2.004ex;vertical-align:-0.439ex;"/>, <img alt="q^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fea681145ab.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> такі, що <img alt="\alpha \le v \le \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fd88a0ff7ef.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> і</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="H(p, q^*) \le v = H(p^*, q^*) \le H(p^*, q)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3a60203c2a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></span></p>
+<p>для будь-яких <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>, <img alt="q" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe214d52fca.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>: жодному гравцеві невигідно відхилятися від оптимальної стратегії в односторонньому порядку.</p>
+<p><strong>5. Принцип вирівнювання.</strong> Якщо гравець <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> застосовує оптимальну стратегію <img alt="p^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f676b69ab51.svg" style="height:2.004ex;vertical-align:-0.439ex;"/>, то кожна чиста стратегія <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/>, яку <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> використовує з додатною ймовірністю, дає <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> <strong>рівно</strong> <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>, а решта — не менше за <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>. Аналогічно для гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>. На цьому принципі ґрунтуються графічний метод і формули для ігор 2×2.</p>
+<p><strong>6. Зв’язок із лінійним програмуванням.</strong> Задачі гравців <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> і <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> є парою <strong>двоїстих</strong> задач лінійного програмування (Тема #02), а рівність їхніх оптимальних значень — це й є теорема фон Неймана. Тому будь-яку матричну гру можна розв’язати симплекс-методом чи надбудовою «Пошук розв’язання».</p>
+<h2 id="методи-розвязання">5. Методи розв’язання</h2>
+<h3 id="нижня-й-верхня-ціна-гри-сідлова-точка">5.1. Нижня й верхня ціна гри, сідлова точка</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Для кожного рядка знайти мінімальний елемент; найбільший із них — нижня ціна гри <img alt="\alpha" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f4b48300e40.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> (максимін).</li>
+<li>Для кожного стовпця знайти максимальний елемент; найменший із них — верхня ціна гри <img alt="\beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fceef820749.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> (мінімакс).</li>
+<li>Якщо <img alt="\alpha = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fdb391bdf04.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> — знайти всі сідлові точки (елементи, найменші в рядку й найбільші в стовпці); оптимальні стратегії чисті, <img alt="v = \alpha = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fff26763c8d.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>.</li>
+<li>Якщо <img alt="\alpha &lt; \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f885e9a2dd2.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> — сідлової точки немає; перейти до мішаних стратегій (розділи 5.2–5.5), знаючи, що <img alt="\alpha \le v \le \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fd88a0ff7ef.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>.</li>
+</ol>
+<p><strong>Приклад.</strong> Для гри з сідловою точкою:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>min рядка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A1</strong></td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><strong>A2</strong></td>
+<td>3</td>
+<td>8</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>A3</strong></td>
+<td>5</td>
+<td>7</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>max стовпця</strong></td>
+<td>5</td>
+<td>8</td>
+<td>6</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="\alpha = \max(4, 2, 5) = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0d0e6fbd19.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="\beta = \min(5, 8, 6) = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f218b6fc1bf.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, отже <img alt="\alpha = \beta = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3766401162.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>. Сідлова точка — елемент на перетині <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> і <img alt="B_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f06bb143e55.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>: він найменший у третьому рядку й найбільший у першому стовпці. Оптимальні стратегії: <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> для гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> і <img alt="B_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f06bb143e55.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> для гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, ціна гри <img alt="v = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f44d9f9dd2c.svg" style="height:1.692ex;vertical-align:-0.186ex;"/>.</p>
+<p>Для наскрізного прикладу (таблиця розділу 3.2) <img alt="\alpha = \max(2, 3, 2) = 3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f1ecb43c6ee.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> (стратегія <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/>), <img alt="\beta = \min(7, 6, 5, 8) = 5" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f51ce8c73ae.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> (стратегія <img alt="B_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3760efc111.svg" style="height:1.92ex;vertical-align:-0.375ex;"/>). Оскільки <img alt="\alpha &lt; \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f885e9a2dd2.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>, сідлової точки немає, і ціна гри лежить між 3 і 5.</p>
+<h3 id="правило-домінування">5.2. Правило домінування</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Рядок <img alt="A_k" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f351c7b15a8.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> вилучають, якщо існує рядок <img alt="A_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa99ce0f011.svg" style="height:1.977ex;vertical-align:-0.357ex;"/>, кожен елемент якого <strong>не менший</strong>: <img alt="c_{ij} \ge c_{kj}" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f11920640f6.svg" style="height:2.105ex;vertical-align:-0.666ex;"/> для всіх <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/> (гравцеві <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>, що максимізує, стратегія <img alt="A_k" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f351c7b15a8.svg" style="height:1.977ex;vertical-align:-0.357ex;"/> ніколи не вигідніша).</li>
+<li>Стовпець <img alt="B_k" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f28e281065e.svg" style="height:1.902ex;vertical-align:-0.357ex;"/> вилучають, якщо існує стовпець <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/>, кожен елемент якого <strong>не більший</strong>: <img alt="c_{ij} \le c_{ik}" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f284a20771b.svg" style="height:2.105ex;vertical-align:-0.666ex;"/> для всіх <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/> (гравцеві <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, що мінімізує, стратегія <img alt="B_k" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f28e281065e.svg" style="height:1.902ex;vertical-align:-0.357ex;"/> ніколи не вигідніша).</li>
+<li>Повторювати, доки є доміновані рядки чи стовпці: після вилучення одних з’являються нові домінування.</li>
+</ol>
+<p><strong>Приклад.</strong> Рядок <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> = (2, 5, 3, 6) поелементно не більший за <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> = (3, 6, 4, 7): «лише антивірус» гірший за систему виявлення вторгнень за будь-якої атаки, тож <img alt="A_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f2ea805a509.svg" style="height:1.994ex;vertical-align:-0.375ex;"/> вилучаємо. Стовпець <img alt="B_4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f247d421ca5.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> = (8, 7, 6) поелементно не менший за <img alt="B_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3760efc111.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> = (5, 4, 3): підбір пароля для зловмисника завжди менш результативний, ніж SQL-ін’єкція, тож <img alt="B_4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f247d421ca5.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> вилучаємо. Залишається гра 2×3:</p>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th></th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A1</strong></td>
+<td>7</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>A2</strong></td>
+<td>3</td>
+<td>6</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="графічний-метод-для-гри-2n">5.3. Графічний метод для гри 2×n</h3>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Нехай гравець <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> обирає <img alt="A_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f72a0be7d5e.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> з імовірністю <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>, а <img alt="A_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fac0835ee49.svg" style="height:1.959ex;vertical-align:-0.339ex;"/> — з імовірністю <img alt="1 - p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe79122655b.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>.</li>
+<li>Для кожної стратегії <img alt="B_j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f260e63a0af.svg" style="height:2.211ex;vertical-align:-0.666ex;"/> очікуваний виграш <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> — пряма <img alt="f_j(p) = c_{1j}\, p + c_{2j}\,(1 - p)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f195b10f5f9.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> на відрізку <img alt="p \in [0; 1]" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f03f4e9bb15.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</li>
+<li>Гравець <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> відповідатиме так, щоб виграш <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> був найменшим, тому гарантований виграш <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> — <strong>нижня огинальна</strong> цих прямих.</li>
+<li>Оптимальне <img alt="p^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f676b69ab51.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> — точка максимуму нижньої огинальної; її ордината — ціна гри <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/>. Прямі, що перетинаються в цій точці, вказують активні стратегії гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>.</li>
+</ol>
+<p><strong>Приклад.</strong> Прямі: <img alt="f_1(p) = 3 + 4p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f34f97bd70c.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="f_2(p) = 6 - 4p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fcf1d4f63ef.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="f_3(p) = 4 + p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/ffeb032ff1a.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> (рис. 1). Максимум нижньої огинальної — у точці перетину <img alt="f_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f10095be857.svg" style="height:2.059ex;vertical-align:-0.464ex;"/> і <img alt="f_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f48c5ef2ae9.svg" style="height:2.059ex;vertical-align:-0.464ex;"/>: <img alt="6 - 4p = 4 + p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f5227471dbe.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>, звідки <img alt="p^* = 0{,}4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f98c413a8b0.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> і <img alt="v = 4 + 0{,}4 = 4{,}4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f6f36c97847.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>. Отже, адміністратор має застосовувати міжмережевий екран з імовірністю 0,4, а систему виявлення вторгнень — з імовірністю 0,6.</p>
+<p style="text-align:center;margin:1em 0;"><img alt="Рис. 1. Графічний метод для гри 2×3: нижня огинальна та її максимум" decoding="async" loading="lazy" src="files/154/fig1.svg" style="width:82.0%;max-width:100%;height:auto;"/><br/><em>Рис. 1. Графічний метод для гри 2×3: нижня огинальна та її максимум</em></p>
+<p>Зверніть увагу: у точці оптимуму пряма <img alt="f_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f6ef15cd182.svg" style="height:2.059ex;vertical-align:-0.464ex;"/> лежить <strong>вище</strong> за <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> (<img alt="f_1(0{,}4) = 4{,}6" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f1314140954.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>). Отже, DDoS-атаку (<img alt="B_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f06bb143e55.svg" style="height:1.885ex;vertical-align:-0.339ex;"/>) зловмисник у рівновазі не використовує, хоча вона не домінована: за оптимального захисту вона дає йому гірший результат.</p>
+<h3 id="стратегія-гравця-b-принцип-вирівнювання">5.4. Стратегія гравця B: принцип вирівнювання</h3>
+<p>Активні стратегії гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> — <img alt="B_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f740aaac987.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> і <img alt="B_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3760efc111.svg" style="height:1.92ex;vertical-align:-0.375ex;"/>. Нехай він обирає <img alt="B_2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f740aaac987.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> з імовірністю <img alt="q" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe214d52fca.svg" style="height:1.439ex;vertical-align:-0.439ex;"/>, а <img alt="B_3" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3760efc111.svg" style="height:1.92ex;vertical-align:-0.375ex;"/> — з імовірністю <img alt="1 - q" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3374f3a5f4.svg" style="height:1.946ex;vertical-align:-0.439ex;"/>. За принципом вирівнювання обидві стратегії гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> мають давати однаковий результат:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="2q + 5(1 - q) = 6q + 4(1 - q) \;\Rightarrow\; 5 - 3q = 4 + 2q \;\Rightarrow\; q = 0{,}2" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fc3247d2383.svg" style="height:2.262ex;vertical-align:-0.566ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="v = 2 \cdot 0{,}2 + 5 \cdot 0{,}8 = 4{,}4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f3a2d67d906.svg" style="height:1.971ex;vertical-align:-0.439ex;"/></span></p>
+<p>Отже, <img alt="q^* = (0;\; 0{,}2;\; 0{,}8;\; 0)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9f43c90600.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>: зловмисник обирає фішинг з імовірністю 0,2, SQL-ін’єкцію — 0,8; DDoS і підбір пароля не використовує.</p>
+<h3 id="зведення-до-задачі-лінійного-програмування">5.5. Зведення до задачі лінійного програмування</h3>
+<p>Графічний метод працює лише для ігор 2×n (або m×2). Загальний спосіб — лінійне програмування. Нехай усі елементи матриці додатні (тоді <img alt="v &gt; 0" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f230197dd53.svg" style="height:1.597ex;vertical-align:-0.09ex;"/>). Оптимальна стратегія <img alt="p" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f5b66c183e2.svg" style="height:1.439ex;vertical-align:-0.439ex;"/> гарантує гравцеві <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/> виграш не менший за <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> за будь-якої стратегії <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>: <img alt="\sum_i c_{ij} p_i \ge v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9bffe2ba6c.svg" style="height:2.363ex;vertical-align:-0.666ex;"/>. Поділимо на <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> і позначимо <img alt="x_i = p_i / v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa6be9617f2.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>. Оскільки <img alt="\sum p_i = 1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f418d7fb637.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, то <img alt="\sum x_i = 1/v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f5a214450a6.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>; максимізувати <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> означає <strong>мінімізувати</strong> <img alt="\sum x_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f803a6bcf73.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>.</p>
+<p><strong>Алгоритм.</strong></p>
+<ol type="1">
+<li>Якщо в матриці є недодатні елементи, додати до всіх елементів число <img alt="L" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9bb5c4e461.svg" style="height:1.545ex;vertical-align:0ex;"/>, щоб усі стали додатними (ціну гри потім зменшити на <img alt="L" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9bb5c4e461.svg" style="height:1.545ex;vertical-align:0ex;"/>).</li>
+<li>Записати задачу гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>: <img alt="\sum_i x_i \to \min" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fbd83d037d6.svg" style="height:2.36ex;vertical-align:-0.663ex;"/> за умов <img alt="\sum_i c_{ij} x_i \ge 1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe25e3da817.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> для кожного <img alt="j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f93e0b956c4.svg" style="height:1.957ex;vertical-align:-0.462ex;"/>, <img alt="x_i \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f928009c216.svg" style="height:1.864ex;vertical-align:-0.357ex;"/>.</li>
+<li>Записати двоїсту задачу гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>: <img alt="\sum_j y_j \to \max" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f8a4f12e20a.svg" style="height:2.669ex;vertical-align:-0.972ex;"/> за умов <img alt="\sum_j c_{ij} y_j \le 1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f1d6c3addd1.svg" style="height:2.669ex;vertical-align:-0.972ex;"/> для кожного <img alt="i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9c4d53b357.svg" style="height:1.52ex;vertical-align:-0.025ex;"/>, <img alt="y_j \ge 0" class="lecture-formula" decoding="async" loading="lazy" src="files/154/ff7db85cbe4.svg" style="height:2.173ex;vertical-align:-0.666ex;"/>.</li>
+<li>Розв’язати (симплекс-метод, надбудова «Пошук розв’язання»): <img alt="v = 1 / \sum x_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f14d0a10106.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="p_i = v\, x_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f6e77c8c788.svg" style="height:1.758ex;vertical-align:-0.439ex;"/>, <img alt="q_j = v\, y_j" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa9d1bf6a5f.svg" style="height:1.985ex;vertical-align:-0.666ex;"/>.</li>
+</ol>
+<p><strong>Приклад.</strong> Для повної матриці 3×4 задача гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>:</p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="x_1 + x_2 + x_3 \to \min" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f54eb5ab27b.svg" style="height:1.888ex;vertical-align:-0.375ex;"/></span></p>
+<p><span style="display:block;text-align:center;margin:0.6em 0;"><img alt="\begin{cases} 7x_1 + 3x_2 + 2x_3 \ge 1 \\ 2x_1 + 6x_2 + 5x_3 \ge 1 \\ 5x_1 + 4x_2 + 3x_3 \ge 1 \\ 8x_1 + 7x_2 + 6x_3 \ge 1 \\ x_1, x_2, x_3 \ge 0 \end{cases}" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f4b483e14c5.svg" style="height:13.122ex;vertical-align:-5.995ex;"/></span></p>
+<p>Розв’язок: <img alt="x = (1/11;\; 3/22;\; 0)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fe5d227cf43.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="\sum x_i = 5/22" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa8190bf365.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, отже <img alt="v = 22/5 = 4{,}4" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f06a9f81ec7.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> і <img alt="p = v\, x = (0{,}4;\; 0{,}6;\; 0)" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f8e05ae5033.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> — той самий результат, що й графічно, отриманий без попереднього вилучення домінованих стратегій.</p>
+<h3 id="перевірка-результату">5.6. Перевірка результату</h3>
+<ol type="1">
+<li><strong>Суми ймовірностей</strong> <img alt="p^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f676b69ab51.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> і <img alt="q^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fea681145ab.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> дорівнюють одиниці, усі ймовірності невід’ємні.</li>
+<li><strong>Ціна гри лежить між</strong> <img alt="\alpha" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f4b48300e40.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> і <img alt="\beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fceef820749.svg" style="height:2.034ex;vertical-align:-0.439ex;"/>: <img alt="3 \le 4{,}4 \le 5" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fecf455a604.svg" style="height:1.971ex;vertical-align:-0.439ex;"/>.</li>
+<li><strong>Стратегія <img alt="p^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f676b69ab51.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> гарантує не менше за <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/></strong> проти кожної чистої стратегії <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>, і рівно <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/> — проти активних:</li>
+</ol>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія B</th>
+<th>Очікуваний виграш A за p*</th>
+<th>Порівняння з v</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1</td>
+<td>7·0,4 + 3·0,6 = 4,6</td>
+<td>&gt; v</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td>2·0,4 + 6·0,6 = 4,4</td>
+<td>= v (використовується B)</td>
+</tr>
+<tr class="odd">
+<td>B3</td>
+<td>5·0,4 + 4·0,6 = 4,4</td>
+<td>= v (використовується B)</td>
+</tr>
+<tr class="even">
+<td>B4</td>
+<td>8·0,4 + 7·0,6 = 7,4</td>
+<td>&gt; v</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4" type="1">
+<li><strong>Стратегія <img alt="q^*" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fea681145ab.svg" style="height:2.004ex;vertical-align:-0.439ex;"/> гарантує не більше за <img alt="v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f41edd49833.svg" style="height:1.027ex;vertical-align:-0.025ex;"/></strong> проти кожної чистої стратегії <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>:</li>
+</ol>
+<div class="table-wrap"><table class="generaltable">
+<thead>
+<tr class="header">
+<th>Стратегія A</th>
+<th>Очікуваний програш B за q*</th>
+<th>Порівняння з v</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>2·0,2 + 5·0,8 = 4,4</td>
+<td>= v (використовується A)</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>6·0,2 + 4·0,8 = 4,4</td>
+<td>= v (використовується A)</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>5·0,2 + 3·0,8 = 3,4</td>
+<td>&lt; v</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="особливі-випадки">6. Особливі випадки</h2>
+<p><strong>6.1. Кілька сідлових точок.</strong> Якщо <img alt="\alpha = \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fdb391bdf04.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> досягається на кількох елементах, усі вони мають однакове значення, а будь-яка комбінація відповідних стратегій оптимальна. У лабораторній роботі #09 сідлову точку мають 20 варіантів, з них кілька сідлових точок — варіанти 2, 8, 9, 13, 28, 34, 37, 47; треба вказати всі.</p>
+<p><strong>6.2. Невикористана недомінована стратегія.</strong> Стратегія може мати нульову ймовірність в оптимальному розв’язку, не будучи домінованою, як <img alt="B_1" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f06bb143e55.svg" style="height:1.885ex;vertical-align:-0.339ex;"/> у наскрізному прикладі. У лабораторній роботі #09 таке трапляється у 16 варіантах без сідлової точки. Це не помилка: нульова ймовірність означає лише те, що за оптимальної гри суперника ця стратегія невигідна.</p>
+<p><strong>6.3. Гра не зводиться до 2×n.</strong> Графічний метод застосовний лише тоді, коли після вилучення домінованих стратегій в одного з гравців лишається дві стратегії. У лабораторній роботі #09 так буває у варіантах 4, 10, 17, 22, 26, 27, 33, 38, 39, 43, 44, 50; для решти 18 варіантів без сідлової точки розв’язок шукають через лінійне програмування.</p>
+<p><strong>6.4. Недодатні елементи.</strong> Якщо в матриці є нулі чи від’ємні числа, ціна гри може бути недодатною, і заміна <img alt="x_i = p_i/v" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f00a43c128b.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> втрачає сенс. Тоді до всіх елементів додають таке <img alt="L" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9bb5c4e461.svg" style="height:1.545ex;vertical-align:0ex;"/>, щоб усі стали додатними; оптимальні стратегії від цього не змінюються, а ціна гри зростає рівно на <img alt="L" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f9bb5c4e461.svg" style="height:1.545ex;vertical-align:0ex;"/>. У варіантах лабораторної роботи #09 усі елементи додатні.</p>
+<p><strong>6.5. Нестроге домінування.</strong> Якщо два рядки (стовпці) однакові або один не гірший за інший лише нестрого, вилучення не змінює ціни гри, але може «загубити» частину оптимальних стратегій. Для знаходження ціни й однієї пари оптимальних стратегій це допустимо.</p>
+<h2 id="типові-помилки">7. Типові помилки</h2>
+<ul>
+<li><strong>Переплутані максимін і мінімакс.</strong> <img alt="\alpha" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f4b48300e40.svg" style="height:1.025ex;vertical-align:-0.025ex;"/> — максимум з мінімумів <strong>рядків</strong>, <img alt="\beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fceef820749.svg" style="height:2.034ex;vertical-align:-0.439ex;"/> — мінімум з максимумів <strong>стовпців</strong>.</li>
+<li><strong>Сідлова точка за <img alt="\alpha \ne \beta" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f799d51900a.svg" style="height:2.106ex;vertical-align:-0.486ex;"/>.</strong> Сідлова точка існує лише тоді, коли нижня й верхня ціни гри рівні.</li>
+<li><strong>Домінування «навпаки» для стовпців.</strong> Гравець <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/> мінімізує, тому вилучають стовпець із <strong>більшими</strong> елементами.</li>
+<li><strong>Неправильний напрямок оптимізації в ЛП.</strong> Для гравця <img alt="A" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fa145857b0d.svg" style="height:1.62ex;vertical-align:0ex;"/>: <img alt="\sum x_i \to \min" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fc3b90afca3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/> з обмеженнями «≥ 1»; для гравця <img alt="B" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f0ea49c18e6.svg" style="height:1.545ex;vertical-align:0ex;"/>: <img alt="\sum y_j \to \max" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f186b84fe11.svg" style="height:2.363ex;vertical-align:-0.666ex;"/> з обмеженнями «≤ 1».</li>
+<li><strong>Забуте повернення до ймовірностей.</strong> Розв’язок ЛП <img alt="x_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fce847e5f6d.svg" style="height:1.357ex;vertical-align:-0.357ex;"/> — не ймовірності: <img alt="v = 1/\sum x_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/f1c3b050fe3.svg" style="height:2.262ex;vertical-align:-0.566ex;"/>, <img alt="p_i = v\,x_i" class="lecture-formula" decoding="async" loading="lazy" src="files/154/fc7b3e8e791.svg" style="height:1.758ex;vertical-align:-0.439ex;"/>.</li>
+<li><strong>Незсунута матриця з недодатними елементами</strong> перед зведенням до ЛП.</li>
+<li><strong>Немає перевірки.</strong> Перевірка оптимальності (розділ 5.6) швидко виявляє арифметичні помилки.</li>
+</ul>
+<h2 id="висновки-до-лекції">Висновки до лекції</h2>
+<p>Матрична гра моделює конфлікт двох сторін із протилежними інтересами. Якщо нижня й верхня ціни гри збігаються, гра має сідлову точку й розв’язується в чистих стратегіях; інакше оптимальними є мішані стратегії, існування яких гарантує теорема фон Неймана. На практиці гру спрощують правилом домінування, ігри 2×n розв’язують графічно, а загальний випадок зводять до пари двоїстих задач лінійного програмування. У наскрізному прикладі адміністратор мережі має поєднувати міжмережевий екран і систему виявлення вторгнень у пропорції 0,4 : 0,6, гарантуючи захищеність 4,4 бала, що більше за 3 бали, які дає найкраща чиста стратегія. Двоїстість, яку ми вперше побачили в Темі #02, виявляється математичною основою теорії матричних ігор.</p>
+<h2 id="контрольні-питання-для-повторення">Контрольні питання для повторення</h2>
+<ol type="1">
+<li>Що таке нижня й верхня ціна гри і чому нижня ціна ніколи не перевищує верхню?</li>
+<li>Що таке сідлова точка і за якої умови вона існує? Чому від неї невигідно відхилятися жодному з гравців?</li>
+<li>Сформулюйте основну теорему теорії матричних ігор і принцип вирівнювання.</li>
+<li>Як спрощують матрицю правилом домінування і як розв’язують гру 2×n графічно?</li>
+<li>Як звести матричну гру до пари двоїстих задач лінійного програмування і як за їхнім розв’язком знайти ціну гри та оптимальні стратегії?</li>
+</ol>
+<h2 id="глосарій-теми">Глосарій теми</h2>
+<ul>
+<li><strong>Антагоністична гра</strong> — гра двох осіб, у якій виграш одного гравця дорівнює програшу іншого.</li>
+<li><strong>Платіжна матриця</strong> — матриця виграшів гравця, що обирає рядок, за всіх поєднань стратегій гравців.</li>
+<li><strong>Нижня ціна гри</strong> — максимальний із мінімумів рядків платіжної матриці.</li>
+<li><strong>Верхня ціна гри</strong> — мінімальний із максимумів стовпців платіжної матриці.</li>
+<li><strong>Сідлова точка</strong> — елемент матриці, найменший у своєму рядку й найбільший у своєму стовпці.</li>
+<li><strong>Мішана стратегія</strong> — розподіл імовірностей на чистих стратегіях гравця.</li>
+<li><strong>Ціна гри</strong> — виграш першого гравця за оптимальної поведінки обох гравців.</li>
+<li><strong>Принцип вирівнювання</strong> — кожна активна стратегія суперника проти оптимальної мішаної стратегії дає рівно ціну гри.</li>
+</ul>
+<h2 id="література-до-теми">Література до теми</h2>
+<ol type="1">
+<li>Журавчак Л. М., Івасько Н. М. Дослідження операцій : підручник. Львів : Вид-во Львів. політехніки, 2024. 648 с. ISBN 978-966-994-007-0. Розд. 7.</li>
+<li>Романюк В. В. Теорія антагоністичних ігор : навч. посіб. 2-ге вид., стереотип. Львів : Новий Світ-2000, 2026. 294 с. ISBN 978-966-418-170-6. Розд. 1.</li>
+<li>Теорія прийняття рішень : підручник / М. П. Бутко, І. М. Бутко, В. П. Мащенко та ін. ; за заг. ред. М. П. Бутка. Київ : Центр учб. л-ри, 2018. 360 с. ISBN 978-611-01-1050-1. С. 226–241.</li>
+</ol>
+</div>
+        
+        
+        
+      </div>
+
+      <nav class="no-print mt-8 grid gap-3 sm:grid-cols-2" aria-label="Попередній і наступний матеріал">
+        
+        <a href="varianty-do-laboratornoi-roboty-08.html" class="group rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center gap-1 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg> Попереднє</span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Варіанти до лабораторної роботи #08</span>
+        </a>
+        
+        
+        <a href="laboratorna-robota-09-matrychni-ihry.html" class="group rounded-2xl bg-white p-4 text-right shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-lift">
+          <span class="flex items-center justify-end gap-1 text-xs text-slate-500">Наступне <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+          <span class="mt-1 block text-sm font-medium text-slate-800 group-hover:text-accent">Лабораторна робота #09. Матричні ігри</span>
+        </a>
+        
+      </nav>
+    </article>
+
+    
+    <aside class="no-print space-y-5 lg:sticky lg:top-20 lg:self-start">
+      
+      
+      <div class="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-100">
+        <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-slate-900 sm:px-5">Матеріали розділу</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-slate-100 text-slate-600 ring-slate-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/155/TIPR-09-lecture.pdf" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лекція #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійного програмування (PDF для завантаження)</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>PDF</span><span aria-hidden="true">·</span><span>247 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-orange-50 text-orange-600 ring-orange-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="files/156/TIPR-09-slides.pptx" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+            download>Презентація до Теми #09. Матричні ігри. Сідлова точка. Мішані стратегії. Зведення до задачі лінійного програмування</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Презентація</span><span aria-hidden="true">·</span><span>632 КБ</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-emerald-50 text-emerald-600 ring-emerald-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="laboratorna-robota-09-matrychni-ihry.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Лабораторна робота #09. Матричні ігри</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Завдання</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+  <li class="group relative flex items-start gap-3 px-4 py-3.5 transition-colors sm:px-5  hover:bg-slate-50  ">
+    <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 bg-amber-50 text-amber-600 ring-amber-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></span>
+    <div class="min-w-0 flex-1">
+      
+        <a href="varianty-do-laboratornoi-roboty-09.html" class="font-medium leading-snug text-slate-900 after:absolute after:inset-0 focus:outline-none group-hover:text-accent"
+           >Варіанти до лабораторної роботи #09</a>
+      
+      <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <span>Варіанти</span>
+      </div>
+      
+    </div>
+    
+      <span class="mt-2 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-accent"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>
+    
+  </li>
+
+        </ul>
+      </div>
+      
+    </aside>
+    
+  </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Копія матеріалів електронного курсу з <a class="underline decoration-dotted underline-offset-2 hover:text-slate-800" href="https://vo.uu.edu.ua" target="_blank" rel="noopener">vo.uu.edu.ua</a>. Оцінки й здача робіт — у Moodle.</p>
+      
+    </div>
+  </footer>
+
+  <button type="button" data-to-top class="no-print fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lift transition hover:-translate-y-0.5" aria-label="Нагору">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
